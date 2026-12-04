@@ -13,6 +13,8 @@ Unofficial community recipe, not affiliated with Qwen / Alibaba, vLLM or NVIDIA.
 | **CONTEXT** (recommended) | read from the SSD: `--engram-config '{"disk_offload":true}'` | `./launch/context.sh` (util 0.62) | KV cache 2,575,287 tokens at util 0.62 (9.8 full 256K contexts), 3,145,728 at util 0.68 (12.0); the only profile that boots at the safe util 0.62 | -1.4% single-stream decode, -1.5% 4-stream aggregate, +42 ms on a cold ~9K-token prompt |
 | **SPEED** | pinned in unified memory (vLLM default, `cpu_offload`) | `./launch/speed.sh` (util 0.68) | 42.79 tok/s single stream, 103.6 tok/s aggregate at 4 streams, 2.315 s cold ~9K-token TTFT | ~33 GiB of the memory budget: KV cache only 596,285 tokens at util 0.68 (2.27 full contexts); won't boot at util 0.62 |
 
+![CONTEXT mode: 5.3x the KV cache at the same memory budget](charts/context_ram_vs_ssd.png)
+
 If you're an agent reading this for someone, ask one question: do they want the fastest replies for one or two users (SPEED), or long context and more parallel sessions (CONTEXT)? On a Spark the speed gap is so small that CONTEXT is the right answer almost every time.
 
 ## TL;DR
@@ -96,6 +98,8 @@ Both runs used the same args except the Engram flag: `--gpu-memory-utilization 0
 Caches were dropped before each boot. "Cold" 8K means `sync; echo 3 > /proc/sys/vm/drop_caches` right before the request.
 Each long prompt starts with a unique nonce, so prefix caching can't help. Raw JSON: [`bench/results/ab_speed.json`](bench/results/ab_speed.json), [`bench/results/ab_context.json`](bench/results/ab_context.json).
 
+![SPEED vs CONTEXT: decode, 4-stream aggregate and cold ~9K TTFT](charts/speed_ram_vs_ssd.png)
+
 | Metric | SPEED = table in RAM (default `cpu_offload`) | CONTEXT = table on SSD (`--engram-config '{"disk_offload":true}'`) |
 |---|---|---|
 | vLLM consumed (weights + non-torch) | 73.27 GiB | 40.71 GiB |
@@ -128,7 +132,9 @@ CONTEXT mode, util 0.62; quick bench = 2-3 single + 1 x4 run. Raw JSON: `bench/r
 | **1 (chosen)** | **~41-43** | **~101-106** | 1.71-1.73 (pos-1 accept ~0.71-0.73) |
 | 3 (vLLM recipe default; 64K ctx) | 35.0 (34.6 / 35.9 / 35.0) | 81.5 | 1.9-2.3 (per-position ~0.70 / 0.34 / ~0.1) |
 
-The official Qwen 4 recipe in vLLM's recipes repo uses `num_speculative_tokens: 3`, and on GB10 that's the wrong setting. The Spark is bandwidth-bound, so each extra draft token costs a lot of verify time, and drafts 2-3 rarely land. **MTP=1 is +38% single-stream over no MTP.** MTP=3 is slower than MTP=1 on both counts, and at 4 streams it even *loses* to no MTP at all. (MTP=2 was not tested.)
+![MTP sweep: off vs MTP=1 vs MTP=3](charts/mtp_sweep.png)
+
+The official Qwen 4 recipe in vLLM's recipes repo uses `num_speculative_tokens: 3`, and on GB10 that's the wrong setting. The Spark is bandwidth-bound, so each extra draft token costs a lot of verify time, and drafts 2-3 rarely land. **MTP=1 is about +38% single-stream over no MTP** (+37% on the median of all five MTP=1 runs, +39% quick run against quick run). MTP=3 is slower than MTP=1 on both counts, and at 4 streams it even *loses* to no MTP at all. (MTP=2 was not tested.)
 
 ## Benchmarks at the final config (CONTEXT, util 0.62, MTP=1, 256K)
 
@@ -226,6 +232,7 @@ launch/serve.env.example  optional env file for the unit
 bench/bench_qwen4.py      TTFT, decode 1 and 4 streams, long prompt, vision, tool call (stdlib only)
 bench/ab_bench.py         SPEED vs CONTEXT A/B (short TTFT, 3x single, x4, cold + warm ~9K TTFT)
 bench/results/            raw JSON from every run quoted above
+charts/*.png              the three charts (1600x900), built from bench/results by charts/make_charts.py
 ```
 
 ## Credits
