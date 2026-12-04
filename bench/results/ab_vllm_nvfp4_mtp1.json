@@ -1,0 +1,52 @@
+{
+ "label": "VLLM NVFP4 MTP1 CONTEXT util0.62 256K",
+ "ttft_short_s": {
+  "median": 0.109,
+  "runs": [
+   0.299,
+   0.109,
+   0.082
+  ]
+ },
+ "single_decode_tok_s": {
+  "mean": 48.06,
+  "runs": [
+   48.12,
+   48.42,
+   47.65
+  ]
+ },
+ "x4": {
+  "streams": 4,
+  "wall_s": 14.532668703999661,
+  "total_tokens": 2048,
+  "aggregate_tok_s": 140.92387583543774,
+  "per_stream_decode_tok_s": [
+   37.2,
+   36.0,
+   35.7,
+   35.7
+  ],
+  "ttfts_s": [
+   0.187,
+   0.2,
+   0.2,
+   0.2
+  ]
+ },
+ "ttft_8k_cold": {
+  "prompt_tokens": 9027,
+  "ttft_s": 1.793,
+  "dropped_caches": true
+ },
+ "ttft_8k_warm": [
+  {
+   "prompt_tokens": 9026,
+   "ttft_s": 1.757
+  },
+  {
+   "prompt_tokens": 9024,
+   "ttft_s": 1.791
+  }
+ ]
+}

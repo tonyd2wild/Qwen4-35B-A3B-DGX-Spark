@@ -11,6 +11,8 @@
 #   HOST_IP     host address the API is published on (default 127.0.0.1 = this machine only)
 #   PORT        host port (default 8000)
 #   MODEL_DIR   local checkpoint directory (default $HOME/qwen4/Qwen4-35B-A3B-FP8)
+#   SERVED      served model name (default qwen4-35b-a3b-fp8)
+#   HF_REPO     repo named in the 'download it' hint (default Qwen/Qwen4-35B-A3B-FP8)
 #   QWEN4_HOME  where memguard writes its logs (default $HOME/qwen4)
 #   IMAGE       container image (default vllm/vllm-openai:qwen4)
 #   CONTAINER   container name (default qwen4-vllm; the systemd unit stops this name)
@@ -32,6 +34,8 @@ ENGRAM_ARGS=(--engram-config '{"disk_offload":true}')
 HOST_IP="${HOST_IP:-127.0.0.1}"
 PORT="${PORT:-8000}"
 MODEL_DIR="${MODEL_DIR:-$HOME/qwen4/Qwen4-35B-A3B-FP8}"
+SERVED="${SERVED:-qwen4-35b-a3b-fp8}"
+HF_REPO="${HF_REPO:-Qwen/Qwen4-35B-A3B-FP8}"
 QWEN4_HOME="${QWEN4_HOME:-$HOME/qwen4}"
 IMAGE="${IMAGE:-vllm/vllm-openai:qwen4}"
 CONTAINER="${CONTAINER:-qwen4-vllm}"
@@ -47,10 +51,10 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CMD=(docker run --rm --name "$CONTAINER"
   --gpus all --ipc=host --ulimit memlock=-1 --ulimit stack=67108864
   -p "${HOST_IP}:${PORT}:8000"
-  -v "${MODEL_DIR}:/models/Qwen4-35B-A3B-FP8:ro"
+  -v "${MODEL_DIR}:/models/qwen4:ro"
   -e VLLM_USE_RUST_FRONTEND=1 -e HF_HUB_OFFLINE=1
-  "$IMAGE" /models/Qwen4-35B-A3B-FP8
-  --served-model-name qwen4-35b-a3b-fp8
+  "$IMAGE" /models/qwen4
+  --served-model-name "$SERVED"
   --host 0.0.0.0 --port 8000
   --trust-remote-code
   --enable-prefix-caching
@@ -79,7 +83,7 @@ if [ "$DRY_RUN" = "1" ]; then
 fi
 
 if [ ! -f "$MODEL_DIR/config.json" ]; then
-  echo "No checkpoint at $MODEL_DIR (set MODEL_DIR). Download: hf download Qwen/Qwen4-35B-A3B-FP8 --local-dir $MODEL_DIR" >&2
+  echo "No checkpoint at $MODEL_DIR (set MODEL_DIR). Download: hf download $HF_REPO --local-dir $MODEL_DIR" >&2
   exit 1
 fi
 free_kb=$(df -Pk "$MODEL_DIR" | awk 'NR==2{print $4}')

@@ -1,0 +1,74 @@
+{
+  "plain_chat": {
+    "reply": "I'm not confident I can identify a specific product called \"DGX Spark\" accurately \u2014 it may be a lesser-known or very recent product, or possibly a confusion with another name (such as NVIDIA's DGX line of AI workstations). Rather than risk giving you incorrect information, I'd suggest checking NVIDIA's official website or asking where you encountered the term so I can help clarify. Could you share more context about where you saw this?",
+    "ttft_s": 0.10688653699980932,
+    "tokens": 90
+  },
+  "thinking_chat": {
+    "reply": "391",
+    "reasoning_chars": 14,
+    "tokens": 17,
+    "decode_tok_s": 56.87566117735501
+  },
+  "single_stream": [
+    {
+      "ttft_s": 0.116,
+      "tokens": 512,
+      "decode_tok_s": 48.41,
+      "prompt_tokens": 62
+    },
+    {
+      "ttft_s": 0.115,
+      "tokens": 512,
+      "decode_tok_s": 49.14,
+      "prompt_tokens": 62
+    },
+    {
+      "ttft_s": 0.089,
+      "tokens": 512,
+      "decode_tok_s": 48.18,
+      "prompt_tokens": 62
+    }
+  ],
+  "x4": {
+    "streams": 4,
+    "wall_s": 14.186967928999366,
+    "total_tokens": 2048,
+    "aggregate_tok_s": 144.35783673082918,
+    "per_stream_decode_tok_s": [
+      37.5,
+      36.6,
+      36.3,
+      36.4
+    ],
+    "ttfts_s": [
+      0.117,
+      0.117,
+      0.116,
+      0.116
+    ]
+  },
+  "ttft_long_prompt": {
+    "prompt_tokens": 9639,
+    "ttft_s": 1.846
+  },
+  "vision": {
+    "reply": "Based on the visual characteristics of the shoe in the image, here is the description:\n\nThis image features a person holding up a white and blue high-top basketball sneaker with a glossy patent leather finish. The main subject is a **sneaker**, specifically appearing to be an Air Jordan retro model distinguished by its bright blue mudguard and translucent sole.",
+    "ttft_s": 0.379,
+    "prompt_tokens": 1002
+  },
+  "tool_call": {
+    "tool_calls": [
+      {
+        "id": "call_cb66e8bef04d41aa8c5d096d",
+        "type": "function",
+        "function": {
+          "name": "get_weather",
+          "arguments": "{\"city\": \"Atlanta\", \"unit\": \"f\"}"
+        }
+      }
+    ],
+    "content": null,
+    "finish_reason": "tool_calls"
+  }
+}
