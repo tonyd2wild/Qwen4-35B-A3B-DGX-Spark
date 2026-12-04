@@ -110,5 +110,5 @@ if [ "$MEMGUARD" = "1" ]; then
   MG_PID=$!
 fi
 
-echo "[$PROFILE] serving on http://${HOST_IP}:${PORT}/v1 (model qwen4-35b-a3b-fp8), util ${GPU_UTIL}" >&2
+echo "[$PROFILE] serving on http://${HOST_IP}:${PORT}/v1 (model ${SERVED}), util ${GPU_UTIL}" >&2
 "${CMD[@]}"

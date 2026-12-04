@@ -71,7 +71,7 @@ HOST_IP=<this-box-LAN-or-VPN-ip> ./launch/context.sh   # serve other machines
 DRY_RUN=1 ./launch/context.sh               # print the exact docker command
 ```
 
-No venv needed: everything runs in the container. Ready when the log shows `Application startup complete`. Then:
+No venv needed: everything runs in the container. It's ready after about 2 minutes, when the log shows `OpenAI server is ready to accept requests`. The image's Rust frontend (`VLLM_USE_RUST_FRONTEND=1`) never prints uvicorn's `Application startup complete`, so don't wait for that line. Or poll `curl -s http://127.0.0.1:8000/v1/models`. Then:
 
 ```bash
 curl -s http://127.0.0.1:8000/v1/chat/completions -H 'Content-Type: application/json' -d '{
@@ -207,7 +207,7 @@ cd ~/qwen4/Qwen4-35B-A3B-DGX-Spark && ./launch/sglang_nvfp4_dflash2.sh   # 127.0
 
 - `SGLANG_BUILD_RUST_EXTS=none` skips the Rust extensions. Without it, the install wants `cargo`, which a stock Spark doesn't have.
 - The install resolved torch 2.14.1+cu130, flashinfer 0.7.4, sglang-kernel 0.4.11, transformers 5.19.0 and triton 3.8.0.
-- **The first boot takes 9-13 min:** the weight load takes 200-230 s, then JIT compiles and CUDA-graph capture. FP8 took ~13 min; NVFP4 took 8m45s.
+- **The first boot takes 9-13 min:** the weight load takes 200-230 s, then JIT compiles and CUDA-graph capture. FP8 took ~13 min; NVFP4 took 8m45s. It's ready when the log shows `The server is fired up and ready to roll!`.
 - **Why not the Docker image?** `lmsysorg/sglang:qwen4` has arm64, but it's 16.1 GB compressed. Our disk was 97% full (~35 GB free) next to the weights, so we used a venv.
 - DFlash2 flags, as on the drafter's card: `--speculative-algorithm DFLASH --speculative-dflash-block-size 8 --speculative-draft-kv-cache-dtype bf16 --speculative-use-block-verification`.
 - The launcher runs `launch/memguard.sh` next to the server. Because SGLang runs on the host, the guard is set to kill the server's processes instead of a container (`KILL_CMD`).
