@@ -351,12 +351,17 @@ charts/*.png              the three charts (1600x900), built from bench/results 
 
 ## Credits
 
-- **Qwen team (Alibaba)** for Qwen 4 and the FP8 release, [`Qwen/Qwen4-35B-A3B-FP8`](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8), Apache-2.0.
-- **vLLM project** for the day-0 `vllm/vllm-openai:qwen4` image (with arm64), the Qwen 4 recipe (`recipes/models/Qwen/Qwen4-35B-A3B.yaml`, #71737), the model support in #71659, and the built-in Engram `disk_offload` path.
-- **FlashInfer** for the kernels that JIT-compile for sm_121 at first start.
-- **RadixArk** for the NVFP4 checkpoint, [`RadixArk/Qwen4-35B-A3B-NVFP4`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4) (Apache-2.0), and the DFlash2 drafter, [`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) (no license on its card; linked, not redistributed).
-- **SGLang** for Qwen 4 day-0 support ([PR #55182](https://github.com/sgl-project/sglang/pull/55182)) and DFlash speculative decoding.
-- **SGLang** cookbook for documenting GB10 settings for this model (`--mem-fraction-static 0.60`, `--ple-offload-backend file`, the SGLang counterpart of the Engram disk offload used here).
+Thank you to everyone whose work this builds on:
+
+- **Qwen team (Alibaba Cloud)** for Qwen 4, the FP8 release we serve, [`Qwen/Qwen4-35B-A3B-FP8`](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8) (Apache-2.0), and the sampling settings on its model card.
+- **vLLM project** ([vllm-project/vllm](https://github.com/vllm-project/vllm)) for the day-0 `vllm/vllm-openai:qwen4` image (with arm64), the model support in [#71659](https://github.com/vllm-project/vllm/pull/71659), and the built-in Engram `disk_offload` path. Apache-2.0.
+- **Thien Tran** for the vLLM Qwen 4 recipe ([recipes.vllm.ai](https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B), `recipes/models/Qwen/Qwen4-35B-A3B.yaml`, [PR #71737](https://github.com/vllm-project/vllm/pull/71737)) that our launchers start from.
+- **FlashInfer** ([flashinfer-ai/flashinfer](https://github.com/flashinfer-ai/flashinfer)) for the kernels that JIT-compile for sm_121 at first start and the NVFP4 expert kernels (`FlashInferExperts`) in the vLLM NVFP4 tier.
+- **[RadixArk](https://huggingface.co/RadixArk)** for the NVFP4 checkpoint, [`RadixArk/Qwen4-35B-A3B-NVFP4`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4) (Apache-2.0), and the DFlash2 drafter, [`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) (no license on its card; linked, not redistributed).
+- **NVIDIA Model Optimizer** ([NVIDIA/Model-Optimizer](https://github.com/NVIDIA/Model-Optimizer)), which RadixArk used (v0.48.0) to make the NVFP4 checkpoint; vLLM and SGLang load its ModelOpt config as-is.
+- **DFlash** by Jian Chen, Yesheng Liang and Zhijian Liu ([paper](https://arxiv.org/abs/2602.06036), [z-lab/dflash](https://github.com/z-lab/dflash)) and **DFlash 2** by Inco AI ([blog](https://inco.ai/blog/dflash2/)): the block-drafting method the drafter is built on.
+- **SGLang** ([sgl-project/sglang](https://github.com/sgl-project/sglang)) for Qwen 4 day-0 support in [PR #55182](https://github.com/sgl-project/sglang/pull/55182) by Qiaolin Yu and co-authors, which runs both SGLang tiers, and DFlash speculative decoding.
+- **SGLang cookbook** ([Qwen4-35B-A3B](https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen4-35B-A3B)) for documenting GB10 settings for this model (`--mem-fraction-static 0.60`, `--ple-offload-backend file`, the SGLang counterpart of the Engram disk offload used here).
 
 ## License
 
