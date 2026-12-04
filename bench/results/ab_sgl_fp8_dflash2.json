@@ -1,0 +1,52 @@
+{
+ "label": "SGLANG FP8 DFLASH2 mem0.65 256K",
+ "ttft_short_s": {
+  "median": 0.153,
+  "runs": [
+   0.151,
+   0.153,
+   0.153
+  ]
+ },
+ "single_decode_tok_s": {
+  "mean": 40.41,
+  "runs": [
+   41.1,
+   39.84,
+   40.28
+  ]
+ },
+ "x4": {
+  "streams": 4,
+  "wall_s": 22.393665145999876,
+  "total_tokens": 2048,
+  "aggregate_tok_s": 91.45443528996543,
+  "per_stream_decode_tok_s": [
+   25.2,
+   23.5,
+   26.0,
+   24.1
+  ],
+  "ttfts_s": [
+   0.631,
+   0.631,
+   0.631,
+   0.631
+  ]
+ },
+ "ttft_8k_cold": {
+  "prompt_tokens": 9028,
+  "ttft_s": 2.445,
+  "dropped_caches": true
+ },
+ "ttft_8k_warm": [
+  {
+   "prompt_tokens": 9025,
+   "ttft_s": 1.954
+  },
+  {
+   "prompt_tokens": 9022,
+   "ttft_s": 1.942
+  }
+ ]
+}

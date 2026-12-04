@@ -1,0 +1,52 @@
+{
+ "label": "SGLANG NVFP4 DFLASH2 mem0.65 256K",
+ "ttft_short_s": {
+  "median": 0.116,
+  "runs": [
+   0.117,
+   0.116,
+   0.112
+  ]
+ },
+ "single_decode_tok_s": {
+  "mean": 49.1,
+  "runs": [
+   48.23,
+   49.68,
+   49.4
+  ]
+ },
+ "x4": {
+  "streams": 4,
+  "wall_s": 17.721971068999665,
+  "total_tokens": 2048,
+  "aggregate_tok_s": 115.56276624232191,
+  "per_stream_decode_tok_s": [
+   30.0,
+   30.4,
+   29.2,
+   29.5
+  ],
+  "ttfts_s": [
+   0.331,
+   0.331,
+   0.219,
+   0.331
+  ]
+ },
+ "ttft_8k_cold": {
+  "prompt_tokens": 9025,
+  "ttft_s": 2.151,
+  "dropped_caches": true
+ },
+ "ttft_8k_warm": [
+  {
+   "prompt_tokens": 9023,
+   "ttft_s": 2.074
+  },
+  {
+   "prompt_tokens": 9025,
+   "ttft_s": 2.129
+  }
+ ]
+}

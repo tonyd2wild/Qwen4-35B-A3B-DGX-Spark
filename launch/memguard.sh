@@ -4,10 +4,12 @@
 #   1) MemFree < 6 GiB       -> drop the page cache (reclaimable, but GB10 reclaims it too slowly under GPU allocations)
 #   2) MemAvailable < 10 GiB -> docker kill the server container
 # Logs events only, plus the lowest MemFree/MemAvailable seen (memguard_low.txt).
-# Env: QWEN4_HOME (log dir, default $HOME/qwen4), CONTAINER (default qwen4-vllm).
+# Env: QWEN4_HOME (log dir, default $HOME/qwen4), CONTAINER (default qwen4-vllm),
+#      KILL_CMD (optional shell command run instead of `docker kill $CONTAINER`, e.g. for the host-run SGLang tier).
 # Dropping caches needs passwordless sudo for: tee /proc/sys/vm/drop_caches
 QWEN4_HOME="${QWEN4_HOME:-$HOME/qwen4}"
 CONTAINER="${CONTAINER:-qwen4-vllm}"
+KILL_CMD="${KILL_CMD:-}"
 mkdir -p "$QWEN4_HOME"
 LOG="$QWEN4_HOME/memguard.log"
 LOW="$QWEN4_HOME/memguard_low.txt"
@@ -24,8 +26,14 @@ while true; do
     { sync; echo 1 | sudo -n tee /proc/sys/vm/drop_caches >/dev/null; } >> "$LOG" 2>&1
   fi
   if [ "$avail" -lt 10485760 ]; then
-    echo "$(date -u +%FT%T) MemAvailable ${avail}kB -> docker kill $CONTAINER" >> "$LOG"
-    docker kill "$CONTAINER" >/dev/null 2>&1; sleep 20
+    if [ -n "$KILL_CMD" ]; then
+      echo "$(date -u +%FT%T) MemAvailable ${avail}kB -> $KILL_CMD" >> "$LOG"
+      bash -c "$KILL_CMD" >/dev/null 2>&1
+    else
+      echo "$(date -u +%FT%T) MemAvailable ${avail}kB -> docker kill $CONTAINER" >> "$LOG"
+      docker kill "$CONTAINER" >/dev/null 2>&1
+    fi
+    sleep 20
   fi
   sleep 1
 done

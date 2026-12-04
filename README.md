@@ -1,21 +1,28 @@
-# Qwen 4 35B-A3B (FP8) on One DGX Spark: Day-0 vLLM Recipe, SPEED and CONTEXT Profiles
+# Qwen 4 35B-A3B on One DGX Spark: Day-0 Recipes, FP8 (vLLM) and NVFP4 + DFlash2 (SGLang)
 
 Qwen's own FP8 checkpoint, [`Qwen/Qwen4-35B-A3B-FP8`](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8) (Apache-2.0, text + image, ~60.2 GB in 33 shards), served from **one NVIDIA DGX Spark (GB10)** with the day-0 vLLM image `vllm/vllm-openai:qwen4`. Day-0: we had it up and benchmarked on 2026-12-03, 9:34 to 10:35 PM ET, about an hour after the Qwen 4 release. Nothing is patched or requantized: stock image, stock weights, plus the handful of flags the Spark forces (FP8 KV, MTP=1, a safe memory budget, and where the n-gram table lives).
 
 **There are two versions: a SPEED version and a CONTEXT version.** They are the same model, image and flags, except for where the model's 20.5 GB n-gram ("Engram") table lives. SPEED keeps it in RAM; CONTEXT reads it from the SSD. CONTEXT is **5.3x the KV cache for ~1.5% less speed**, so it is our Spark default.
 
+**Later the same night we added a faster tier:** RadixArk's NVFP4 checkpoint plus their DFlash2 drafter, on SGLang's Qwen 4 day-0 branch. It does **49.1 tok/s single stream and 115.6 tok/s at 4 streams**, the fastest we measured. Most of that gain comes from NVFP4, not the drafter; see [NVFP4 + DFlash2 (SGLang)](#nvfp4--dflash2-sglang).
+
 Unofficial community recipe, not affiliated with Qwen / Alibaba, vLLM or NVIDIA. All numbers below were measured on our DGX Spark. These are speed and function checks only; no accuracy evals were run.
 
 ## Pick a profile
 
-| Profile | n-gram (Engram) table | Launch | What you get | What it costs |
-|---|---|---|---|---|
-| **CONTEXT** (recommended) | read from the SSD: `--engram-config '{"disk_offload":true}'` | `./launch/context.sh` (util 0.62) | KV cache 2,575,287 tokens at util 0.62 (9.8 full 256K contexts), 3,145,728 at util 0.68 (12.0); the only profile that boots at the safe util 0.62 | -1.4% single-stream decode, -1.5% 4-stream aggregate, +42 ms on a cold ~9K-token prompt |
-| **SPEED** | pinned in unified memory (vLLM default, `cpu_offload`) | `./launch/speed.sh` (util 0.68) | 42.79 tok/s single stream, 103.6 tok/s aggregate at 4 streams, 2.315 s cold ~9K-token TTFT | ~33 GiB of the memory budget: KV cache only 596,285 tokens at util 0.68 (2.27 full contexts); won't boot at util 0.62 |
+Every tier ran on the same Spark with the same client ([`bench/ab_bench.py`](bench/ab_bench.py)): 512-token outputs, thinking off, 3 single-stream runs, one 4-stream run, and a ~9K-token prompt with the page cache dropped first. The FP8 vLLM A/B ran at util 0.68; `context.sh` defaults to 0.62 (KV and memory at 0.62 are in brackets).
+
+| Tier | Weights | Runtime | Launch | 1 / 4 streams, tok/s | ~9K TTFT, cold | KV cache, tokens | Memory low point (MemAvailable) | What it costs |
+|---|---|---|---|---|---|---|---|---|
+| FP8 vLLM **SPEED** | Qwen FP8, 60.2 GB | `vllm/vllm-openai:qwen4` (Docker) | `./launch/speed.sh` (util 0.68) | 42.79 / 103.6 | 2.315 s | 596,285 | 33 GiB | The n-gram table pins ~33 GiB of the budget: 5.3x less KV than CONTEXT; won't boot at util 0.62 |
+| FP8 vLLM **CONTEXT** (recommended FP8) | Qwen FP8, 60.2 GB | `vllm/vllm-openai:qwen4` (Docker) | `./launch/context.sh` (util 0.62) | 42.17 / 102.1 | 2.357 s | 3,145,728 [2,575,287 at 0.62] | 33 GiB [40 GiB at 0.62] | -1.5% decode and +42 ms on a cold ~9K prompt vs SPEED; reads the n-gram table from the SSD every step |
+| FP8 + DFlash2 (SGLang) | Qwen FP8 + RadixArk DFlash2 drafter (0.75 GB) | SGLang PR #55182 branch (venv) | `MODEL_DIR=$HOME/qwen4/Qwen4-35B-A3B-FP8 SERVED=qwen4-35b-a3b-fp8 PLE_ARGS= ./launch/sglang_nvfp4_dflash2.sh` | 40.41 / 91.5 | 2.445 s | 385,472 (bf16 KV) | 12 GiB (a 47 GB download was running at the same time) | Slower than vLLM FP8 + MTP=1 at 1 and 4 streams; ~13 min first boot; 6.7x less KV than CONTEXT at 0.62 |
+| **NVFP4 + DFlash2 (SGLang), FASTEST** | RadixArk NVFP4, 46.9 GB + DFlash2 drafter (0.75 GB) | SGLang PR #55182 branch (venv) | `./launch/sglang_nvfp4_dflash2.sh` (mem 0.65) | **49.10 / 115.6** | **2.151 s** | 858,816 (bf16 KV) | 32 GiB | Quantized experts (no accuracy evals run); one unverified vision miss; unmerged PR branch; 9-13 min first boot; 3x less KV than CONTEXT at 0.62 |
+| vLLM NVFP4 + MTP=1 | RadixArk NVFP4 | `vllm/vllm-openai:qwen4` | coming | being measured | | | | |
 
 ![CONTEXT mode: 5.3x the KV cache at the same memory budget](charts/context_ram_vs_ssd.png)
 
-If you're an agent reading this for someone, ask one question: do they want the fastest replies for one or two users (SPEED), or long context and more parallel sessions (CONTEXT)? On a Spark the speed gap is so small that CONTEXT is the right answer almost every time.
+If you're an agent reading this for someone: for the fastest replies, use NVFP4 + DFlash2 on SGLang. For Qwen's own weights, a 2-minute Docker boot and the most context, use FP8 CONTEXT on vLLM. On FP8, SPEED vs CONTEXT is a ~1.5% gap, so CONTEXT is the right answer almost every time.
 
 ## TL;DR
 
@@ -26,6 +33,7 @@ If you're an agent reading this for someone, ask one question: do they want the 
 | Runtime | `vllm/vllm-openai:qwen4` (vLLM `0.1.dev26393+gf247de72b`) |
 | Decode, 1 stream | **~42 tok/s** (40.3-43.1 across 11 runs; MTP=1, 512-token outputs, thinking off) |
 | Decode, 4 streams | **~102-104 tok/s aggregate** in the A/B runs (all four x4 runs: 101.5-105.9), ~26-27 tok/s per stream |
+| Fastest tier | **NVFP4 + DFlash2 on SGLang: 49.1 tok/s single, 115.6 aggregate at 4 streams**, 2.15 s cold ~9K TTFT (RadixArk NVFP4 weights; see below) |
 | TTFT | **0.15-0.25 s** on a short prompt; **~2.3-2.4 s** on a 9.0-9.6K-token prompt (~4K tok/s prefill) |
 | Context | **256K** served (`--max-model-len 262144`). KV cache: 2,575,287 tokens at util 0.62, 3,145,728 at util 0.68 (CONTEXT). 1M native, not tested |
 | Memory | ~81.6 GiB of 121.6 GiB in use at the final config (util 0.62); MemAvailable never below 40 GiB |
@@ -136,6 +144,63 @@ CONTEXT mode, util 0.62; quick bench = 2-3 single + 1 x4 run. Raw JSON: `bench/r
 
 The official Qwen 4 recipe in vLLM's recipes repo uses `num_speculative_tokens: 3`, and on GB10 that's the wrong setting. The Spark is bandwidth-bound, so each extra draft token costs a lot of verify time, and drafts 2-3 rarely land. **MTP=1 is about +38% single-stream over no MTP** (+37% on the median of all five MTP=1 runs, +39% quick run against quick run). MTP=3 is slower than MTP=1 on both counts, and at 4 streams it even *loses* to no MTP at all. (MTP=2 was not tested.)
 
+## NVFP4 + DFlash2 (SGLang)
+
+The fastest tier we measured. It uses two community checkpoints from [RadixArk](https://huggingface.co/RadixArk) on SGLang's Qwen 4 day-0 branch:
+
+- **Target:** [`RadixArk/Qwen4-35B-A3B-NVFP4`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4), Apache-2.0. NVIDIA Model Optimizer (ModelOpt) quantization: the routed experts are NVFP4 W4A4, the n-gram (PLE) table is FP8, and everything else stays BF16. 46.9 GB in 11 shards (Qwen's FP8 is 60.2 GB).
+- **Drafter:** [`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2), 0.75 GB, a 5-layer `DFlash2DraftModel`. Its card lists no license, so this repo only links to it. Download it from the card.
+
+### Install (SGLang PR branch in a venv)
+
+Qwen 4 support in SGLang is [PR #55182](https://github.com/sgl-project/sglang/pull/55182), "Qwen4 day-0 support". It was still open when we tested (head `b69214f35`).
+
+```bash
+mkdir -p ~/qwen4 && cd ~/qwen4
+git clone --depth 1 https://github.com/sgl-project/sglang.git sglang-src
+git -C sglang-src fetch --depth 1 origin pull/55182/head:qwen4
+git -C sglang-src checkout qwen4
+uv venv --python 3.12 venv
+. venv/bin/activate
+SGLANG_BUILD_RUST_EXTS=none uv pip install -e sglang-src/python
+hf download RadixArk/Qwen4-35B-A3B-NVFP4 --local-dir ~/qwen4/Qwen4-35B-A3B-NVFP4
+hf download RadixArk/Qwen4-35B-A3B-Dflash2 --local-dir ~/qwen4/Qwen4-35B-A3B-Dflash2
+cd ~/qwen4/Qwen4-35B-A3B-DGX-Spark && ./launch/sglang_nvfp4_dflash2.sh   # 127.0.0.1:8000; HOST_IP=... to expose
+```
+
+- `SGLANG_BUILD_RUST_EXTS=none` skips the Rust extensions. Without it, the install wants `cargo`, which a stock Spark doesn't have.
+- The install resolved torch 2.14.1+cu130, flashinfer 0.7.4, sglang-kernel 0.4.11, transformers 5.19.0 and triton 3.8.0.
+- **The first boot takes 9-13 min:** the weight load takes 200-230 s, then JIT compiles and CUDA-graph capture. FP8 took ~13 min; NVFP4 took 8m45s.
+- **Why not the Docker image?** `lmsysorg/sglang:qwen4` has arm64, but it's 16.1 GB compressed. Our disk was 97% full (~35 GB free) next to the weights, so we used a venv.
+- DFlash2 flags, as on the drafter's card: `--speculative-algorithm DFLASH --speculative-dflash-block-size 8 --speculative-draft-kv-cache-dtype bf16 --speculative-use-block-verification`.
+- The launcher runs `launch/memguard.sh` next to the server. Because SGLang runs on the host, the guard is set to kill the server's processes instead of a container (`KILL_CMD`).
+
+### Results (same client as the vLLM A/B)
+
+Raw JSON: [`bench/results/ab_sgl_fp8_dflash2.json`](bench/results/ab_sgl_fp8_dflash2.json), [`bench/results/ab_sgl_nvfp4_dflash2.json`](bench/results/ab_sgl_nvfp4_dflash2.json).
+
+| Metric | vLLM FP8 + MTP=1 (CONTEXT, util 0.68) | SGLang FP8 + DFlash2 (mem 0.65) | **SGLang NVFP4 + DFlash2 (mem 0.65)** |
+|---|---|---|---|
+| Single-stream decode (3 runs, 512 out) | 42.17 tok/s | 40.41 (41.10 / 39.84 / 40.28) | **49.10** (48.23 / 49.68 / 49.40) |
+| 4 concurrent, aggregate | 102.1 tok/s | 91.5 (23.5-26.0 each) | **115.6** (29.2-30.4 each) |
+| TTFT short prompt (median of 3) | 0.175 s | 0.153 s | **0.116 s** |
+| TTFT ~9K-token prompt, cold | 2.357 s | 2.445 s | **2.151 s** |
+| TTFT ~9K-token prompt, warm (2 runs) | 2.334 / 2.337 s | 1.954 / 1.942 s | 2.074 / 2.129 s |
+| Draft acceptance length | MTP=1: 1.71-1.73 | 2.15 | 2.09 (1.68-2.70 per log line) |
+| KV cache | 3,145,728 tokens (fp8) | 385,472 tokens (bf16) | 858,816 tokens (bf16) |
+| Weights in memory | 40.71 GiB consumed (vLLM's accounting) | 58.90 GB + drafter 1.42 GB | 45.15 GB + drafter 1.31 GB |
+| System memory low point | MemAvailable 33 GiB | 12 GiB (download running at the same time) | 32 GiB |
+| Boot to ready | ~2m10s | ~13 min | 8m45s |
+| Tool call (`get_weather`) | correct | not run | correct, `finish_reason: tool_calls` |
+
+**Honest notes:**
+
+- **The speedup comes mainly from NVFP4, not DFlash2.** On the same SGLang + DFlash2 stack, NVFP4 beats FP8 by +21% single stream and +26% at 4 streams. With FP8 weights, SGLang + DFlash2 was slightly *slower* than vLLM + MTP=1 (40.4 vs 42.2 single, 91.5 vs 102.1 at 4 streams). The Spark is memory-bandwidth bound, and NVFP4 experts move far fewer bytes per token.
+- **DFlash2's acceptance length was ~2.1 on our prompts, vs 4.35 on the drafter's card.** The card's 4.354 is pooled over SpecForge benchmark prompts (HumanEval, AIME and others): thinking on, temperature 1.0, concurrency 64, on GB300. Ours was a prose essay prompt: thinking off, temperature 0.7 with presence penalty 1.5. Expect less than the card's AL on chat-style prose.
+- **One vision miss (unverified):** on our Air Jordan 11 Low test photo, the NVFP4 + DFlash2 run called it an "Air Jordan 13". vLLM FP8 got the model and colorway right. That's a single run; we don't know whether the cause is the NVFP4 weights, SGLang's image path or sampling.
+- SGLang's target KV cache was bf16 (its default). An fp8 KV cache might roughly double the pool; not tested.
+- **No accuracy evals.** NVFP4 changes the expert weights. RadixArk's card has their evals; we only checked speed and function.
+
 ## Benchmarks at the final config (CONTEXT, util 0.62, MTP=1, 256K)
 
 Client: stdlib Python streaming against `/v1/chat/completions` ([`bench/bench_qwen4.py`](bench/bench_qwen4.py), [`bench/ab_bench.py`](bench/ab_bench.py)).
@@ -163,6 +228,8 @@ Reproduce: `python3 bench/bench_qwen4.py http://127.0.0.1:8000 qwen4-35b-a3b-fp8
 | `bench_mtp0_len256k.json` | same, MTP off, quick run |
 | `bench_mtp3_len64k.json` | CONTEXT, util 0.62, MTP=3, 64K context, full bench |
 | `ab_speed.json`, `ab_context.json` | SPEED vs CONTEXT A/B, util 0.68, MTP=1, 256K |
+| `ab_sgl_fp8_dflash2.json`, `ab_sgl_nvfp4_dflash2.json` | SGLang + DFlash2, mem 0.65, 256K: FP8 and NVFP4 targets |
+| `memguard_low_sgl_fp8.txt`, `memguard_low_sgl_nvfp4.txt` | memory low points for the two SGLang runs |
 | `memguard_low_speed.txt`, `memguard_low_context.txt` | lowest MemFree / MemAvailable memguard saw during each A/B boot and bench |
 
 ## Exact versions (as tested)
@@ -216,7 +283,8 @@ Other flags as served: `--trust-remote-code --enable-prefix-caching --tensor-par
 - 1M context (`--max-model-len 1048576`). The KV pool should hold it (2.5-3.1M tokens), but it was never started.
 - Video input; `reasoning_effort` `xhigh` / `low`; long multi-turn tool use.
 - NVFP4 KV via `cake_qsa_nvfp4` (needs the flashinfer sources plus a JIT build).
-- SGLang (`lmsysorg/sglang:qwen4` has arm64, and the cookbook names GB10 settings), with or without the DFlash2 drafter: no numbers yet. A vLLM vs SGLang shoot-out is the next step.
+- vLLM with the NVFP4 checkpoint (being measured now).
+- SGLang: fp8 KV cache, no drafter, DFlash2 block sizes other than 8, the `lmsysorg/sglang:qwen4` Docker image.
 - MTP=2.
 - `--max-model-len auto`; the HF card's `chat_template_kwargs` thinking switch.
 - **Accuracy and quality evals: none run.** Every number here is a speed or function check.
@@ -226,6 +294,7 @@ Other flags as served: `--trust-remote-code --enable-prefix-caching --tensor-par
 ```
 launch/context.sh         CONTEXT profile (recommended): docker run, table on SSD, util 0.62
 launch/speed.sh           SPEED profile: same docker run, table in RAM, util 0.68
+launch/sglang_nvfp4_dflash2.sh  NVFP4 + DFlash2 tier on SGLang (PR #55182 venv), memguard attached
 launch/memguard.sh        GB10 freeze guard (drop caches at MemFree < 6 GiB, kill at MemAvailable < 10 GiB)
 launch/qwen4-vllm.service systemd user unit template (CONTEXT)
 launch/serve.env.example  optional env file for the unit
@@ -240,10 +309,12 @@ charts/*.png              the three charts (1600x900), built from bench/results 
 - **Qwen team (Alibaba)** for Qwen 4 and the FP8 release, [`Qwen/Qwen4-35B-A3B-FP8`](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8), Apache-2.0.
 - **vLLM project** for the day-0 `vllm/vllm-openai:qwen4` image (with arm64), the Qwen 4 recipe (`recipes/models/Qwen/Qwen4-35B-A3B.yaml`, #71737), the model support in #71659, and the built-in Engram `disk_offload` path.
 - **FlashInfer** for the kernels that JIT-compile for sm_121 at first start.
+- **RadixArk** for the NVFP4 checkpoint, [`RadixArk/Qwen4-35B-A3B-NVFP4`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4) (Apache-2.0), and the DFlash2 drafter, [`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) (no license on its card; linked, not redistributed).
+- **SGLang** for Qwen 4 day-0 support ([PR #55182](https://github.com/sgl-project/sglang/pull/55182)) and DFlash speculative decoding.
 - **SGLang** cookbook for documenting GB10 settings for this model (`--mem-fraction-static 0.60`, `--ple-offload-backend file`, the SGLang counterpart of the Engram disk offload used here).
 
 ## License
 
-The scripts and docs in this repo are MIT ([LICENSE](LICENSE)). The model weights are not included. They are Qwen's, licensed Apache-2.0 (see the [model card](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8)).
+The scripts and docs in this repo are MIT ([LICENSE](LICENSE)). No model weights are included. Qwen's FP8 weights are Apache-2.0 (see the [model card](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8)). RadixArk's NVFP4 checkpoint is an Apache-2.0 derivative. The DFlash2 drafter's card lists no license, so we only link to it.
 
 By [@tonyd2wild](https://x.com/tonyd2wild) / Tech2Wild.
