@@ -1,0 +1,52 @@
+{
+ "label": "CONTEXT util0.68 MTP1 256K",
+ "ttft_short_s": {
+  "median": 0.175,
+  "runs": [
+   0.469,
+   0.175,
+   0.173
+  ]
+ },
+ "single_decode_tok_s": {
+  "mean": 42.17,
+  "runs": [
+   42.4,
+   42.05,
+   42.06
+  ]
+ },
+ "x4": {
+  "streams": 4,
+  "wall_s": 20.060118243000034,
+  "total_tokens": 2048,
+  "aggregate_tok_s": 102.0931170590008,
+  "per_stream_decode_tok_s": [
+   26.5,
+   26.6,
+   26.2,
+   26.0
+  ],
+  "ttfts_s": [
+   0.385,
+   0.385,
+   0.373,
+   0.384
+  ]
+ },
+ "ttft_8k_cold": {
+  "prompt_tokens": 9025,
+  "ttft_s": 2.357,
+  "dropped_caches": true
+ },
+ "ttft_8k_warm": [
+  {
+   "prompt_tokens": 9023,
+   "ttft_s": 2.334
+  },
+  {
+   "prompt_tokens": 9024,
+   "ttft_s": 2.337
+  }
+ ]
+}

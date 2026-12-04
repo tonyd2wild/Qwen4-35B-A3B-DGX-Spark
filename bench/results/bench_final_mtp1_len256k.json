@@ -1,0 +1,74 @@
+{
+  "plain_chat": {
+    "reply": "A DGX Spark is NVIDIA's compact, portable AI computing workstation designed to bring desktop-class deep learning and AI development capabilities\u2014such as model training, fine-tuning, and inference\u2014in a small form factor suitable for individual developers and edge deployment scenarios.",
+    "ttft_s": 0.3526716320000105,
+    "tokens": 51
+  },
+  "thinking_chat": {
+    "reply": "391",
+    "reasoning_chars": 12,
+    "tokens": 16,
+    "decode_tok_s": 53.77650218959599
+  },
+  "single_stream": [
+    {
+      "ttft_s": 0.185,
+      "tokens": 512,
+      "decode_tok_s": 42.21,
+      "prompt_tokens": 62
+    },
+    {
+      "ttft_s": 0.152,
+      "tokens": 512,
+      "decode_tok_s": 40.7,
+      "prompt_tokens": 62
+    },
+    {
+      "ttft_s": 0.184,
+      "tokens": 512,
+      "decode_tok_s": 40.27,
+      "prompt_tokens": 62
+    }
+  ],
+  "x4": {
+    "streams": 4,
+    "wall_s": 20.18166545600002,
+    "total_tokens": 2048,
+    "aggregate_tok_s": 101.47824541364244,
+    "per_stream_decode_tok_s": [
+      25.7,
+      26.5,
+      26.0,
+      26.5
+    ],
+    "ttfts_s": [
+      0.282,
+      0.383,
+      0.382,
+      0.382
+    ]
+  },
+  "ttft_long_prompt": {
+    "prompt_tokens": 9639,
+    "ttft_s": 2.379
+  },
+  "vision": {
+    "reply": "Based on the image provided, the main subject is a pair of **sneakers** (specifically, a style resembling an Air Jordan 11 Low).\n\nHere is a description in two sentences:\nA hand holds up a white and light blue high-top sneaker featuring a glossy patent leather mud guard and a translucent icy blue sole. The background reveals a collection of other athletic shoes arranged on white shelving units.",
+    "ttft_s": 0.494,
+    "prompt_tokens": 1002
+  },
+  "tool_call": {
+    "tool_calls": [
+      {
+        "id": "call_915fd3cd4dd84c178b1e893d",
+        "type": "function",
+        "function": {
+          "name": "get_weather",
+          "arguments": "{\"city\": \"Atlanta\", \"unit\": \"f\"}"
+        }
+      }
+    ],
+    "content": null,
+    "finish_reason": "tool_calls"
+  }
+}

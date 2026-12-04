@@ -1,0 +1,1 @@
+{"single_stream": [{"ttft_s": 0.225, "tokens": 512, "decode_tok_s": 30.59}, {"ttft_s": 0.141, "tokens": 512, "decode_tok_s": 30.59}], "x4": {"streams": 4, "wall_s": 23.066807169999947, "total_tokens": 2048, "aggregate_tok_s": 88.78558635820099, "per_stream_decode_tok_s": [22.5, 22.5, 22.5, 22.5], "ttfts_s": [0.365, 0.374, 0.373, 0.373]}}

@@ -1,0 +1,21 @@
+# systemd USER unit for the CONTEXT profile. Install:
+#   mkdir -p ~/.config/systemd/user && cp launch/qwen4-vllm.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload && systemctl --user enable --now qwen4-vllm
+#   sudo loginctl enable-linger "$USER"     # start at boot without a login session
+# %h = your home directory. Edit ExecStart if you cloned the repo elsewhere,
+# or point it at launch/speed.sh for the SPEED profile.
+[Unit]
+Description=Qwen4-35B-A3B-FP8 on vLLM (vllm/vllm-openai:qwen4), one DGX Spark
+
+[Service]
+Type=simple
+EnvironmentFile=-%h/qwen4/serve.env
+ExecStart=%h/qwen4/Qwen4-35B-A3B-DGX-Spark/launch/context.sh
+ExecStop=/usr/bin/docker stop -t 30 qwen4-vllm
+Restart=on-failure
+RestartSec=30
+TimeoutStartSec=0
+TimeoutStopSec=60
+
+[Install]
+WantedBy=default.target

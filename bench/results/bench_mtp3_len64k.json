@@ -1,0 +1,74 @@
+{
+  "plain_chat": {
+    "reply": "I'm not confident I can identify what \"DGX Spark\" refers to with certainty \u2014 it doesn't match any widely known product or concept in my training data. It's possible you may be thinking of something like **NVIDIA DGX** (a line of AI supercomputing systems), a similarly named product, or something that emerged after my knowledge cutoff. Could you provide more context about where you encountered the term?",
+    "ttft_s": 0.19450297899999214,
+    "tokens": 86
+  },
+  "thinking_chat": {
+    "reply": "391",
+    "reasoning_chars": 12,
+    "tokens": 16,
+    "decode_tok_s": 49.16526008680786
+  },
+  "single_stream": [
+    {
+      "ttft_s": 0.218,
+      "tokens": 512,
+      "decode_tok_s": 34.62,
+      "prompt_tokens": 62
+    },
+    {
+      "ttft_s": 0.165,
+      "tokens": 512,
+      "decode_tok_s": 35.85,
+      "prompt_tokens": 62
+    },
+    {
+      "ttft_s": 0.2,
+      "tokens": 512,
+      "decode_tok_s": 35.04,
+      "prompt_tokens": 62
+    }
+  ],
+  "x4": {
+    "streams": 4,
+    "wall_s": 25.115976839999973,
+    "total_tokens": 2048,
+    "aggregate_tok_s": 81.54172195040144,
+    "per_stream_decode_tok_s": [
+      20.7,
+      20.9,
+      20.9,
+      20.7
+    ],
+    "ttfts_s": [
+      0.416,
+      0.389,
+      0.416,
+      0.416
+    ]
+  },
+  "ttft_long_prompt": {
+    "prompt_tokens": 9639,
+    "ttft_s": 2.42
+  },
+  "vision": {
+    "reply": "The main subject of this image is a pair of sneakers, specifically an Air Jordan 11 Retro High OG \"University Blue\" colorway. The shoe features a white upper with vibrant university blue patent leather overlays and a translucent icy blue outsole. It's being held up by someone wearing a camouflage-patterned jacket, likely in a sneaker collection or retail setting, as other athletic shoes are visible on shelves in the background.",
+    "ttft_s": 0.517,
+    "prompt_tokens": 1002
+  },
+  "tool_call": {
+    "tool_calls": [
+      {
+        "id": "call_2835002b25074a259b8286c4",
+        "type": "function",
+        "function": {
+          "name": "get_weather",
+          "arguments": "{\"city\": \"Atlanta\", \"unit\": \"f\"}"
+        }
+      }
+    ],
+    "content": null,
+    "finish_reason": "tool_calls"
+  }
+}

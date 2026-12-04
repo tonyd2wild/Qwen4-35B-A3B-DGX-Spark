@@ -1,0 +1,52 @@
+{
+ "label": "SPEED util0.68 MTP1 256K",
+ "ttft_short_s": {
+  "median": 0.218,
+  "runs": [
+   0.412,
+   0.218,
+   0.166
+  ]
+ },
+ "single_decode_tok_s": {
+  "mean": 42.79,
+  "runs": [
+   43.1,
+   42.66,
+   42.61
+  ]
+ },
+ "x4": {
+  "streams": 4,
+  "wall_s": 19.760573701000112,
+  "total_tokens": 2048,
+  "aggregate_tok_s": 103.64071564867308,
+  "per_stream_decode_tok_s": [
+   27.1,
+   26.9,
+   26.7,
+   26.4
+  ],
+  "ttfts_s": [
+   0.376,
+   0.368,
+   0.374,
+   0.374
+  ]
+ },
+ "ttft_8k_cold": {
+  "prompt_tokens": 9022,
+  "ttft_s": 2.315,
+  "dropped_caches": true
+ },
+ "ttft_8k_warm": [
+  {
+   "prompt_tokens": 9022,
+   "ttft_s": 2.276
+  },
+  {
+   "prompt_tokens": 9025,
+   "ttft_s": 2.308
+  }
+ ]
+}
