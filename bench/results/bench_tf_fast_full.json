@@ -1,0 +1,69 @@
+{
+  "plain_chat": {
+    "reply": "A DGX Spark is NVIDIA's compact, personal AI computing system designed for individual developers and small teams, powered by the GB10 Grace Blackwell Superchip and optimized for running and fine-tuning AI models locally.",
+    "ttft_s": 0.0745831970002655,
+    "tokens": 45
+  },
+  "thinking_chat": {
+    "reply": "391",
+    "reasoning_chars": 12,
+    "tokens": 16,
+    "decode_tok_s": 109.93615018349784
+  },
+  "single_stream": [
+    {
+      "ttft_s": 0.089,
+      "tokens": 512,
+      "decode_tok_s": 66.11,
+      "prompt_tokens": 62
+    },
+    {
+      "ttft_s": 0.087,
+      "tokens": 512,
+      "decode_tok_s": 67.81,
+      "prompt_tokens": 62
+    },
+    {
+      "ttft_s": 0.085,
+      "tokens": 512,
+      "decode_tok_s": 62.73,
+      "prompt_tokens": 62
+    }
+  ],
+  "x4": {
+    "streams": 4,
+    "wall_s": 14.594063644000016,
+    "total_tokens": 2048,
+    "aggregate_tok_s": 140.331031161563,
+    "per_stream_decode_tok_s": [
+      36.9,
+      36.3,
+      35.9,
+      38.5
+    ],
+    "ttfts_s": [
+      0.095,
+      0.188,
+      0.376,
+      0.282
+    ]
+  },
+  "ttft_long_prompt": {
+    "prompt_tokens": 9639,
+    "ttft_s": 2.368
+  },
+  "tool_call": {
+    "tool_calls": [
+      {
+        "id": "call_3cac4de1878d2d8a5fc06aba",
+        "type": "function",
+        "function": {
+          "name": "get_weather",
+          "arguments": "{\"city\":\"Atlanta\",\"unit\":\"f\"}"
+        }
+      }
+    ],
+    "content": null,
+    "finish_reason": "tool_calls"
+  }
+}

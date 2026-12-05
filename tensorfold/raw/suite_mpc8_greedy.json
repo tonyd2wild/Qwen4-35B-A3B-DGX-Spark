@@ -1,0 +1,485 @@
+{
+ "label": "mpc8",
+ "mode": "greedy",
+ "effort": "none",
+ "runs": 1,
+ "max_tokens": 512,
+ "rf": false,
+ "utc": "2026-12-04T22:50:03+00:00",
+ "prompts": {
+  "code_py": {
+   "type": "CODE",
+   "runs": [
+    {
+     "ttft_s": 0.1316,
+     "prompt_tokens": 171,
+     "completion_tokens": 428,
+     "finish": "stop",
+     "decode_tok_s": 152.85,
+     "e2e_s": 2.925,
+     "content": "```python\ndef merge_intervals(intervals):\n    if not intervals:\n        return []\n    sorted_intervals = sorted(intervals, key=lambda x: (x[0], x[1]))\n    merged = [list(sorted_intervals[0])]\n    for start, end in sorted_intervals[1:]:\n        if start <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], end)\n        else:\n            merged.append([start, end])\n    return merged\n\n\ndef test_empty_input():\n    assert merge_intervals([]) == []\n\n\ndef test_single_interval():\n    assert merge_intervals([[1, 5]]) == [[1, 5]]\n\n\ndef test_unsorted_input():\n    assert merge_intervals([[3, 7], [1, 4], [8, 10]]) == [[1, 7], [8, 10]]\n\n\ndef test_nested_intervals():\n    assert merge_intervals([[1, 10], [2, 5], [3, 7]]) == [[1, 10]]\n\n\ndef test_touching_intervals():\n    assert merge_intervals([[1, 3], [3, 5], [5, 8]]) == [[1, 8]]\n\n\ndef test_overlapping_and_disjoint():\n    assert merge_intervals([[1, 3], [2, 6], [8, 10], [15, 18]]) == [[1, 6], [8, 10], [15, 18]]\n\n\ndef test_does_not_modify_input():\n    original = [[3, 7], [1, 4], [8, 10]]\n    copy = [iv[:] for iv in original]\n    merge_intervals(original)\n    assert original == copy\n\n\ndef test_duplicate_intervals():\n    assert merge_intervals([[1, 5], [1, 5], [2, 3]]) == [[1, 5]]\n```",
+     "reasoning": "",
+     "tool_calls": [],
+     "tf_tok_s": 152.8385324913865,
+     "tf_prefill_s": 0.12866246,
+     "tokens_per_round": 5.035294117647059,
+     "accepted": 343,
+     "drafted": 552,
+     "pass": true,
+     "why": "PASS 8\n"
+    }
+   ],
+   "ttft_s": 0.1316,
+   "decode_tok_s": 152.85,
+   "tokens_per_round": 5.035294117647059,
+   "completion_tokens": 428,
+   "prompt_tokens": 171,
+   "pass": true
+  },
+  "code_rs": {
+   "type": "CODE",
+   "runs": [
+    {
+     "ttft_s": 0.1208,
+     "prompt_tokens": 150,
+     "completion_tokens": 447,
+     "finish": "stop",
+     "decode_tok_s": 147.88,
+     "e2e_s": 3.137,
+     "content": "```rust\npub fn is_balanced(s: &str) -> bool {\n    let mut stack: Vec<char> = Vec::new();\n    for ch in s.chars() {\n        match ch {\n            '(' | '[' | '{' => stack.push(ch),\n            ')' | ']' | '}' => {\n                let expected = match ch {\n                    ')' => '(',\n                    ']' => '[',\n                    '}' => '{',\n                    _ => unreachable!(),\n                };\n                match stack.pop() {\n                    top if top == expected => {}\n                    _ => return false,\n                }\n            }\n            _ => {}\n        }\n    }\n    stack.is_empty()\n}\n\n#[cfg(test)]\nmod tests {\n    use super::is_balanced;\n\n    #[test]\n    fn empty_string() {\n        assert!(is_balanced(\"\"));\n    }\n\n    #[test]\n    fn simple_pairs() {\n        assert!(is_balanced(\"()\"));\n        assert!(is_balanced(\"[]\"));\n        assert!(is_balanced(\"{}\"));\n        assert!(is_balanced(\"()[]{}\"));\n    }\n\n    #[test]\n    fn nested_brackets() {\n        assert!(is_balanced(\"([{}])\"));\n        assert!(is_balanced(\"{[()]}\"));\n    }\n\n    #[test]\n    fn wrong_order() {\n        assert!(!is_balanced(\"(]\"));\n        assert!(!is_balanced(\"([)]\"));\n        assert!(!is_balanced(\"{(]}\"));\n    }\n\n    #[test]\n    fn unmatched_closer() {\n        assert!(!is_balanced(\")\"));\n        assert!(!is_balanced(\"())\"));\n        assert!(!is_balanced(\"hello)world\"));\n    }\n\n    #[test]\n    fn unmatched_opener() {\n        assert!(!is_balanced(\"(\"));\n        assert!(!is_balanced(\"(()\"));\n        assert!(!is_balanced(\"{[(\"));\n    }\n}\n```",
+     "reasoning": "",
+     "tool_calls": [],
+     "tf_tok_s": 147.8693896178639,
+     "tf_prefill_s": 0.119410945,
+     "tokens_per_round": 4.705263157894737,
+     "accepted": 352,
+     "drafted": 583,
+     "pass": true,
+     "why": "shape only (no rustc on box)"
+    }
+   ],
+   "ttft_s": 0.1208,
+   "decode_tok_s": 147.88,
+   "tokens_per_round": 4.705263157894737,
+   "completion_tokens": 447,
+   "prompt_tokens": 150,
+   "pass": true
+  },
+  "math_shop": {
+   "type": "MATH",
+   "runs": [
+    {
+     "ttft_s": 0.115,
+     "prompt_tokens": 143,
+     "completion_tokens": 350,
+     "finish": "stop",
+     "decode_tok_s": 180.8,
+     "e2e_s": 2.046,
+     "content": "# Solving Maria's Purchase Step by Step\n\n## Step 1: Calculate the cost of pencils\n\nPencils are sold at 3 for $0.75.\n\nMaria buys 18 pencils.\n\nNumber of pencil sets: 18 \u00f7 3 = 6 sets\n\nCost of pencils: 6 \u00d7 $0.75 = **$4.50**\n\n## Step 2: Calculate the cost of notebooks before coupon\n\nNotebooks cost $2.40 each.\n\nMaria buys 7 notebooks.\n\nCost of notebooks: 7 \u00d7 $2.40 = **$16.80**\n\n## Step 3: Apply the 15% coupon to notebooks only\n\nDiscount on notebooks: $16.80 \u00d7 0.15 = $2.52\n\nCost of notebooks after coupon: $16.80 \u2212 $2.52 = **$14.28**\n\n## Step 4: Calculate the subtotal\n\nSubtotal = Cost of pencils + Cost of notebooks after coupon\n\nSubtotal = $4.50 + $14.28 = **$18.78**\n\n## Step 5: Apply 8% sales tax to the whole purchase\n\nSales tax: $18.78 \u00d7 0.08 = $1.5024\n\n## Step 6: Calculate the total\n\nTotal = $18.78 + $1.5024 = $20.2824\n\nRounded to the nearest cent: **$20.28**\n\nFINAL: 20.28",
+     "reasoning": "",
+     "tool_calls": [],
+     "tf_tok_s": 180.71555258209028,
+     "tf_prefill_s": 0.111872244,
+     "tokens_per_round": 5.833333333333333,
+     "accepted": 291,
+     "drafted": 367,
+     "pass": true,
+     "why": "FINAL: 20.28"
+    }
+   ],
+   "ttft_s": 0.115,
+   "decode_tok_s": 180.8,
+   "tokens_per_round": 5.833333333333333,
+   "completion_tokens": 350,
+   "prompt_tokens": 143,
+   "pass": true
+  },
+  "math_train": {
+   "type": "MATH",
+   "runs": [
+    {
+     "ttft_s": 0.112,
+     "prompt_tokens": 134,
+     "completion_tokens": 450,
+     "finish": "stop",
+     "decode_tok_s": 157.3,
+     "e2e_s": 2.967,
+     "content": "# Solving the Train Catch-Up Problem\n\n## Setting Up the Problem\n\n**Given:**\n- Train A: departs at 9:15 AM, speed = 72 km/h\n- Train B: departs at 9:55 AM (40 minutes later), speed = 96 km/h\n- Both travel in the same direction on parallel tracks\n\n## Step 1: Find the Head Start Distance\n\nWhen Train B departs at 9:55 AM, Train A has been traveling for 40 minutes = 40/60 = 2/3 hours.\n\nHead start distance of Train A:\n$$d_{head} = 72 \\times \\frac{2}{3} = 48 \\text{ km}$$\n\n## Step 2: Find the Relative Speed\n\nTrain B is faster, so it closes the gap at:\n$$v_{relative} = 96 - 72 = 24 \\text{ km/h}$$\n\n## Step 3: Find the Time to Catch Up\n\nTime for Train B to close the 48 km gap:\n$$t = \\frac{48}{24} = 2 \\text{ hours}$$\n\n## Step 4: Determine the Clock Time\n\nTrain B departs at 9:55 AM and travels for 2 hours:\n$$9:55 \\text{ AM} + 2 \\text{ hours} = 11:55 \\text{ AM}$$\n\n## Step 5: Calculate the Distance from the Station\n\nDistance traveled by Train B in 2 hours:\n$$d = 96 \\times 2 = 192 \\text{ km}$$\n\n**Verification with Train A:** Train A has traveled for 40 min + 2 hr = 2 hr 40 min = 8/3 hours:\n$$d = 72 \\times \\frac{8}{3} = 192 \\text{ km} \u2713$$\n\n## Final Answer\n\nFINAL: 11:55 AM, 192 km",
+     "reasoning": "",
+     "tool_calls": [],
+     "tf_tok_s": 157.29010975147563,
+     "tf_prefill_s": 0.110520773,
+     "tokens_per_round": 5.056179775280899,
+     "accepted": 361,
+     "drafted": 551,
+     "pass": true,
+     "why": "FINAL: 11:55 AM, 192 km"
+    }
+   ],
+   "ttft_s": 0.112,
+   "decode_tok_s": 157.3,
+   "tokens_per_round": 5.056179775280899,
+   "completion_tokens": 450,
+   "prompt_tokens": 134,
+   "pass": true
+  },
+  "prose_gpu": {
+   "type": "PROSE",
+   "runs": [
+    {
+     "ttft_s": 0.0848,
+     "prompt_tokens": 62,
+     "completion_tokens": 512,
+     "finish": "length",
+     "decode_tok_s": 69.52,
+     "e2e_s": 7.435,
+     "content": "# The GPU: From Fixed-Function Pipelines to Modern AI Accelerators\n\n## Introduction\n\nThe Graphics Processing Unit (GPU) stands as one of the most remarkable examples of technological evolution in computing history. What began as a specialized chip designed solely to accelerate the rendering of two-dimensional graphics and later three-dimensional scenes has transformed into a massively parallel computational engine that powers everything from scientific simulations to large language models. This essay traces the arc of GPU development from its earliest manifestations in the 1990s through the programmable revolution of the mid-2000s, and onward to its current role as the primary accelerator for artificial intelligence workloads. Along the way, it examines the architectural innovations, market dynamics, and paradigm shifts that collectively turned a peripheral component into the most consequential piece of silicon in modern data centers.\n\n## The Fixed-Function Era: 1990s Graphics Hardware\n\n### The Birth of Dedicated Graphics Chips\n\nIn the early 1990s, personal computers rendered graphics using the host CPU, which meant that every pixel drawn on screen consumed cycles that could otherwise have been devoted to application logic. As graphical user interfaces became ubiquitous and games grew more ambitious, the bottleneck became acute. Companies like S3, 3dfx Interactive, and NVIDIA recognized an opportunity to offload graphics computation to dedicated hardware.\n\nS3's 86C911, released in 1991 and better known as the S3 Trio line, represented one of the first widely adopted 2D graphics accelerators. These chips handled basic operations\u2014blitting bitmaps, drawing lines, filling rectangles\u2014freeing the CPU for other tasks. The 3dfx Voodoo family, beginning with the Voodoo Graphics chip in 1996, pushed further by accelerating 3D rendering for PC gaming. The Voodoo was not a standalone GPU; it worked in tandem with a 2D card, a design that reflected the transitional nature of the era. Its subtextures and single-pass multi-texturing capabilities were revolutionary for their time, enabling the lush environments that defined titles like Quake and Unreal Tournament.\n\n### The Fixed-Function Pipeline\n\nDuring this period, 3D graphics hardware operated as a fixed-function pipeline\u2014a sequence of hardware stages whose behavior was hardwired into silicon and could not be altered by software developers. The pipeline typically consisted of the following stages:\n\n1. **Transform and Lighting (T&L):** Vertex positions were transformed from model space to screen space",
+     "reasoning": "",
+     "tool_calls": [],
+     "tf_tok_s": 69.51411885841712,
+     "tf_prefill_s": 0.082602308,
+     "tokens_per_round": 2.0317460317460316,
+     "accepted": 260,
+     "drafted": 1035,
+     "pass": true,
+     "why": "374 words"
+    }
+   ],
+   "ttft_s": 0.0848,
+   "decode_tok_s": 69.52,
+   "tokens_per_round": 2.0317460317460316,
+   "completion_tokens": 512,
+   "prompt_tokens": 62,
+   "pass": true
+  },
+  "prose_um": {
+   "type": "PROSE",
+   "runs": [
+    {
+     "ttft_s": 0.1067,
+     "prompt_tokens": 115,
+     "completion_tokens": 512,
+     "finish": "length",
+     "decode_tok_s": 71.46,
+     "e2e_s": 7.257,
+     "content": "# How Unified Memory Works and Why It Matters for Large Models\n\nIn a traditional desktop computer, the processor and the graphics card live in separate worlds. The CPU talks to system RAM through a memory bus, while the GPU talks to its own dedicated video memory, or VRAM, soldered just a few millimeters away on the graphics card's circuit board. If you want to move data from the CPU's world to the GPU's world, you have to copy it across the PCIe bus, a corridor that is fast by general-purpose standards but painfully slow compared to the direct links each chip has to its own memory. Unified memory collapses this two-pool architecture into one. A single bank of physical DRAM sits behind both the CPU and the GPU, and each processor accesses it through its own high-speed interconnect. Apple's Silicon chips, such as the M-series processors, are the most prominent consumer example, but the same idea appears in Sony's console chips and in various embedded systems. The result is that there is no \"copy to GPU\" step; both processors see the same addresses, and the operating system manages one coherent pool.\n\nThis architectural change has a profound effect on how much memory a GPU can use. With a discrete graphics card, you are permanently capped by the amount of VRAM on that card. An RTX 4090 gives you 24 gigabytes, and that is a hard ceiling no matter how much system RAM you have installed. If a model's weights exceed that number, you simply cannot load it onto the GPU without splitting it across devices or offloading layers to slower system memory. On a unified-memory machine, the GPU can address a far larger share of the total pool. A Mac Studio with 192 gigabytes of unified memory can hand the GPU something like 144 gigabytes, leaving the rest for the CPU and the operating system. That means a single machine can hold model weights that would require two or three high-end discrete cards in a traditional workstation, without any PCIe transfers and without the complexity of splitting a model across devices. The trade-off is that the CPU and GPU now compete for the same finite resource, so the system designer must decide how to partition the pool and how to handle the case where both processors are hungry at the same time.\n\nMemory bandwidth, not memory capacity, is the real bottleneck when you run a large language model. Inference on a transformer model is almost entirely a memory-bandwidth problem: to generate each token, the processor must stream the",
+     "reasoning": "",
+     "tool_calls": [],
+     "tf_tok_s": 71.46146280046955,
+     "tf_prefill_s": 0.105044168,
+     "tokens_per_round": 2.1333333333333333,
+     "accepted": 271,
+     "drafted": 976,
+     "pass": true,
+     "why": "429 words"
+    }
+   ],
+   "ttft_s": 0.1067,
+   "decode_tok_s": 71.46,
+   "tokens_per_round": 2.1333333333333333,
+   "completion_tokens": 512,
+   "prompt_tokens": 115,
+   "pass": true
+  },
+  "struct_table": {
+   "type": "STRUCTURED",
+   "runs": [
+    {
+     "ttft_s": 0.1071,
+     "prompt_tokens": 110,
+     "completion_tokens": 512,
+     "finish": "length",
+     "decode_tok_s": 83.73,
+     "e2e_s": 6.21,
+     "content": "# Programming Language Comparison\n\n| Language | Year first released | Typing discipline | Memory management | Typical use | One notable strength |\n|----------|---------------|-------------------|-------------------|-------------|---------------------|\n| Python | 1991 | Dynamic, strong | Garbage collected | Data science, scripting, web backends | Extensive ecosystem of libraries |\n| Rust | 2010 | Static, strong | Ownership & borrowing (no GC) | Systems programming, CLI tools, WebAssembly | Memory safety without a garbage collector |\n| Go | 2009 | Static, strong | Garbage collected | Cloud services, distributed systems | Simple concurrency model with goroutines |\n| JavaScript | 1995 | Dynamic, weak | Garbage collected | Web frontends, serverless functions, full-stack | Runs everywhere (browsers, servers, edge) |\n| Java | 1995 | Static, strong | Garbage collected | Enterprise applications, Android, microservices | Massive, battle-tested ecosystem and tooling |\n| C | 1972 | Static, weak | Manual (malloc/free) | Operating systems, embedded systems, drivers | Minimal runtime overhead and direct hardware access |\n\n---\n\n## Five Tips for Choosing a Language for a New Backend Service\n\n1. **Match the language to your team's existing expertise.** Productivity drops sharply when engineers fight an unfamiliar paradigm; pick something the team can maintain confidently.\n2. **Consider the performance profile your service actually needs.** If you are I/O-bound, raw CPU speed matters less than concurrency support and ecosystem maturity.\n3. **Evaluate the operational tooling.** Look for first-class support in logging, metrics, profiling, and deployment targets (containers, serverless, bare metal) that your infrastructure already uses.\n4. **Check long-term viability and community health.** Active development, a healthy package registry, and corporate or community backing reduce the risk of abandonment.\n5. **Prototype a thin vertical slice early.** Build a minimal end-to-end request path in the candidate language to surface integration friction before committing.\n\n---\n\n## Decision Checklist\n\n- **Team & talent**\n  - Does the team have experience or willingness to learn the language?\n  - Is hiring feasible in the current job market?\n- **Performance & scale**\n  - What latency and throughput targets must the service meet?\n  - Will the service be CPU-bound or I/O-bound?\n",
+     "reasoning": "",
+     "tool_calls": [],
+     "tf_tok_s": 83.72366798316514,
+     "tf_prefill_s": 0.104977303,
+     "tokens_per_round": 2.585858585858586,
+     "accepted": 313,
+     "drafted": 986,
+     "pass": true,
+     "why": "8 table lines"
+    }
+   ],
+   "ttft_s": 0.1071,
+   "decode_tok_s": 83.73,
+   "tokens_per_round": 2.585858585858586,
+   "completion_tokens": 512,
+   "prompt_tokens": 110,
+   "pass": true
+  },
+  "struct_plan": {
+   "type": "STRUCTURED",
+   "runs": [
+    {
+     "ttft_s": 0.1087,
+     "prompt_tokens": 118,
+     "completion_tokens": 512,
+     "finish": "length",
+     "decode_tok_s": 70.16,
+     "e2e_s": 7.392,
+     "content": "# Email & File Storage Cloud Migration \u2014 8-Week Project Plan\n\n## 1. Weekly Milestone Table\n\n| Week | Milestone | Owner role | Risk | Mitigation |\n|------|-----------|------------|------|------------|\n| 1 | Discovery & requirements gathering complete | IT Project Manager | Incomplete inventory of existing mailboxes and file shares leads to scope creep | Run automated discovery scripts against the current server and validate results with department leads |\n| 2 | Cloud provider selected, contracts signed, and target architecture approved | IT Director | Vendor lock-in or pricing surprises discovered after commitment | Negotiate a 90-day evaluation period and obtain written pricing guarantees before signing |\n| 3 | Pilot migration of IT department mailboxes and shared drives | Cloud Engineer | Pilot reveals compatibility issues with line-of-business applications that store data on network shares | Define a rollback procedure and test application dependencies against the cloud file service before expanding |\n| 4 | Full user and mailbox inventory migrated in batches; DNS MX records pre-staged | Cloud Engineer | Mail flow disruption if DNS propagation is delayed or MX records are misconfigured | Lower TTL on MX records one week prior and maintain a temporary mail relay on the legacy server |\n| 5 | File storage fully migrated; legacy file server placed in read-only mode | Data Migration Specialist | File permissions and ACLs are flattened or lost during transfer | Use a migration tool that preserves NTFS ACLs and run a post-migration permission audit script |\n| 6 | Legacy email system decommissioned; all users on new platform | IT Project Manager | Users continue sending/receiving mail on the old system because of cached Outlook profiles | Force profile reconfiguration via Group Policy and provide a one-page self-help guide |\n| 7 | Post-migration optimization, archive tiering, and backup verification | Cloud Engineer | Unexpected storage costs from uncontrolled growth or duplicate archives | Set storage alerts at 80% of budget and enable automatic lifecycle policies |\n| 8 | Project closure, lessons-learned review, and handover to operations | IT Project Manager | Knowledge gaps remain after the project team disbands | Document all runbooks, credentials, and support contacts in a shared operations wiki |\n\n## 2. Top Ten Tasks in Order\n\n1. **Run automated discovery** on the existing on-premises environment to produce a complete inventory of mailboxes, public folders, file shares, and total data volume.\n2. **Define success criteria and",
+     "reasoning": "",
+     "tool_calls": [],
+     "tf_tok_s": 70.15245225328069,
+     "tf_prefill_s": 0.105552071,
+     "tokens_per_round": 2.0317460317460316,
+     "accepted": 259,
+     "drafted": 906,
+     "pass": true,
+     "why": "10 table lines"
+    }
+   ],
+   "ttft_s": 0.1087,
+   "decode_tok_s": 70.16,
+   "tokens_per_round": 2.0317460317460316,
+   "completion_tokens": 512,
+   "prompt_tokens": 118,
+   "pass": true
+  },
+  "narr_lighthouse": {
+   "type": "NARRATIVE",
+   "runs": [
+    {
+     "ttft_s": 0.1023,
+     "prompt_tokens": 102,
+     "completion_tokens": 512,
+     "finish": "length",
+     "decode_tok_s": 66.94,
+     "e2e_s": 7.736,
+     "content": "The flashlight beam wobbled across the lantern room, catching rain streaking the glass in every direction.\n\n\"Again?\" Marcus said, slapping his phone against his thigh. \"The power's out.\"\n\nMaren knelt beside the old oil reserves, running her thumb along the brass cap. \"Hm.\"\n\n\"Hm? That's it? *Hm?*\"\n\n\"Your grandmother kept oil for forty years. She didn't expect the grid to last forever.\" She twisted the cap free and the smell of kerosene rose, sharp and ancient.\n\nMarcus leaned against the railing. Below, the sound of the sea was enormous\u2014less waves than the whole Atlantic pressing itself against the rocks.\n\n\"Grandma used to do this all the time?\" he asked.\n\n\"Every storm. We'd sit right here.\" She struck a match with her thumbnail, cupped the flame, touched it to the wick. The old lamp caught, bloomed amber, and the room softened. \"Same as the ships do. Same as anyone.\"\n\nThe light began its slow rotation, sweeping the water in a wide, patient arc.\n\nMarcus watched it pass. Twice. Three times.\n\n\"Can I tell you something?\" he said.\n\nMaren looked up from adjusting the wick trimmers.\n\nHe didn't look at her. He looked at the light. \"I got the scholarship. The maritime one. In September.\"\n\nShe went still. \"You did.\"\n\n\"I didn't tell anyone because\u2014\" He pressed the heels of his hands against his eyes. \"Because this is *yours*. You've been alone here since Grandpa died, and I was supposed to be the one who\u2014 I can't just leave you with\u2014\"\n\n\"Marcus.\"\n\n\"I know how it sounds. Like I'm\u2014\"\n\n\"Marcus.\" He turned. She'd set the trimmers down. Her hands were steady, her face unreadable.\n\n\"I'm not alone,\" she said. \"I've been alone because I chose to be. There's a difference.\"\n\nThe light swept past them, gold then shadow, gold then shadow.\n\n\"I want you to go,\" she said. \"I want you to go so badly my chest aches. Your grandfather would want that. I want that too.\"\n\nMarcus swallowed. \"September is months away.\"\n\n\"For a lighthouse keeper, months are just weather.\" She pulled her coat tighter. \"Sit down. The storm's not done with us",
+     "reasoning": "",
+     "tool_calls": [],
+     "tf_tok_s": 66.93541119865813,
+     "tf_prefill_s": 0.100447145,
+     "tokens_per_round": 1.903345724907063,
+     "accepted": 243,
+     "drafted": 1101,
+     "pass": true,
+     "why": "45 quotes, 352 words"
+    }
+   ],
+   "ttft_s": 0.1023,
+   "decode_tok_s": 66.94,
+   "tokens_per_round": 1.903345724907063,
+   "completion_tokens": 512,
+   "prompt_tokens": 102,
+   "pass": true
+  },
+  "narr_market": {
+   "type": "NARRATIVE",
+   "runs": [
+    {
+     "ttft_s": 0.1047,
+     "prompt_tokens": 105,
+     "completion_tokens": 512,
+     "finish": "length",
+     "decode_tok_s": 61.05,
+     "e2e_s": 8.475,
+     "content": "\"Listen here, tin can, I don't care what your routing algorithm says. That package was never on my manifest.\"\n\nMadame Oyu flipped a scallion pancake on her griddle with a sharp scrape of steel. The wok station blazed orange beneath it, sending up curls of chili smoke that tangled with the neon haze of the market. Around them, the night pressed close\u2014hundreds of bodies weaving between stalls, the wet slap of rain-slick pavement, the bass thrum of a bootleg DJ somewhere deeper in the crowd.\n\nThe courier robot whirred, its optical ring cycling from blue to an insistent amber. \"Manifest discrepancy confirmed. Order 7740-Kepler was deposited at stall 14-C. You are stall 14-C.\"\n\n\"I am stall 14-C *now*. I was stall 14-D until the block rezoning last Tuesday. Your maps haven't updated.\"\n\n\"Maps are current to firmware version 9.1.1.\"\n\n\"Then your firmware is garbage.\" Oyu slapped batter onto the griddle. The hiss swallowed her last word.\n\nThe robot's arm extended, a carbon-fiber pointer tapping an invisible screen only it could see. \"I have GPS coordinates, thermal signature, and a delivery confirmation photo.\"\n\n\"Your photo is blurry. Everything's blurry on you. You've got the resolution of a keyhole.\"\n\n\"I have\u2014\"\n\n\"Excuse me?\" A small voice, clear as a bell through the smoke. The child stood on tiptoe between them, holding a melting cone of something that glowed faintly violet. Her eyes moved between the robot and Oyu with the blunt assessment of someone who hadn't yet learned to pretend she wasn't watching. \"You're both wrong.\"\n\nOyu looked down. \"And you are?\"\n\n\"The package wasn't for you.\" The child pointed at the robot with her cone. \"It was for the old man who sells the live scorpions at the north gate. I saw the courier go past you two nights ago. He left it with the scorpions.\"\n\nThe robot's optical ring flickered. Its pointer retracted. A small, apologetic chime sounded from somewhere in its chassis.\n\nOyu slowly turned off her griddle. \"Two nights ago? You've been carrying this thing around for *two nights*?\"\n\n\"I was\u2026 waiting for a response.\" The robot's amber dimmed",
+     "reasoning": "",
+     "tool_calls": [],
+     "tf_tok_s": 61.04673904110959,
+     "tf_prefill_s": 0.101789288,
+     "tokens_per_round": 1.7534246575342465,
+     "accepted": 220,
+     "drafted": 955,
+     "pass": true,
+     "why": "30 quotes, 351 words"
+    }
+   ],
+   "ttft_s": 0.1047,
+   "decode_tok_s": 61.05,
+   "tokens_per_round": 1.7534246575342465,
+   "completion_tokens": 512,
+   "prompt_tokens": 105,
+   "pass": true
+  },
+  "json_order": {
+   "type": "JSON",
+   "runs": [
+    {
+     "ttft_s": 0.1514,
+     "prompt_tokens": 250,
+     "completion_tokens": 73,
+     "finish": "stop",
+     "decode_tok_s": 160.89,
+     "e2e_s": 0.599,
+     "content": "{\"name\": \"Dana Whitfield\", \"email\": \"dana.whitfield@larkspur.io\", \"company\": \"Larkspur Analytics\", \"order_id\": \"LA-55821\", \"quantity\": 14, \"total_usd\": 1189.50, \"expedited\": true}",
+     "reasoning": "",
+     "tool_calls": [],
+     "tf_tok_s": 160.7023844113616,
+     "tf_prefill_s": 0.149591486,
+     "tokens_per_round": 5.214285714285714,
+     "accepted": 59,
+     "drafted": 59,
+     "pass": true,
+     "why": "missing=[] extra=[] badtype=[] wrong=[]"
+    }
+   ],
+   "ttft_s": 0.1514,
+   "decode_tok_s": 160.89,
+   "tokens_per_round": 5.214285714285714,
+   "completion_tokens": 73,
+   "prompt_tokens": 250,
+   "pass": true
+  },
+  "json_meeting": {
+   "type": "JSON",
+   "runs": [
+    {
+     "ttft_s": 0.1522,
+     "prompt_tokens": 300,
+     "completion_tokens": 134,
+     "finish": "stop",
+     "decode_tok_s": 162.94,
+     "e2e_s": 1.003,
+     "content": "{\"title\": \"Kickoff for Project Halyard\", \"date\": \"2026-03-17\", \"location\": \"Denver office (room 4B)\", \"attendees\": [\"Priya Nair\", \"Tom Becker\", \"Luis Ortega\", \"Mei Chen\"], \"budget_usd\": 85000, \"action_items\": [{\"owner\": \"Priya Nair\", \"task\": \"Draft the vendor shortlist\"}, {\"owner\": \"Tom Becker\", \"task\": \"Set up the test environment\"}, {\"owner\": \"Mei Chen\", \"task\": \"Schedule the customer interviews\"}]}",
+     "reasoning": "",
+     "tool_calls": [],
+     "tf_tok_s": 156.24955706040745,
+     "tf_prefill_s": 0.149161262,
+     "tokens_per_round": 5.153846153846154,
+     "accepted": 109,
+     "drafted": 137,
+     "pass": true,
+     "why": "missing=[] extra=[] badtype=[] wrong=[]"
+    }
+   ],
+   "ttft_s": 0.1522,
+   "decode_tok_s": 162.94,
+   "tokens_per_round": 5.153846153846154,
+   "completion_tokens": 134,
+   "prompt_tokens": 300,
+   "pass": true
+  },
+  "chat_short": {
+   "type": "CHAT",
+   "runs": [
+    {
+     "ttft_s": 0.0733,
+     "prompt_tokens": 43,
+     "completion_tokens": 76,
+     "finish": "stop",
+     "decode_tok_s": 73.34,
+     "e2e_s": 1.096,
+     "content": "Blowing on coffee accelerates cooling through two mechanisms: it replaces the warm, moisture-laden air layer sitting just above the liquid with drier, cooler air (boosting evaporative heat loss), and it increases convective heat transfer by raising the airflow speed across the surface. Both effects work together to carry thermal energy away from the coffee much faster than still air would.",
+     "reasoning": "",
+     "tool_calls": [],
+     "tf_tok_s": 73.33307475113402,
+     "tf_prefill_s": 0.072054776,
+     "tokens_per_round": 2.1714285714285713,
+     "accepted": 42,
+     "drafted": 144,
+     "pass": true,
+     "why": "2 sentences"
+    }
+   ],
+   "ttft_s": 0.0733,
+   "decode_tok_s": 73.34,
+   "tokens_per_round": 2.1714285714285713,
+   "completion_tokens": 76,
+   "prompt_tokens": 43,
+   "pass": true
+  },
+  "chat_summary": {
+   "type": "CHAT",
+   "runs": [
+    {
+     "ttft_s": 0.599,
+     "prompt_tokens": 2355,
+     "completion_tokens": 342,
+     "finish": "stop",
+     "decode_tok_s": 87.26,
+     "e2e_s": 4.507,
+     "content": "**Executive Summary \u2014 Operations Report (Weeks 1\u201326)**\n\n- **Volume is growing steadily** across all six hubs (Northeast, Southeast, Midwest, Mountain, Pacific, Gulf), with weekly order volume rising from 1,200 to 2,125 \u2014 roughly a 77% increase over the reporting period.\n- **On-time delivery rates fluctuate** between 88% and 98.5%, with no hub consistently above 95%; the lowest-performing weeks cluster around staffing gaps (Northeast) and equipment repairs (Gulf), both recurring root causes.\n- **Cumulative cost impact is escalating sharply**, from $4,350 in week 1 to $40,600 by week 26, totaling well over $500K across the period, driven by compounding operational issues at each hub.\n- **Each hub has a standing corrective proposal** \u2014 second shifts, carrier renegotiations, inventory relocation, automation, cross-training, and preventive maintenance \u2014 but none have been implemented yet, as results are projected 2\u20136 weeks out and reviews are deferred to quarter-end.\n- **The same root causes repeat cycle after cycle** at every hub (staffing gaps, software updates, weather, supplier delays, training, equipment), suggesting systemic issues rather than one-off events.\n\n**Biggest Risk:** The organization is accumulating over $500K in avoidable costs by repeatedly identifying the same problems and deferring corrective action to a quarter-end review that has yet to trigger implementation, meaning every week of inaction compounds the financial and service-level damage.",
+     "reasoning": "",
+     "tool_calls": [],
+     "tf_tok_s": 87.25032626063332,
+     "tf_prefill_s": 0.596783704,
+     "tokens_per_round": 2.6929133858267718,
+     "accepted": 216,
+     "drafted": 523,
+     "pass": true,
+     "why": "213 words"
+    }
+   ],
+   "ttft_s": 0.599,
+   "decode_tok_s": 87.26,
+   "tokens_per_round": 2.6929133858267718,
+   "completion_tokens": 342,
+   "prompt_tokens": 2355,
+   "pass": true
+  },
+  "tool_weather": {
+   "type": "TOOL",
+   "runs": [
+    {
+     "ttft_s": 0.2107,
+     "prompt_tokens": 217,
+     "completion_tokens": 38,
+     "finish": "tool_calls",
+     "decode_tok_s": null,
+     "e2e_s": 0.587,
+     "content": "",
+     "reasoning": "",
+     "tool_calls": [
+      {
+       "name": "get_weather",
+       "arguments": "{\"city\":\"Atlanta\",\"unit\":\"f\"}"
+      }
+     ],
+     "tf_tok_s": 84.31492022859433,
+     "tf_prefill_s": 0.145022688,
+     "tokens_per_round": 2.7142857142857144,
+     "accepted": 25,
+     "drafted": 68,
+     "pass": true,
+     "why": "get_weather({\"city\": \"Atlanta\", \"unit\": \"f\"}) finish=tool_calls"
+    }
+   ],
+   "ttft_s": 0.2107,
+   "decode_tok_s": null,
+   "tokens_per_round": 2.7142857142857144,
+   "completion_tokens": 38,
+   "prompt_tokens": 217,
+   "pass": true
+  },
+  "tool_flights": {
+   "type": "TOOL",
+   "runs": [
+    {
+     "ttft_s": 0.2587,
+     "prompt_tokens": 341,
+     "completion_tokens": 74,
+     "finish": "tool_calls",
+     "decode_tok_s": null,
+     "e2e_s": 1.115,
+     "content": "",
+     "reasoning": "",
+     "tool_calls": [
+      {
+       "name": "search_flights",
+       "arguments": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-02-14\",\"passengers\":2}"
+      }
+     ],
+     "tf_tok_s": 76.76970803445221,
+     "tf_prefill_s": 0.161446695,
+     "tokens_per_round": 2.3870967741935485,
+     "accepted": 44,
+     "drafted": 138,
+     "pass": true,
+     "why": "search_flights({\"origin\": \"BOS\", \"destination\": \"SFO\", \"date\": \"2026-02-14\", \"passengers\": 2}) finish=tool_calls"
+    }
+   ],
+   "ttft_s": 0.2587,
+   "decode_tok_s": null,
+   "tokens_per_round": 2.3870967741935485,
+   "completion_tokens": 74,
+   "prompt_tokens": 341,
+   "pass": true
+  }
+ }
+}

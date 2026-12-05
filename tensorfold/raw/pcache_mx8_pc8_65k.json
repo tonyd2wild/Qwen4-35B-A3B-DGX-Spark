@@ -1,0 +1,28 @@
+{
+ "label": "mx8_pc8_65k",
+ "doc_tokens_target": 9000,
+ "q1_cold": {
+  "ttft_s": 2.134,
+  "prompt_tokens": 8458,
+  "cached": 15,
+  "text": "The warehouse code is KESTREL-42."
+ },
+ "q2_same_doc": {
+  "ttft_s": 2.119,
+  "prompt_tokens": 8458,
+  "cached": 15,
+  "text": "The backup generator is in bay 7."
+ },
+ "q3_followup": {
+  "ttft_s": 0.105,
+  "prompt_tokens": 8491,
+  "cached": 8453,
+  "text": "The backup generator is in bay 7."
+ },
+ "q1_repeat": {
+  "ttft_s": 0.064,
+  "prompt_tokens": 8458,
+  "cached": 8453,
+  "text": "The warehouse code is KESTREL-42."
+ }
+}

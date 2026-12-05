@@ -1,0 +1,52 @@
+{
+ "label": "TensorFold NVFP4 + DFlash2, lossless profile, 262K, no presence penalty",
+ "ttft_short_s": {
+  "median": 0.084,
+  "runs": [
+   0.084,
+   0.084,
+   0.081
+  ]
+ },
+ "single_decode_tok_s": {
+  "mean": 59.73,
+  "runs": [
+   61.97,
+   58.82,
+   58.41
+  ]
+ },
+ "x4": {
+  "streams": 4,
+  "wall_s": 13.970001210999953,
+  "total_tokens": 2048,
+  "aggregate_tok_s": 146.59984412795959,
+  "per_stream_decode_tok_s": [
+   38.5,
+   37.8,
+   42.4,
+   38.4
+  ],
+  "ttfts_s": [
+   0.218,
+   0.45,
+   0.1,
+   0.333
+  ]
+ },
+ "ttft_8k_cold": {
+  "prompt_tokens": 9025,
+  "ttft_s": 2.05,
+  "dropped_caches": true
+ },
+ "ttft_8k_warm": [
+  {
+   "prompt_tokens": 9026,
+   "ttft_s": 2.03
+  },
+  {
+   "prompt_tokens": 9025,
+   "ttft_s": 2.041
+  }
+ ]
+}

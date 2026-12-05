@@ -1,0 +1,45 @@
+diff --git a/zig/src/core/lanes/depth.zig b/zig/src/core/lanes/depth.zig
+index 019ee0dad..e2696b6e1 100644
+--- a/zig/src/core/lanes/depth.zig
++++ b/zig/src/core/lanes/depth.zig
+@@ -166,6 +166,10 @@ pub const Rule = struct {
+     pub fn depth(r: *Rule, who: Who) !i64 {
+         const most = @min(@as(i64, r.most_drafts), @max(1, who.draft_room - 1));
+         if (most <= 0) return 0;
++        // speed-run tuning (unset: upstream behaviour): a fixed depth, a floor under the rule's choice, the probe period
++        if (tune("TFX_DEPTH_ALWAYS")) |n| return @min(most, @max(1, n));
++        const floor: i64 = if (tune("TFX_MIN_DEPTH")) |n| @min(most, @max(0, n)) else 0;
++        const probe_every: u64 = if (tune("TFX_PROBE_EVERY")) |n| @intCast(@max(1, n)) else r.k.depth_probe_every;
+         if (r.confidence_floor != null and !who.sampled and !r.k.floor_rates) return most;
+         const p = try r.rates(who);
+         if (r.family_costs.empty()) {
+@@ -175,6 +179,7 @@ pub const Rule = struct {
+         const st = try r.state(who);
+         var best = (try r.bestRows(who, p, most, st.last)).rows;
+         st.rounds += 1;
++        if (best < floor) best = floor;
+         if (best == 0) {
+             st.last = null; // plain holds no depth: the next drafted depth is chosen fresh
+             st.probe = null;
+@@ -184,7 +189,7 @@ pub const Rule = struct {
+         st.wait = r.k.depth_probe_every;
+         st.last = best;
+         st.probe = null;
+-        if (best < most and st.rounds % r.k.depth_probe_every == 0) {
++        if (best < most and st.rounds % probe_every == 0) {
+             best += 1;
+             st.probe = best;
+         }
+@@ -548,6 +553,12 @@ pub const Rule = struct {
+     }
+ };
+ 
++/// A whole number from the environment (speed-run tuning knobs; unset or malformed: null).
++fn tune(name: [*:0]const u8) ?i64 {
++    const v = std.c.getenv(name) orelse return null;
++    return std.fmt.parseInt(i64, std.mem.span(v), 10) catch null;
++}
++
+ fn distance(a: u32, b: usize) usize {
+     const x: usize = a;
+     return if (x > b) x - b else b - x;

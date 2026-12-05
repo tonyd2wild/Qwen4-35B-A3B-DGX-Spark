@@ -1,0 +1,525 @@
+{
+ "version": "2026-12-04",
+ "prompts": [
+  {
+   "id": "code_py",
+   "type": "CODE",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Write a Python function `merge_intervals(intervals)` that takes a list of [start, end] integer pairs (in any order, possibly empty, possibly touching or nested) and returns a new list of merged, non-overlapping intervals sorted by start. Intervals that touch, such as [1, 3] and [3, 5], must be merged into [1, 5]. Do not modify the input list. Then write at least five tests as plain functions named test_* that use assert (no pytest imports, no classes), covering empty input, a single interval, unsorted input, nested intervals and touching intervals. Reply with exactly one ```python code block containing the function and the tests, and nothing else."
+    }
+   ],
+   "check": {
+    "kind": "python_tests",
+    "func": "merge_intervals"
+   }
+  },
+  {
+   "id": "code_rs",
+   "type": "CODE",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Write a Rust function `pub fn is_balanced(s: &str) -> bool` that returns true when every bracket in the string is properly matched and nested, considering the three bracket kinds (), [] and {}, and ignoring every other character. An empty string is balanced. Use a Vec<char> as a stack and no external crates. Then add a #[cfg(test)] mod tests with at least six #[test] functions covering the empty string, simple pairs, nesting, wrong order such as \"(]\", an unmatched closer and an unmatched opener. Reply with exactly one ```rust code block containing the function and the tests, and nothing else."
+    }
+   ],
+   "check": {
+    "kind": "rust_shape",
+    "func": "is_balanced"
+   }
+  },
+  {
+   "id": "math_shop",
+   "type": "MATH",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Solve this step by step and show your work. A store sells pencils at 3 for $0.75 and notebooks at $2.40 each. Maria buys 18 pencils and 7 notebooks. She has a coupon for 15% off the notebooks only. After the coupon, an 8% sales tax is added to her whole purchase. How much does she pay in total, rounded to the nearest cent? End your answer with a last line of the form FINAL: <amount in dollars, digits only, e.g. 12.34>."
+    }
+   ],
+   "check": {
+    "kind": "final",
+    "answer": [
+     "20.28"
+    ]
+   }
+  },
+  {
+   "id": "math_train",
+   "type": "MATH",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Solve this step by step and show your work. Train A leaves a station at 9:15 AM traveling at a constant 72 km/h. Train B leaves the same station 40 minutes later on a parallel track in the same direction at a constant 96 km/h. At what clock time does Train B catch up with Train A, and how far from the station are they at that moment? End your answer with a last line of the form FINAL: <HH:MM AM/PM>, <distance in km>."
+    }
+   ],
+   "check": {
+    "kind": "final",
+    "answer": [
+     "11:55",
+     "192"
+    ]
+   }
+  },
+  {
+   "id": "prose_gpu",
+   "type": "PROSE",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Write a detailed, multi-section technical essay (at least 1500 words) on the history of the GPU, from fixed-function graphics pipelines to modern AI accelerators. Use headings."
+    }
+   ],
+   "check": {
+    "kind": "min_words",
+    "n": 250
+   }
+  },
+  {
+   "id": "prose_um",
+   "type": "PROSE",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Write an explanatory essay of four or five paragraphs for a technically curious reader about how unified memory works on systems where the CPU and GPU share one pool of physical memory. Explain what changes compared with a discrete GPU that has its own VRAM, why memory bandwidth matters so much for running large language models, what page caches and memory pressure do on such a machine, and what trade-offs a system designer makes. Use plain language, concrete examples and no bullet points."
+    }
+   ],
+   "check": {
+    "kind": "min_words",
+    "n": 250
+   }
+  },
+  {
+   "id": "struct_table",
+   "type": "STRUCTURED",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Create a markdown table comparing six programming languages: Python, Rust, Go, JavaScript, Java and C. Use these columns: Language, Year first released, Typing discipline, Memory management, Typical use, One notable strength. After the table, add a numbered list of five tips for choosing a language for a new backend service, and finish with a short two-level outline (using - and indented -) titled 'Decision checklist'."
+    }
+   ],
+   "check": {
+    "kind": "markdown_table",
+    "rows": 6
+   }
+  },
+  {
+   "id": "struct_plan",
+   "type": "STRUCTURED",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Produce a project plan for migrating a small company's email and file storage to a new cloud provider over eight weeks. Format it as: (1) a markdown table with columns Week, Milestone, Owner role, Risk, Mitigation, one row per week; (2) a numbered list of the ten most important tasks in order; (3) a nested outline of the communication plan with at least three top-level items, each with two or more sub-items."
+    }
+   ],
+   "check": {
+    "kind": "markdown_table",
+    "rows": 8
+   }
+  },
+  {
+   "id": "narr_lighthouse",
+   "type": "NARRATIVE",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Write a story scene of about 400 words: a retired lighthouse keeper and her teenage grandson are stuck in the lighthouse during a storm when the power fails. Tell it mostly through dialogue between the two of them, with short action beats in between. Give the grandson a secret he finally admits, and end the scene on a quiet, hopeful image. Use quotation marks for dialogue."
+    }
+   ],
+   "check": {
+    "kind": "dialogue"
+   }
+  },
+  {
+   "id": "narr_market",
+   "type": "NARRATIVE",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Write a story scene of about 400 words set in a crowded night market in a futuristic city. A street-food vendor and a courier robot argue about a delivery that went wrong, and a child who saw what happened interrupts them. Tell the scene mostly through dialogue with vivid sensory details, give each of the three characters a distinct voice, and end with a small twist. Use quotation marks for dialogue."
+    }
+   ],
+   "check": {
+    "kind": "dialogue"
+   }
+  },
+  {
+   "id": "json_order",
+   "type": "JSON",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Extract the fields from the message below into a JSON object that matches this JSON Schema exactly:\n{\"type\": \"object\", \"properties\": {\"name\": {\"type\": \"string\"}, \"email\": {\"type\": \"string\"}, \"company\": {\"type\": \"string\"}, \"order_id\": {\"type\": \"string\"}, \"quantity\": {\"type\": \"integer\"}, \"total_usd\": {\"type\": \"number\"}, \"expedited\": {\"type\": \"boolean\"}}, \"required\": [\"name\", \"email\", \"company\", \"order_id\", \"quantity\", \"total_usd\", \"expedited\"], \"additionalProperties\": false}\n\nMessage:\n\"Hi, this is Dana Whitfield from Larkspur Analytics. Please expedite order LA-55821: we need 14 units of the 27-inch monitor arm, and our invoice total came to $1,189.50. You can reach me at dana.whitfield@larkspur.io if anything changes. Thanks!\"\n\nReply with only the JSON object, no code fence and no other text."
+    }
+   ],
+   "check": {
+    "kind": "json",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "email": {
+       "type": "string"
+      },
+      "company": {
+       "type": "string"
+      },
+      "order_id": {
+       "type": "string"
+      },
+      "quantity": {
+       "type": "integer"
+      },
+      "total_usd": {
+       "type": "number"
+      },
+      "expedited": {
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "name",
+      "email",
+      "company",
+      "order_id",
+      "quantity",
+      "total_usd",
+      "expedited"
+     ],
+     "additionalProperties": false
+    },
+    "expect": {
+     "name": "Dana Whitfield",
+     "email": "dana.whitfield@larkspur.io",
+     "company": "Larkspur Analytics",
+     "order_id": "LA-55821",
+     "quantity": 14,
+     "total_usd": 1189.5,
+     "expedited": true
+    }
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "order",
+     "schema": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "email": {
+        "type": "string"
+       },
+       "company": {
+        "type": "string"
+       },
+       "order_id": {
+        "type": "string"
+       },
+       "quantity": {
+        "type": "integer"
+       },
+       "total_usd": {
+        "type": "number"
+       },
+       "expedited": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "name",
+       "email",
+       "company",
+       "order_id",
+       "quantity",
+       "total_usd",
+       "expedited"
+      ],
+      "additionalProperties": false
+     },
+     "strict": true
+    }
+   }
+  },
+  {
+   "id": "json_meeting",
+   "type": "JSON",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Extract the fields from the meeting note below into a JSON object that matches this JSON Schema exactly:\n{\"type\": \"object\", \"properties\": {\"title\": {\"type\": \"string\"}, \"date\": {\"type\": \"string\"}, \"location\": {\"type\": \"string\"}, \"attendees\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"budget_usd\": {\"type\": \"integer\"}, \"action_items\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"owner\": {\"type\": \"string\"}, \"task\": {\"type\": \"string\"}}, \"required\": [\"owner\", \"task\"]}}}, \"required\": [\"title\", \"date\", \"location\", \"attendees\", \"budget_usd\", \"action_items\"], \"additionalProperties\": false}\n\nMeeting note:\n\"Kickoff for Project Halyard, held on 2026-03-17 in the Denver office (room 4B). Present: Priya Nair, Tom Becker, Luis Ortega and Mei Chen. The approved budget is $85,000. Actions: Priya will draft the vendor shortlist; Tom will set up the test environment; Mei will schedule the customer interviews.\"\n\nReply with only the JSON object, no code fence and no other text."
+    }
+   ],
+   "check": {
+    "kind": "json",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "title": {
+       "type": "string"
+      },
+      "date": {
+       "type": "string"
+      },
+      "location": {
+       "type": "string"
+      },
+      "attendees": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "budget_usd": {
+       "type": "integer"
+      },
+      "action_items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "owner": {
+          "type": "string"
+         },
+         "task": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "owner",
+         "task"
+        ]
+       }
+      }
+     },
+     "required": [
+      "title",
+      "date",
+      "location",
+      "attendees",
+      "budget_usd",
+      "action_items"
+     ],
+     "additionalProperties": false
+    },
+    "expect": {
+     "date": "2026-03-17",
+     "budget_usd": 85000
+    }
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "meeting",
+     "schema": {
+      "type": "object",
+      "properties": {
+       "title": {
+        "type": "string"
+       },
+       "date": {
+        "type": "string"
+       },
+       "location": {
+        "type": "string"
+       },
+       "attendees": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "budget_usd": {
+        "type": "integer"
+       },
+       "action_items": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "owner": {
+           "type": "string"
+          },
+          "task": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "owner",
+          "task"
+         ]
+        }
+       }
+      },
+      "required": [
+       "title",
+       "date",
+       "location",
+       "attendees",
+       "budget_usd",
+       "action_items"
+      ],
+      "additionalProperties": false
+     },
+     "strict": true
+    }
+   }
+  },
+  {
+   "id": "chat_short",
+   "type": "CHAT",
+   "messages": [
+    {
+     "role": "user",
+     "content": "In one to three sentences: why does a cup of coffee cool faster when you blow on it?"
+    }
+   ],
+   "check": {
+    "kind": "short",
+    "max_sentences": 4
+   }
+  },
+  {
+   "id": "chat_summary",
+   "type": "CHAT",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Summarize the operations report below in five bullet points for a busy executive, then give one sentence on the biggest risk.\n\nIn week 1, the Northeast hub reported that its cold-chain trucks handled 1200 orders with an on-time rate of 88.0 percent. Managers noted that staffing gaps was the main factor, and they estimated the cost impact at $4,350. The team proposed adding a second shift and expects results within 2 weeks. A follow-up review is set for the end of the quarter.\n\nIn week 2, the Southeast hub reported that its warehouse robots handled 1237 orders with an on-time rate of 95.1 percent. Managers noted that a software update was the main factor, and they estimated the cost impact at $5,800. The team proposed renegotiating the carrier contract and expects results within 3 weeks. A follow-up review is set for the end of the quarter.\n\nIn week 3, the Midwest hub reported that its returns desk handled 1274 orders with an on-time rate of 91.2 percent. Managers noted that heavy rain was the main factor, and they estimated the cost impact at $7,250. The team proposed moving inventory closer to demand and expects results within 4 weeks. A follow-up review is set for the end of the quarter.\n\nIn week 4, the Mountain hub reported that its night shift handled 1311 orders with an on-time rate of 98.3 percent. Managers noted that a supplier delay was the main factor, and they estimated the cost impact at $8,700. The team proposed automating label printing and expects results within 5 weeks. A follow-up review is set for the end of the quarter.\n\nIn week 5, the Pacific hub reported that its supplier audits handled 1348 orders with an on-time rate of 94.4 percent. Managers noted that a new training program was the main factor, and they estimated the cost impact at $10,150. The team proposed cross-training pickers and expects results within 6 weeks. A follow-up review is set for the end of the quarter.\n\nIn week 6, the Gulf hub reported that its forklift fleet handled 1385 orders with an on-time rate of 90.5 percent. Managers noted that equipment repairs was the main factor, and they estimated the cost impact at $11,600. The team proposed scheduling preventive maintenance and expects results within 2 weeks. A follow-up review is set for the end of the quarter.\n\nIn week 7, the Northeast hub reported that its customer hotline handled 1422 orders with an on-time rate of 97.6 percent. Managers noted that staffing gaps was the main factor, and they estimated the cost impact at $13,050. The team proposed adding a second shift and expects results within 3 weeks. A follow-up review is set for the end of the quarter.\n\nIn week 8, the Southeast hub reported that its packaging line handled 1459 orders with an on-time rate of 93.7 percent. Managers noted that a software update was the main factor, and they estimated the cost impact at $14,500. The team proposed renegotiating the carrier contract and expects results within 4 weeks. A follow-up review is set for the end of the quarter.\n\nIn week 9, the Midwest hub reported that its cold-chain trucks handled 1496 orders with an on-time rate of 89.8 percent. Managers noted that heavy rain was the main factor, and they estimated the cost impact at $15,950. The team proposed moving inventory closer to demand and expects results within 5 weeks. A follow-up review is set for the end of the quarter.\n\nIn week 10, the Mountain hub reported that its warehouse robots handled 1533 orders with an on-time rate of 96.9 percent. Managers noted that a supplier delay was the main factor, and they estimated the cost impact at $17,400. The team proposed automating label printing and expects results within 6 weeks. A follow-up review is set for the end of the quarter.\n\nIn week 11, the Pacific hub reported that its returns desk handled 1570 orders with an on-time rate of 92.0 percent. Managers noted that a new training program was the main factor, and they estimated the cost impact at $18,850. The team proposed cross-training pickers and expects results within 2 weeks. A follow-up review is set for the end of the quarter.\n\nIn week 12, the Gulf hub reported that its night shift handled 1607 orders with an on-time rate of 88.1 percent. Managers noted that equipment repairs was the main factor, and they estimated the cost impact at $20,300. The team proposed scheduling preventive maintenance and expects results within 3 weeks. A follow-up review is set for the end of the quarter.\n\nIn week 13, the Northeast hub reported that its supplier audits handled 1644 orders with an on-time rate of 95.2 percent. Managers noted that staffing gaps was the main factor, and they estimated the cost impact at $21,750. The team proposed adding a second shift and expects results within 4 weeks. A follow-up review is set for the end of the quarter.\n\nIn week 14, the Southeast hub reported that its forklift fleet handled 1681 orders with an on-time rate of 91.3 percent. Managers noted that a software update was the main factor, and they estimated the cost impact at $23,200. The team proposed renegotiating the carrier contract and expects results within 5 weeks. A follow-up review is set for the end of the quarter.\n\nIn week 15, the Midwest hub reported that its customer hotline handled 1718 orders with an on-time rate of 98.4 percent. Managers noted that heavy rain was the main factor, and they estimated the cost impact at $24,650. The team proposed moving inventory closer to demand and expects results within 6 weeks. A follow-up review is set for the end of the quarter.\n\nIn week 16, the Mountain hub reported that its packaging line handled 1755 orders with an on-time rate of 94.5 percent. Managers noted that a supplier delay was the main factor, and they estimated the cost impact at $26,100. The team proposed automating label printing and expects results within 2 weeks. A follow-up review is set for the end of the quarter.\n\nIn week 17, the Pacific hub reported that its cold-chain trucks handled 1792 orders with an on-time rate of 90.6 percent. Managers noted that a new training program was the main factor, and they estimated the cost impact at $27,550. The team proposed cross-training pickers and expects results within 3 weeks. A follow-up review is set for the end of the quarter.\n\nIn week 18, the Gulf hub reported that its warehouse robots handled 1829 orders with an on-time rate of 97.7 percent. Managers noted that equipment repairs was the main factor, and they estimated the cost impact at $29,000. The team proposed scheduling preventive maintenance and expects results within 4 weeks. A follow-up review is set for the end of the quarter.\n\nIn week 19, the Northeast hub reported that its returns desk handled 1866 orders with an on-time rate of 93.8 percent. Managers noted that staffing gaps was the main factor, and they estimated the cost impact at $30,450. The team proposed adding a second shift and expects results within 5 weeks. A follow-up review is set for the end of the quarter.\n\nIn week 20, the Southeast hub reported that its night shift handled 1903 orders with an on-time rate of 89.9 percent. Managers noted that a software update was the main factor, and they estimated the cost impact at $31,900. The team proposed renegotiating the carrier contract and expects results within 6 weeks. A follow-up review is set for the end of the quarter.\n\nIn week 21, the Midwest hub reported that its supplier audits handled 1940 orders with an on-time rate of 96.0 percent. Managers noted that heavy rain was the main factor, and they estimated the cost impact at $33,350. The team proposed moving inventory closer to demand and expects results within 2 weeks. A follow-up review is set for the end of the quarter.\n\nIn week 22, the Mountain hub reported that its forklift fleet handled 1977 orders with an on-time rate of 92.1 percent. Managers noted that a supplier delay was the main factor, and they estimated the cost impact at $34,800. The team proposed automating label printing and expects results within 3 weeks. A follow-up review is set for the end of the quarter.\n\nIn week 23, the Pacific hub reported that its customer hotline handled 2014 orders with an on-time rate of 88.2 percent. Managers noted that a new training program was the main factor, and they estimated the cost impact at $36,250. The team proposed cross-training pickers and expects results within 4 weeks. A follow-up review is set for the end of the quarter.\n\nIn week 24, the Gulf hub reported that its packaging line handled 2051 orders with an on-time rate of 95.3 percent. Managers noted that equipment repairs was the main factor, and they estimated the cost impact at $37,700. The team proposed scheduling preventive maintenance and expects results within 5 weeks. A follow-up review is set for the end of the quarter.\n\nIn week 25, the Northeast hub reported that its cold-chain trucks handled 2088 orders with an on-time rate of 91.4 percent. Managers noted that staffing gaps was the main factor, and they estimated the cost impact at $39,150. The team proposed adding a second shift and expects results within 6 weeks. A follow-up review is set for the end of the quarter.\n\nIn week 26, the Southeast hub reported that its warehouse robots handled 2125 orders with an on-time rate of 98.5 percent. Managers noted that a software update was the main factor, and they estimated the cost impact at $40,600. The team proposed renegotiating the carrier contract and expects results within 2 weeks. A follow-up review is set for the end of the quarter."
+    }
+   ],
+   "check": {
+    "kind": "min_words",
+    "n": 60
+   }
+  },
+  {
+   "id": "tool_weather",
+   "type": "TOOL",
+   "messages": [
+    {
+     "role": "user",
+     "content": "What's the weather like in Atlanta right now? Use fahrenheit."
+    }
+   ],
+   "check": {
+    "kind": "tool",
+    "name": "get_weather",
+    "args": {
+     "city": "Atlanta",
+     "unit": "f"
+    }
+   },
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "description": "Get the current weather for a city.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "city": {
+         "type": "string",
+         "description": "City name"
+        },
+        "unit": {
+         "type": "string",
+         "enum": [
+          "c",
+          "f"
+         ],
+         "description": "Temperature unit"
+        }
+       },
+       "required": [
+        "city",
+        "unit"
+       ]
+      }
+     }
+    }
+   ],
+   "tool_choice": "auto"
+  },
+  {
+   "id": "tool_flights",
+   "type": "TOOL",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Find me one-way flights from Boston Logan to San Francisco on 2026-02-14 for 2 adults."
+    }
+   ],
+   "check": {
+    "kind": "tool",
+    "name": "search_flights",
+    "args": {
+     "origin": "BOS",
+     "destination": "SFO",
+     "date": "2026-02-14",
+     "passengers": 2
+    }
+   },
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "search_flights",
+      "description": "Search one-way flights between two airports on a date.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "origin": {
+         "type": "string",
+         "description": "IATA code of the departure airport"
+        },
+        "destination": {
+         "type": "string",
+         "description": "IATA code of the arrival airport"
+        },
+        "date": {
+         "type": "string",
+         "description": "Departure date, YYYY-MM-DD"
+        },
+        "passengers": {
+         "type": "integer",
+         "description": "Number of adult passengers"
+        }
+       },
+       "required": [
+        "origin",
+        "destination",
+        "date",
+        "passengers"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "description": "Get the current weather for a city.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "city": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "city"
+       ]
+      }
+     }
+    }
+   ],
+   "tool_choice": "auto"
+  }
+ ]
+}

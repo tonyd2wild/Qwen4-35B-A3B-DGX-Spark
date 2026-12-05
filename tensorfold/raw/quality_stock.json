@@ -1,0 +1,1055 @@
+{
+ "label": "stock",
+ "items": [
+  {
+   "kind": "arith",
+   "prompt": "Compute 74 * 13 + 461 - 184. Reply with only the final number.",
+   "text": "74 \u00d7 13 = 962\n\n962 + 461 = 1423\n\n1423 \u2212 184 = 1239\n\n**1239**",
+   "ok": true
+  },
+  {
+   "kind": "arith",
+   "prompt": "Compute 38 * 34 + 202 - 640. Reply with only the final number.",
+   "text": "38 \u00d7 34 = 1292\n\n1292 + 202 = 1494\n\n1494 \u2212 640 = 854\n\n**854**",
+   "ok": true
+  },
+  {
+   "kind": "arith",
+   "prompt": "Compute 83 * 38 + 480 - 280. Reply with only the final number.",
+   "text": "83 \u00d7 38 = 3154\n\n3154 + 480 - 280 = 3354\n\n**3354**",
+   "ok": true
+  },
+  {
+   "kind": "arith",
+   "prompt": "Compute 82 * 94 + 443 - 121. Reply with only the final number.",
+   "text": "7740",
+   "ok": false
+  },
+  {
+   "kind": "arith",
+   "prompt": "Compute 59 * 92 + 177 - 707. Reply with only the final number.",
+   "text": "59 \u00d7 92 = 5428\n\n5428 + 177 = 5605\n\n5605 \u2212 707 = 4898\n\n**4898**",
+   "ok": true
+  },
+  {
+   "kind": "arith",
+   "prompt": "Compute 59 * 35 + 807 - 486. Reply with only the final number.",
+   "text": "59 \u00d7 35 = 2065\n\n2065 + 807 = 2872\n\n2872 \u2212 486 = 2386\n\n**2386**",
+   "ok": true
+  },
+  {
+   "kind": "arith",
+   "prompt": "Compute 87 * 13 + 578 - 612. Reply with only the final number.",
+   "text": "87 \u00d7 13 = 1131\n1131 + 578 = 1709\n1709 \u2212 612 = **1097**",
+   "ok": true
+  },
+  {
+   "kind": "arith",
+   "prompt": "Compute 82 * 63 + 300 - 102. Reply with only the final number.",
+   "text": "5166",
+   "ok": false
+  },
+  {
+   "kind": "arith",
+   "prompt": "Compute 84 * 49 + 374 - 903. Reply with only the final number.",
+   "text": "84 \u00d7 49 = 4116\n\n4116 + 374 = 4490\n\n4490 \u2212 903 = 3587\n\n**3587**",
+   "ok": true
+  },
+  {
+   "kind": "arith",
+   "prompt": "Compute 32 * 75 + 146 - 686. Reply with only the final number.",
+   "text": "32 \u00d7 75 = 2400\n2400 + 146 = 2546\n2546 \u2212 686 = 1860\n\n**1860**",
+   "ok": true
+  },
+  {
+   "kind": "arith",
+   "prompt": "Compute 37 * 22 + 117 - 969. Reply with only the final number.",
+   "text": "37 \u00d7 22 = 814\n\n814 + 117 = 931\n\n931 \u2212 969 = -38\n\n**-38**",
+   "ok": true
+  },
+  {
+   "kind": "arith",
+   "prompt": "Compute 45 * 85 + 703 - 292. Reply with only the final number.",
+   "text": "3538",
+   "ok": false
+  },
+  {
+   "kind": "arith",
+   "prompt": "Compute 61 * 37 + 721 - 655. Reply with only the final number.",
+   "text": "61 \u00d7 37 = 2257\n\n2257 + 721 = 2978\n\n2978 \u2212 655 = 2323\n\n**2323**",
+   "ok": true
+  },
+  {
+   "kind": "arith",
+   "prompt": "Compute 40 * 28 + 115 - 804. Reply with only the final number.",
+   "text": "40 \u00d7 28 = 1120\n1120 + 115 = 1235\n1235 \u2212 804 = 431\n\n**431**",
+   "ok": true
+  },
+  {
+   "kind": "arith",
+   "prompt": "Compute 20 * 18 + 560 - 347. Reply with only the final number.",
+   "text": "173",
+   "ok": false
+  },
+  {
+   "kind": "arith",
+   "prompt": "Compute 41 * 73 + 761 - 386. Reply with only the final number.",
+   "text": "41 \u00d7 73 = 2993\n\n2993 + 761 = 3754\n\n3754 \u2212 386 = 3368\n\n**3368**",
+   "ok": true
+  },
+  {
+   "kind": "arith",
+   "prompt": "Compute 90 * 74 + 260 - 884. Reply with only the final number.",
+   "text": "6506",
+   "ok": false
+  },
+  {
+   "kind": "arith",
+   "prompt": "Compute 12 * 41 + 940 - 462. Reply with only the final number.",
+   "text": "12 \u00d7 41 = 492\n\n492 + 940 = 1432\n\n1432 \u2212 462 = **970**",
+   "ok": true
+  },
+  {
+   "kind": "arith",
+   "prompt": "Compute 35 * 77 + 437 - 961. Reply with only the final number.",
+   "text": "35 \u00d7 77 = 2695\n\n2695 + 437 = 3132\n\n3132 \u2212 961 = 2171\n\n**2171**",
+   "ok": true
+  },
+  {
+   "kind": "arith",
+   "prompt": "Compute 35 * 42 + 793 - 950. Reply with only the final number.",
+   "text": "523",
+   "ok": false
+  },
+  {
+   "kind": "arith",
+   "prompt": "Compute 27 * 16 + 798 - 705. Reply with only the final number.",
+   "text": "459",
+   "ok": false
+  },
+  {
+   "kind": "arith",
+   "prompt": "Compute 24 * 57 + 781 - 746. Reply with only the final number.",
+   "text": "1213",
+   "ok": false
+  },
+  {
+   "kind": "arith",
+   "prompt": "Compute 91 * 99 + 240 - 742. Reply with only the final number.",
+   "text": "9009",
+   "ok": false
+  },
+  {
+   "kind": "arith",
+   "prompt": "Compute 18 * 72 + 416 - 976. Reply with only the final number.",
+   "text": "18 \u00d7 72 = 1296\n1296 + 416 = 1712\n1712 \u2212 976 = 736\n\n**736**",
+   "ok": true
+  },
+  {
+   "kind": "arith",
+   "prompt": "Compute 86 * 94 + 671 - 694. Reply with only the final number.",
+   "text": "8181",
+   "ok": false
+  },
+  {
+   "kind": "sort",
+   "prompt": "Sort these numbers in ascending order: 622, 342, 124, 383, 941, 333, 313. Reply with only the sorted numbers separated by commas.",
+   "text": "124, 313, 333, 342, 383, 622, 941",
+   "ok": true
+  },
+  {
+   "kind": "sort",
+   "prompt": "Sort these numbers in ascending order: 522, 377, 671, 689, 348, 517, 386. Reply with only the sorted numbers separated by commas.",
+   "text": "348, 377, 386, 517, 522, 671, 689",
+   "ok": true
+  },
+  {
+   "kind": "sort",
+   "prompt": "Sort these numbers in ascending order: 351, 271, 920, 290, 149, 526, 215. Reply with only the sorted numbers separated by commas.",
+   "text": "149, 215, 271, 290, 351, 526, 920",
+   "ok": true
+  },
+  {
+   "kind": "sort",
+   "prompt": "Sort these numbers in ascending order: 623, 493, 450, 418, 394, 567, 922. Reply with only the sorted numbers separated by commas.",
+   "text": "394, 418, 450, 493, 567, 623, 922",
+   "ok": true
+  },
+  {
+   "kind": "sort",
+   "prompt": "Sort these numbers in ascending order: 766, 870, 891, 736, 177, 800, 745. Reply with only the sorted numbers separated by commas.",
+   "text": "177, 736, 745, 766, 800, 870, 891",
+   "ok": true
+  },
+  {
+   "kind": "sort",
+   "prompt": "Sort these numbers in ascending order: 203, 674, 523, 491, 843, 466, 540. Reply with only the sorted numbers separated by commas.",
+   "text": "203, 466, 491, 523, 540, 674, 843",
+   "ok": true
+  },
+  {
+   "kind": "sort",
+   "prompt": "Sort these numbers in ascending order: 358, 530, 551, 803, 867, 533, 841. Reply with only the sorted numbers separated by commas.",
+   "text": "358, 530, 533, 551, 803, 841, 867",
+   "ok": true
+  },
+  {
+   "kind": "sort",
+   "prompt": "Sort these numbers in ascending order: 458, 178, 607, 734, 434, 947, 530. Reply with only the sorted numbers separated by commas.",
+   "text": "178, 434, 458, 530, 607, 734, 947",
+   "ok": true
+  },
+  {
+   "kind": "sort",
+   "prompt": "Sort these numbers in ascending order: 735, 755, 952, 110, 423, 164, 251. Reply with only the sorted numbers separated by commas.",
+   "text": "110, 164, 251, 423, 735, 755, 952",
+   "ok": true
+  },
+  {
+   "kind": "sort",
+   "prompt": "Sort these numbers in ascending order: 768, 891, 418, 914, 784, 327, 763. Reply with only the sorted numbers separated by commas.",
+   "text": "327, 418, 763, 768, 784, 891, 914",
+   "ok": true
+  },
+  {
+   "kind": "sort",
+   "prompt": "Sort these numbers in ascending order: 749, 271, 556, 792, 121, 634, 880. Reply with only the sorted numbers separated by commas.",
+   "text": "121, 271, 556, 634, 749, 792, 880",
+   "ok": true
+  },
+  {
+   "kind": "sort",
+   "prompt": "Sort these numbers in ascending order: 318, 609, 673, 461, 321, 955, 176. Reply with only the sorted numbers separated by commas.",
+   "text": "176, 318, 321, 461, 609, 673, 955",
+   "ok": true
+  },
+  {
+   "kind": "sort",
+   "prompt": "Sort these numbers in ascending order: 522, 946, 450, 993, 872, 113, 499. Reply with only the sorted numbers separated by commas.",
+   "text": "113, 450, 499, 522, 872, 946, 993",
+   "ok": true
+  },
+  {
+   "kind": "sort",
+   "prompt": "Sort these numbers in ascending order: 576, 296, 735, 995, 263, 663, 218. Reply with only the sorted numbers separated by commas.",
+   "text": "218, 263, 296, 576, 663, 735, 995",
+   "ok": true
+  },
+  {
+   "kind": "sort",
+   "prompt": "Sort these numbers in ascending order: 926, 141, 335, 536, 426, 836, 607. Reply with only the sorted numbers separated by commas.",
+   "text": "141, 335, 426, 536, 607, 836, 926",
+   "ok": true
+  },
+  {
+   "kind": "sort",
+   "prompt": "Sort these numbers in ascending order: 695, 128, 808, 636, 193, 632, 161. Reply with only the sorted numbers separated by commas.",
+   "text": "128, 161, 193, 632, 636, 695, 808",
+   "ok": true
+  },
+  {
+   "kind": "sort",
+   "prompt": "Sort these numbers in ascending order: 812, 226, 328, 404, 887, 133, 857. Reply with only the sorted numbers separated by commas.",
+   "text": "133, 226, 328, 404, 812, 857, 887",
+   "ok": true
+  },
+  {
+   "kind": "sort",
+   "prompt": "Sort these numbers in ascending order: 364, 491, 560, 841, 595, 839, 744. Reply with only the sorted numbers separated by commas.",
+   "text": "364, 491, 560, 595, 744, 839, 841",
+   "ok": true
+  },
+  {
+   "kind": "sort",
+   "prompt": "Sort these numbers in ascending order: 582, 407, 867, 117, 914, 176, 694. Reply with only the sorted numbers separated by commas.",
+   "text": "117, 176, 407, 582, 694, 867, 914",
+   "ok": true
+  },
+  {
+   "kind": "sort",
+   "prompt": "Sort these numbers in ascending order: 367, 803, 206, 154, 188, 978, 364. Reply with only the sorted numbers separated by commas.",
+   "text": "154, 188, 206, 364, 367, 803, 978",
+   "ok": true
+  },
+  {
+   "kind": "sort",
+   "prompt": "Sort these numbers in ascending order: 949, 807, 331, 917, 438, 464, 253. Reply with only the sorted numbers separated by commas.",
+   "text": "253, 331, 438, 464, 807, 917, 949",
+   "ok": true
+  },
+  {
+   "kind": "sort",
+   "prompt": "Sort these numbers in ascending order: 746, 283, 372, 679, 687, 793, 125. Reply with only the sorted numbers separated by commas.",
+   "text": "125, 283, 372, 679, 687, 746, 793",
+   "ok": true
+  },
+  {
+   "kind": "sort",
+   "prompt": "Sort these numbers in ascending order: 780, 532, 683, 489, 634, 581, 361. Reply with only the sorted numbers separated by commas.",
+   "text": "361, 489, 532, 581, 634, 683, 780",
+   "ok": true
+  },
+  {
+   "kind": "sort",
+   "prompt": "Sort these numbers in ascending order: 139, 659, 594, 303, 817, 145, 693. Reply with only the sorted numbers separated by commas.",
+   "text": "139, 145, 303, 594, 659, 693, 817",
+   "ok": true
+  },
+  {
+   "kind": "sort",
+   "prompt": "Sort these numbers in ascending order: 386, 166, 143, 154, 928, 185, 914. Reply with only the sorted numbers separated by commas.",
+   "text": "143, 154, 166, 185, 386, 914, 928",
+   "ok": true
+  },
+  {
+   "kind": "extract",
+   "prompt": "Customer Zoe Rivera, aged 19, placed order #29726 from Austin last Tuesday and asked for gift wrapping.\nReturn only a JSON object with keys name (string), city (string), age (integer), order_id (integer).",
+   "text": "```json\n{\n  \"name\": \"Zoe Rivera\",\n  \"city\": \"Austin\",\n  \"age\": 19,\n  \"order_id\": 29726\n}\n```",
+   "ok": true
+  },
+  {
+   "kind": "extract",
+   "prompt": "Customer Ethan Wright, aged 36, placed order #70864 from Fresno last Tuesday and asked for gift wrapping.\nReturn only a JSON object with keys name (string), city (string), age (integer), order_id (integer).",
+   "text": "```json\n{\n  \"name\": \"Ethan Wright\",\n  \"city\": \"Fresno\",\n  \"age\": 36,\n  \"order_id\": 70864\n}\n```",
+   "ok": true
+  },
+  {
+   "kind": "extract",
+   "prompt": "Customer Owen Diaz, aged 70, placed order #63620 from Tucson last Tuesday and asked for gift wrapping.\nReturn only a JSON object with keys name (string), city (string), age (integer), order_id (integer).",
+   "text": "```json\n{\n  \"name\": \"Owen Diaz\",\n  \"city\": \"Tucson\",\n  \"age\": 70,\n  \"order_id\": 63620\n}\n```",
+   "ok": true
+  },
+  {
+   "kind": "extract",
+   "prompt": "Customer Lena Fischer, aged 61, placed order #15676 from Omaha last Tuesday and asked for gift wrapping.\nReturn only a JSON object with keys name (string), city (string), age (integer), order_id (integer).",
+   "text": "```json\n{\n  \"name\": \"Lena Fischer\",\n  \"city\": \"Omaha\",\n  \"age\": 61,\n  \"order_id\": 15676\n}\n```",
+   "ok": true
+  },
+  {
+   "kind": "extract",
+   "prompt": "Customer Ethan Wright, aged 40, placed order #21041 from Austin last Tuesday and asked for gift wrapping.\nReturn only a JSON object with keys name (string), city (string), age (integer), order_id (integer).",
+   "text": "```json\n{\n  \"name\": \"Ethan Wright\",\n  \"city\": \"Austin\",\n  \"age\": 40,\n  \"order_id\": 21041\n}\n```",
+   "ok": true
+  },
+  {
+   "kind": "extract",
+   "prompt": "Customer Iris Novak, aged 73, placed order #17519 from Tucson last Tuesday and asked for gift wrapping.\nReturn only a JSON object with keys name (string), city (string), age (integer), order_id (integer).",
+   "text": "```json\n{\n  \"name\": \"Iris Novak\",\n  \"city\": \"Tucson\",\n  \"age\": 73,\n  \"order_id\": 17519\n}\n```",
+   "ok": true
+  },
+  {
+   "kind": "extract",
+   "prompt": "Customer Lena Fischer, aged 55, placed order #71806 from Omaha last Tuesday and asked for gift wrapping.\nReturn only a JSON object with keys name (string), city (string), age (integer), order_id (integer).",
+   "text": "```json\n{\n  \"name\": \"Lena Fischer\",\n  \"city\": \"Omaha\",\n  \"age\": 55,\n  \"order_id\": 71806\n}\n```",
+   "ok": true
+  },
+  {
+   "kind": "extract",
+   "prompt": "Customer Caleb Stone, aged 20, placed order #58709 from Fresno last Tuesday and asked for gift wrapping.\nReturn only a JSON object with keys name (string), city (string), age (integer), order_id (integer).",
+   "text": "```json\n{\n  \"name\": \"Caleb Stone\",\n  \"city\": \"Fresno\",\n  \"age\": 20,\n  \"order_id\": 58709\n}\n```",
+   "ok": true
+  },
+  {
+   "kind": "extract",
+   "prompt": "Customer Ethan Wright, aged 76, placed order #15354 from Tampa last Tuesday and asked for gift wrapping.\nReturn only a JSON object with keys name (string), city (string), age (integer), order_id (integer).",
+   "text": "```json\n{\n  \"name\": \"Ethan Wright\",\n  \"city\": \"Tampa\",\n  \"age\": 76,\n  \"order_id\": 15354\n}\n```",
+   "ok": true
+  },
+  {
+   "kind": "extract",
+   "prompt": "Customer Noah Kim, aged 67, placed order #89374 from Boston last Tuesday and asked for gift wrapping.\nReturn only a JSON object with keys name (string), city (string), age (integer), order_id (integer).",
+   "text": "```json\n{\n  \"name\": \"Noah Kim\",\n  \"city\": \"Boston\",\n  \"age\": 67,\n  \"order_id\": 89374\n}\n```",
+   "ok": true
+  },
+  {
+   "kind": "extract",
+   "prompt": "Customer Noah Kim, aged 64, placed order #88575 from Fresno last Tuesday and asked for gift wrapping.\nReturn only a JSON object with keys name (string), city (string), age (integer), order_id (integer).",
+   "text": "```json\n{\n  \"name\": \"Noah Kim\",\n  \"city\": \"Fresno\",\n  \"age\": 64,\n  \"order_id\": 88575\n}\n```",
+   "ok": true
+  },
+  {
+   "kind": "extract",
+   "prompt": "Customer Noah Kim, aged 27, placed order #54762 from Portland last Tuesday and asked for gift wrapping.\nReturn only a JSON object with keys name (string), city (string), age (integer), order_id (integer).",
+   "text": "```json\n{\n  \"name\": \"Noah Kim\",\n  \"city\": \"Portland\",\n  \"age\": 27,\n  \"order_id\": 54762\n}\n```",
+   "ok": true
+  },
+  {
+   "kind": "extract",
+   "prompt": "Customer Ethan Wright, aged 27, placed order #47918 from Austin last Tuesday and asked for gift wrapping.\nReturn only a JSON object with keys name (string), city (string), age (integer), order_id (integer).",
+   "text": "```json\n{\n  \"name\": \"Ethan Wright\",\n  \"city\": \"Austin\",\n  \"age\": 27,\n  \"order_id\": 47918\n}\n```",
+   "ok": true
+  },
+  {
+   "kind": "extract",
+   "prompt": "Customer Ava Brooks, aged 42, placed order #17679 from Tampa last Tuesday and asked for gift wrapping.\nReturn only a JSON object with keys name (string), city (string), age (integer), order_id (integer).",
+   "text": "```json\n{\n  \"name\": \"Ava Brooks\",\n  \"city\": \"Tampa\",\n  \"age\": 42,\n  \"order_id\": 17679\n}\n```",
+   "ok": true
+  },
+  {
+   "kind": "extract",
+   "prompt": "Customer Owen Diaz, aged 43, placed order #24449 from Albany last Tuesday and asked for gift wrapping.\nReturn only a JSON object with keys name (string), city (string), age (integer), order_id (integer).",
+   "text": "```json\n{\n  \"name\": \"Owen Diaz\",\n  \"city\": \"Albany\",\n  \"age\": 43,\n  \"order_id\": 24449\n}\n```",
+   "ok": true
+  },
+  {
+   "kind": "extract",
+   "prompt": "Customer Liam Chen, aged 35, placed order #97980 from Austin last Tuesday and asked for gift wrapping.\nReturn only a JSON object with keys name (string), city (string), age (integer), order_id (integer).",
+   "text": "```json\n{\n  \"name\": \"Liam Chen\",\n  \"city\": \"Austin\",\n  \"age\": 35,\n  \"order_id\": 97980\n}\n```",
+   "ok": true
+  },
+  {
+   "kind": "extract",
+   "prompt": "Customer Ava Brooks, aged 34, placed order #69258 from Omaha last Tuesday and asked for gift wrapping.\nReturn only a JSON object with keys name (string), city (string), age (integer), order_id (integer).",
+   "text": "```json\n{\n  \"name\": \"Ava Brooks\",\n  \"city\": \"Omaha\",\n  \"age\": 34,\n  \"order_id\": 69258\n}\n```",
+   "ok": true
+  },
+  {
+   "kind": "extract",
+   "prompt": "Customer Ava Brooks, aged 76, placed order #32374 from Tampa last Tuesday and asked for gift wrapping.\nReturn only a JSON object with keys name (string), city (string), age (integer), order_id (integer).",
+   "text": "```json\n{\n  \"name\": \"Ava Brooks\",\n  \"city\": \"Tampa\",\n  \"age\": 76,\n  \"order_id\": 32374\n}\n```",
+   "ok": true
+  },
+  {
+   "kind": "extract",
+   "prompt": "Customer Zoe Rivera, aged 43, placed order #49517 from Raleigh last Tuesday and asked for gift wrapping.\nReturn only a JSON object with keys name (string), city (string), age (integer), order_id (integer).",
+   "text": "```json\n{\n  \"name\": \"Zoe Rivera\",\n  \"city\": \"Raleigh\",\n  \"age\": 43,\n  \"order_id\": 49517\n}\n```",
+   "ok": true
+  },
+  {
+   "kind": "extract",
+   "prompt": "Customer Ethan Wright, aged 41, placed order #13620 from Albany last Tuesday and asked for gift wrapping.\nReturn only a JSON object with keys name (string), city (string), age (integer), order_id (integer).",
+   "text": "```json\n{\n  \"name\": \"Ethan Wright\",\n  \"city\": \"Albany\",\n  \"age\": 41,\n  \"order_id\": 13620\n}\n```",
+   "ok": true
+  },
+  {
+   "kind": "extract",
+   "prompt": "Customer Liam Chen, aged 37, placed order #84699 from Denver last Tuesday and asked for gift wrapping.\nReturn only a JSON object with keys name (string), city (string), age (integer), order_id (integer).",
+   "text": "```json\n{\n  \"name\": \"Liam Chen\",\n  \"city\": \"Denver\",\n  \"age\": 37,\n  \"order_id\": 84699\n}\n```",
+   "ok": true
+  },
+  {
+   "kind": "extract",
+   "prompt": "Customer Noah Kim, aged 42, placed order #49884 from Omaha last Tuesday and asked for gift wrapping.\nReturn only a JSON object with keys name (string), city (string), age (integer), order_id (integer).",
+   "text": "```json\n{\n  \"name\": \"Noah Kim\",\n  \"city\": \"Omaha\",\n  \"age\": 42,\n  \"order_id\": 49884\n}\n```",
+   "ok": true
+  },
+  {
+   "kind": "extract",
+   "prompt": "Customer Ava Brooks, aged 30, placed order #90115 from Austin last Tuesday and asked for gift wrapping.\nReturn only a JSON object with keys name (string), city (string), age (integer), order_id (integer).",
+   "text": "```json\n{\n  \"name\": \"Ava Brooks\",\n  \"city\": \"Austin\",\n  \"age\": 30,\n  \"order_id\": 90115\n}\n```",
+   "ok": true
+  },
+  {
+   "kind": "extract",
+   "prompt": "Customer Maya Patel, aged 33, placed order #62447 from Austin last Tuesday and asked for gift wrapping.\nReturn only a JSON object with keys name (string), city (string), age (integer), order_id (integer).",
+   "text": "```json\n{\n  \"name\": \"Maya Patel\",\n  \"city\": \"Austin\",\n  \"age\": 33,\n  \"order_id\": 62447\n}\n```",
+   "ok": true
+  },
+  {
+   "kind": "extract",
+   "prompt": "Customer Caleb Stone, aged 72, placed order #26826 from Raleigh last Tuesday and asked for gift wrapping.\nReturn only a JSON object with keys name (string), city (string), age (integer), order_id (integer).",
+   "text": "```json\n{\n  \"name\": \"Caleb Stone\",\n  \"city\": \"Raleigh\",\n  \"age\": 72,\n  \"order_id\": 26826\n}\n```",
+   "ok": true
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is photosynthesis?",
+   "text": "Photosynthesis is the process by which green plants, algae, and some bacteria convert sunlight, carbon dioxide, and water into glucose and oxygen, using chlorophyll to capture light energy.",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to photosynthesis.",
+   "text": "**Rotate your potted plants a quarter-turn every week.** Plants grow toward their light source (phototropism), and the side facing the light does most of the photosynthesizing. By rotating the pot, you ensure all sides receive",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is a hash table?",
+   "text": "A hash table is a data structure that stores key-value pairs and uses a hash function to compute an index into an array of buckets, enabling fast data insertion, deletion, and lookup with average time complexity of O(1).",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to a hash table.",
+   "text": "**Choose a prime number for your hash table's capacity.**\n\nWhen the table size is prime, the modulo operation distributes keys more evenly across all slots, reducing clustering caused by patterns in your hash function or input data. For example, if",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is inflation?",
+   "text": "Inflation is the rate at which the general level of prices for goods and services rises over time, causing each unit of currency to buy fewer goods and services \u2014 in other words, it's a decrease in the purchasing power of money.",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to inflation.",
+   "text": "**Use a high-yield savings account to offset inflation on your cash.**\n\nIf your savings are sitting in a standard checking or savings account earning 0.01% APY, inflation (say 3\u20134%) is steadily",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is the water cycle?",
+   "text": "The water cycle is the continuous process by which water moves between Earth's surface and the atmosphere through evaporation, condensation, precipitation, and collection, sustaining water supply across the planet.",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to the water cycle.",
+   "text": "**Collect rainwater for garden use.** Place a clean rain barrel under a downspout on your roof. A typical 1,000 sq ft roof can collect roughly 600 gallons from just one inch of rain.",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is TCP?",
+   "text": "TCP (Transmission Control Protocol) is a core protocol of the Internet that provides reliable, ordered, and error-checked delivery of data between applications running on hosts communicating over an IP network.",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to TCP.",
+   "text": "**Enable TCP Keep-Alive on long-lived connections.**\n\nBy default, a TCP connection can sit idle indefinitely without either side knowing the other has disappeared (e.g., due to a crash, network partition, or NAT timeout). Enable keep",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is a compiler?",
+   "text": "A compiler is a program that translates source code written in a programming language into equivalent machine code or another target language, typically performing tasks such as parsing, optimization, and code generation in the process.",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to a compiler.",
+   "text": "**Use compiler warnings as errors.**\n\nEnable the `-Werror` flag (GCC/Clang) or `/WX` (MSVC) during development so that every warning is treated as a hard failure. This prevents subtle bugs from hiding",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is vaccines?",
+   "text": "A vaccine is a biological preparation that trains the immune system to recognize and fight specific pathogens, providing immunity against particular diseases without causing the illness itself.",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to vaccines.",
+   "text": "**Get your vaccines on a consistent schedule.** Rather than waiting until you feel sick or remembering only after an illness has spread in your community, set a reminder (such as a calendar alert or annual check-up appointment) to review which vaccines are",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is compound interest?",
+   "text": "Compound interest is the interest calculated on both the initial principal and the accumulated interest from previous periods, causing earnings to grow at an accelerating rate over time.",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to compound interest.",
+   "text": "**Automate a small recurring investment as early as possible.**\n\nEven $50/month invested in an S&P 500 index fund starting at age 25 (assuming ~8% average annual return) grows to roughly $",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is a black hole?",
+   "text": "A black hole is a region of spacetime where gravity is so intense that nothing\u2014not even light\u2014can escape once it crosses the event horizon, typically formed when a massive star collapses at the end of its life.",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to a black hole.",
+   "text": "If you ever find yourself near a black hole, orient your feet toward the black hole before jumping in. Tidal forces stretch you vertically (spaghettification), so falling feet-first maximizes the distance between your head and the singularity",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is recursion?",
+   "text": "Recursion is a problem-solving technique in which a function or process solves a problem by calling itself on smaller or simpler instances of the same problem until reaching a base case that can be solved directly.",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to recursion.",
+   "text": "**Always define and test your base case first.**\n\nBefore writing any recursive logic, identify the simplest possible input (e.g., an empty list, `n = 0`, `n = 1`) and write the return value for",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is the stock market?",
+   "text": "The stock market is a decentralized or exchange-based system where buyers and sellers trade shares of publicly listed companies, enabling companies to raise capital and investors to buy and sell ownership stakes, with prices determined by supply, demand, and the collective expectations of",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to the stock market.",
+   "text": "**Use dollar-cost averaging.**\n\nInstead of trying to time the market by investing a lump sum all at once, commit to investing a fixed dollar amount at regular intervals (e.g., $500 on the 1st of every",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is DNA?",
+   "text": "DNA (deoxyribonucleic acid) is a long, self-replicating molecule composed of two complementary strands wound into a double helix, whose sequence of four chemical bases (adenine, thymine, guanine,",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to DNA.",
+   "text": "**When extracting DNA from strawberries at home, mash them gently rather than blending vigorously.** Over-blending shears the DNA into tiny fragments, making the white strands you precipitate with cold alcohol much harder to see. Gentle mashing breaks open",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is a neural network?",
+   "text": "A neural network is a computational model inspired by the structure of the brain, consisting of interconnected layers of nodes (neurons) that process and transmit information using weighted connections to learn patterns from data and make predictions or decisions.",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to a neural network.",
+   "text": "**Use learning rate warmup.**\n\nStart training with a very small learning rate and linearly increase it over the first few hundred to thousand steps before transitioning to your intended schedule (e.g., cosine decay). This prevents the model from making",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is plate tectonics?",
+   "text": "Plate tectonics is the scientific theory that Earth's rigid lithosphere is broken into a series of plates that move and interact over the semi-fluid asthenosphere, driving geological phenomena such as earthquakes, volcanic activity, mountain building, and",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to plate tectonics.",
+   "text": "**Use the age of the seafloor to reconstruct past plate motions.**\n\nBy measuring the magnetic stripes symmetrically on either side of a mid-ocean ridge (like the Mid-Atlantic Ridge) and dating the oceanic crust with radi",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is an API?",
+   "text": "An API (Application Programming Interface) is a set of rules and protocols that allows different software applications to communicate with and exchange data from each other.",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to an API.",
+   "text": "**Use HTTP request batching to reduce latency.**\n\nIf your application makes multiple independent API calls (e.g., fetching a user's profile, preferences, and notifications), look for whether the API supports **batch endpoints** (like Google's `",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is supply and demand?",
+   "text": "Supply and demand is the fundamental economic model describing how the price and quantity of a good or service are determined by the interaction between the availability of that product (supply) and the desire of consumers to purchase it (demand).",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to supply and demand.",
+   "text": "**Track local supply gaps in your market.**\n\nIf you're a freelancer or small business owner, identify a service or product that people in your area are actively searching for but that few providers offer. Use tools like Google Trends, local social",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is the immune system?",
+   "text": "The immune system is a complex network of cells, tissues, and organs that work together to defend the body against harmful invaders such as bacteria, viruses, fungi, and other pathogens, as well as abnormal cells, in order to maintain health and",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to the immune system.",
+   "text": "**Get adequate sleep (7\u20139 hours per night).**\n\nDuring sleep, your body releases cytokines, some of which promote sleep and fight infection. Sleep deprivation has been shown to reduce the effectiveness of your immune response, including reduced activity",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is a database index?",
+   "text": "A database index is a data structure (typically a B-tree) that improves the speed of data retrieval operations on a database table at the cost of additional storage space and slightly slower write operations, functioning much like an index at the back of a",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to a database index.",
+   "text": "**Use composite indexes that match your query's WHERE clause column order.**\n\nIf you frequently run a query like:\n\n```sql\nSELECT * FROM orders WHERE customer_id = 123 AND order_date > '2024",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is gravity?",
+   "text": "Gravity is the natural force of attraction that exists between any two objects with mass, governing how bodies interact across space\u2014from the fall of an apple to the orbit of planets.",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to gravity.",
+   "text": "**When carrying a heavy load up stairs, hold it close to your body rather than at arm's length.**\n\nGravity pulls the weight straight down, but the real strain on your lower back comes from *torque* \u2014 the rotational force",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is public-key encryption?",
+   "text": "Public-key encryption is a cryptographic system that uses a mathematically linked pair of keys\u2014a public key for encryption and a private key for decryption\u2014so that anyone can send a secure message to a recipient, but only the recipient who holds the",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to public-key encryption.",
+   "text": "**Verify public key fingerprints out-of-band before trusting them.**\n\nWhen you receive someone's public key (e.g., for PGP/GPG), don't just import it and assume it belongs to who you think it does. Instead,",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is a virtual machine?",
+   "text": "A virtual machine is a software-based emulation of a physical computer that runs programs and operating systems as if it were a standalone, dedicated machine, despite actually sharing the resources of an underlying host system.",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to a virtual machine.",
+   "text": "**Use snapshots before risky changes.**\n\nBefore updating a VM's OS, installing new software, or modifying system configuration, take a snapshot. If something breaks, you can roll back to the exact prior state in seconds rather than rebuilding from scratch",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is antibiotics?",
+   "text": "Antibiotics are medications that kill or inhibit the growth of bacteria in order to treat bacterial infections.",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to antibiotics.",
+   "text": "**Finish your full prescribed course of antibiotics**, even if you feel better before the course is done.\n\nStopping early can allow partially resistant bacteria to survive and multiply, contributing to antibiotic resistance and potentially causing the infection to return.",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is the greenhouse effect?",
+   "text": "The greenhouse effect is the process by which certain gases in Earth's atmosphere\u2014such as carbon dioxide and methane\u2014trap heat radiating from the planet's surface, keeping the Earth warmer than it would otherwise be.",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to the greenhouse effect.",
+   "text": "**Switch to LED light bulbs.** They use roughly 75\u201380% less electricity than incandescent bulbs, which reduces the fossil fuel combustion that produces CO\u2082\u2014the primary greenhouse gas driving enhanced warming. If your electricity comes from",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is a mutex?",
+   "text": "A mutex (short for \"mutual exclusion\") is a synchronization primitive used in concurrent programming that allows only one thread or process to access a shared resource at a time, preventing race conditions by ensuring that other threads must wait until the lock is",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to a mutex.",
+   "text": "**Always use RAII-style locking (e.g., `std::lock_guard` or `std::unique_lock` in C++, or `with` statement in Python) instead of manually calling lock/unlock.**\n\nThis ensures the mutex",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is GDP?",
+   "text": "Gross Domestic Product (GDP) is the total monetary value of all goods and services produced within a country's borders during a specific time period, typically measured quarterly or annually.",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to GDP.",
+   "text": "**Track your personal \"GDP\" by calculating your net contribution to the economy each month.**\n\nSubtract your total spending on imported goods and services from your total income and local spending. If the number is positive, you are actively contributing",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is evolution?",
+   "text": "Evolution is the process by which living organisms change over successive generations through mechanisms such as natural selection, genetic drift, mutation, and gene flow, gradually altering the heritable characteristics of populations over time.",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to evolution.",
+   "text": "**Use antibiotic stewardship to slow resistance evolution.** When prescribed antibiotics, complete the full course as directed and never use them for viral infections (like colds or flu). This reduces the selective pressure that drives bacteria to evolve resistance, keeping existing",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is a load balancer?",
+   "text": "A load balancer is a device or service that distributes incoming network traffic across multiple servers to ensure no single server is overwhelmed, thereby improving performance, reliability, and availability of applications.",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to a load balancer.",
+   "text": "**Enable health checks with a custom endpoint.**\n\nConfigure your load balancer to periodically hit a dedicated `/health` endpoint on each backend server rather than simply checking if the TCP port is open. This endpoint should verify that the server is actually",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is the scientific method?",
+   "text": "The scientific method is a systematic process of making observations, formulating a testable hypothesis, conducting experiments to gather evidence, and analyzing results to draw conclusions that can be refined or further tested.",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to the scientific method.",
+   "text": "**Write your hypothesis as an \"If\u2026 then\u2026 because\u2026\" statement before collecting data.**\n\nFor example: *\"If plants are exposed to blue light, then they will grow taller than plants exposed to red light, because chlorophyll absorbs",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is a transistor?",
+   "text": "A transistor is a semiconductor device used to amplify or switch electronic signals and electrical power, typically made from materials like silicon and serving as a fundamental building block of modern electronic circuits.",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to a transistor.",
+   "text": "**Use a pull-down resistor on the base of a BJT when driving it from a microcontroller.**\n\nConnect a resistor (typically 10 k\u03a9) between the base and ground, in parallel with whatever drive signal you're using",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is machine learning?",
+   "text": "Machine learning is a branch of artificial intelligence in which computers are trained on data to identify patterns and make predictions or decisions without being explicitly programmed for each specific task.",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to machine learning.",
+   "text": "**Use stratified train/test splits for imbalanced classification problems.**\n\nWhen your target variable is heavily skewed (e.g., 95% negative, 5% positive), a random split can accidentally produce a test set with too few",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is a solar eclipse?",
+   "text": "A solar eclipse occurs when the Moon passes between the Sun and Earth, casting a shadow on Earth and partially or completely blocking the Sun's light from view.",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to a solar eclipse.",
+   "text": "**Use a #14 welder's glass** to safely view a partial phase of the eclipse. It's one of the few affordable, readily available filters that provides adequate protection \u2014 far safer than sunglasses, smoked glass, or exposed film",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is version control?",
+   "text": "Version control is a system that tracks changes to files or code over time, allowing multiple people to collaborate, revert to previous versions, and manage the history of a project's evolution.",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to version control.",
+   "text": "**Write atomic commits.**\n\nEach commit should represent **one logical change** \u2014 not a grab-bag of unrelated edits. For example, if you're fixing a bug *and* refactoring a function, make two separate commits.\n\n",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is a mortgage?",
+   "text": "A mortgage is a loan specifically used to purchase real estate, in which the property itself serves as collateral securing the loan, meaning the lender can repossess the property if the borrower fails to repay the agreed-upon amount according to the terms",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to a mortgage.",
+   "text": "**Lock in your rate early but don't rush to close.** If you find a mortgage rate you like, ask your lender whether you can lock it for 60\u201390 days while you complete the rest of your home-buying",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is an operating system?",
+   "text": "An operating system is the core software that manages a computer's hardware and software resources, providing essential functions such as process management, memory allocation, file system control, and device communication while serving as an intermediary between the user and the machine's hardware",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to an operating system.",
+   "text": "**Use keyboard shortcuts to speed up file management.**\n\nFor example, in **Windows File Explorer**, press **Ctrl + Shift + N** to instantly create a new folder without navigating through right-click menus. Similarly, **Ctrl + Shift +",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is the placebo effect?",
+   "text": "The placebo effect is a phenomenon in which a person experiences a real improvement in their symptoms or condition after receiving a treatment that has no active therapeutic ingredient, simply because they believe the treatment will be effective.",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to the placebo effect.",
+   "text": "**Use a consistent ritual around treatment.**\n\nIf you're taking a medication or undergoing a procedure, pairing it with a reliable routine\u2014such as a specific warm drink, a quiet moment, or a positive phrase you tell yourself\u2014can amplify",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is a binary search?",
+   "text": "A binary search is an efficient algorithm that finds the position of a target value within a sorted array by repeatedly dividing the search interval in half, comparing the target to the middle element and eliminating the half that cannot contain the target, until the value",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to a binary search.",
+   "text": "**Use `mid = left + (right - left) / 2` instead of `mid = (left + right) / 2` to avoid integer overflow.**\n\nWhen `left` and `right` are both large (",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is ocean tides?",
+   "text": "Ocean tides are the periodic rise and fall of sea levels caused primarily by the gravitational pull of the moon and, to a lesser extent, the sun, combined with the rotational forces of the Earth.",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to ocean tides.",
+   "text": "**Check the tide table before walking on a sandbar or exploring tide pools.**\n\nSome sandbars and causeways (like those near Mont Saint-Michel or the Welsh strip of Harlech) can be cut off by rising water within hours",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is a container image?",
+   "text": "A container image is a lightweight, standalone, executable package that bundles an application's code, runtime, libraries, dependencies, and configuration files together into a single immutable artifact that can be run consistently across different computing environments.",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to a container image.",
+   "text": "**Use multi-stage builds to reduce image size.**\n\nSeparate your build environment from your runtime environment in a single Dockerfile:\n\n```dockerfile\n# Stage 1: Build\nFROM node:18 AS builder\nWORKDIR",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is entropy?",
+   "text": "Entropy is a measure of the number of possible microscopic arrangements (microstates) that correspond to a system's macroscopic state, often described as a measure of disorder or the unavailability of energy to do useful work.",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to entropy.",
+   "text": "**Declutter one drawer right now.**\n\nEntropy tells you that disordered states are overwhelmingly more probable than ordered ones\u2014so your desk, room, and inbox will *naturally* drift toward chaos without deliberate effort. The practical move is",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is a credit score?",
+   "text": "A credit score is a three-digit numerical representation, typically ranging from 300 to 850, that summarizes an individual's creditworthiness based on information from their credit history, including payment records, outstanding debts, length of",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to a credit score.",
+   "text": "**Keep your credit card utilization below 30% of your available credit limit.**\n\nFor example, if your credit card has a $10,000 limit, try to keep your balance under $3,000",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is DNS?",
+   "text": "DNS (Domain Name System) is the internet's decentralized naming system that translates human-readable domain names (like www.example.com) into IP addresses (like 93.184.216.34) that computers use",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to DNS.",
+   "text": "**Use DNS-over-HTTPS (DoH) or DNS-over-TLS (DoT) to encrypt your DNS queries.**\n\nBy default, DNS queries are sent in plaintext, meaning anyone on the same network (eid ISP, coffee",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is a heat pump?",
+   "text": "A heat pump is a device that transfers thermal energy from a cooler space to a warmer space using a refrigeration cycle, serving both heating and cooling purposes by reversing the direction of heat flow depending on the season.",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to a heat pump.",
+   "text": "**Set your heat pump's backup/emergency heat to activate only below a specific outdoor temperature** (often around 35\u201340\u00b0F / 2\u20135\u00b0C, depending on your climate and system).\n\nMany heat pumps come",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is a stack overflow?",
+   "text": "A stack overflow is a condition that occurs when a program's call stack exceeds its allocated memory limit, typically caused by infinite recursion or excessively deep function calls, resulting in a crash or undefined behavior.",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to a stack overflow.",
+   "text": "**Reduce recursion depth by converting to iteration when possible.**\n\nIf you're hitting a stack overflow due to deep recursion (e.g., processing a large tree or list), rewrite the recursive function using an explicit stack (a heap-allocated data",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is the Doppler effect?",
+   "text": "The Doppler effect is the change in the observed frequency or wavelength of a wave (such as sound or light) when the source and the observer are moving relative to each other \u2014 with the wave appearing compressed (higher frequency) as they approach",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to the Doppler effect.",
+   "text": "**Use a police radar gun's frequency shift to estimate speed.**\n\nWhen a radar gun bounces microwaves off a moving car, the returned signal is shifted in frequency relative to the transmitted signal. The gun measures that shift (\u0394",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is a unit test?",
+   "text": "A unit test is a piece of automated code that verifies the correctness of a single, isolated unit of software\u2014such as a function, method, or class\u2014by independently testing its behavior against expected outputs under specific inputs.",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to a unit test.",
+   "text": "**Name your tests descriptively using the pattern `should_ExpectedBehavior_When_StateUnderTest`.**\n\nFor example:\n\n```python\ndef test_should_raise_error_when_username_is_empty():\n    with pytest.raises(ValidationError):\n",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is osmosis?",
+   "text": "Osmosis is the passive movement of water molecules across a semipermeable membrane from a region of lower solute concentration to a region of higher solute concentration, equalizing the concentration on both sides.",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to osmosis.",
+   "text": "**Salt your cucumber slices before making a salad.**\n\nWhen salt contacts the cucumber slices, the higher solute concentration outside the cells draws water out through the cell membranes via osmosis. This quickly removes excess water, preventing your salad from",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is a cache?",
+   "text": "A cache is a high-speed storage layer that temporarily holds frequently accessed data so that future requests for it can be served more quickly than if it had to be retrieved from the original, slower source.",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to a cache.",
+   "text": "**Set a TTL (Time to Live) on your cache entries.**\n\nAlways assign an expiration time to cached data rather than letting entries live indefinitely. For example, if you're caching API responses for product prices, set a TTL of ",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is a tax deduction?",
+   "text": "A tax deduction is an expense that can be subtracted from your gross income to lower your taxable income, thereby reducing the total amount of tax you owe.",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to a tax deduction.",
+   "text": "**Track medical expenses meticulously using a dedicated app or spreadsheet.**\n\nIf you itemize deductions on your U.S. federal return, you can deduct unreimbursed medical expenses that exceed 7.5% of your adjusted gross income. Keep",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is GPS?",
+   "text": "GPS (Global Positioning System) is a satellite-based navigation system that provides geolocation and time information to receivers on Earth, enabling users to determine their precise position, velocity, and time anywhere on the planet with a clear view of the sky",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to GPS.",
+   "text": "**Download offline maps before you travel.** In Google Maps (or Apple Maps), you can download a region's maps over Wi-Fi so that navigation continues to work even without a data connection or in areas with poor signal. This saves data and",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "In one sentence, what is a race condition?",
+   "text": "A race condition is a software bug that occurs when two or more processes or threads access and manipulate shared data concurrently, and the final outcome depends on the unpredictable timing or order of their execution, leading to inconsistent or erroneous results.",
+   "ok": null
+  },
+  {
+   "kind": "open",
+   "prompt": "Give one practical, specific tip related to a race condition.",
+   "text": "**Use a mutex (or lock) to protect shared mutable state.**\n\nWhen multiple threads read and write the same variable without synchronization, you get a race condition. A concrete example in Python:\n\n```python\nimport threading\n\ncounter =",
+   "ok": null
+  }
+ ]
+}

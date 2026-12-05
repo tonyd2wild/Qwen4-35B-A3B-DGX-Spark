@@ -1,0 +1,219 @@
+{
+ "label": "mx8plain",
+ "mode": "greedy",
+ "effort": "none",
+ "runs": 1,
+ "max_tokens": 512,
+ "rf": false,
+ "utc": "2026-12-04T22:32:52+00:00",
+ "prompts": {
+  "code_py": {
+   "type": "CODE",
+   "runs": [
+    {
+     "ttft_s": 0.1113,
+     "prompt_tokens": 171,
+     "completion_tokens": 428,
+     "finish": "stop",
+     "decode_tok_s": 41.45,
+     "e2e_s": 10.438,
+     "content": "```python\ndef merge_intervals(intervals):\n    if not intervals:\n        return []\n    sorted_intervals = sorted(intervals, key=lambda x: (x[0], x[1]))\n    merged = [list(sorted_intervals[0])]\n    for start, end in sorted_intervals[1:]:\n        if start <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], end)\n        else:\n            merged.append([start, end])\n    return merged\n\n\ndef test_empty_input():\n    assert merge_intervals([]) == []\n\n\ndef test_single_interval():\n    assert merge_intervals([[1, 5]]) == [[1, 5]]\n\n\ndef test_unsorted_input():\n    assert merge_intervals([[3, 7], [1, 4], [8, 10]]) == [[1, 7], [8, 10]]\n\n\ndef test_nested_intervals():\n    assert merge_intervals([[1, 10], [2, 5], [3, 7]]) == [[1, 10]]\n\n\ndef test_touching_intervals():\n    assert merge_intervals([[1, 3], [3, 5], [5, 8]]) == [[1, 8]]\n\n\ndef test_overlapping_and_disjoint():\n    assert merge_intervals([[1, 3], [2, 6], [8, 10], [15, 18]]) == [[1, 6], [8, 10], [15, 18]]\n\n\ndef test_does_not_modify_input():\n    original = [[3, 7], [1, 4], [8, 10]]\n    copy = [iv[:] for iv in original]\n    merge_intervals(original)\n    assert original == copy\n\n\ndef test_duplicate_intervals():\n    assert merge_intervals([[1, 5], [1, 5], [2, 3]]) == [[1, 5]]\n```",
+     "reasoning": "",
+     "tool_calls": [],
+     "tf_tok_s": 41.35019337324965,
+     "tf_prefill_s": 0.108922575,
+     "tokens_per_round": 1.0023419203747073,
+     "accepted": 0,
+     "drafted": 0,
+     "pass": true,
+     "why": "PASS 8\n"
+    }
+   ],
+   "ttft_s": 0.1113,
+   "decode_tok_s": 41.45,
+   "tokens_per_round": 1.0023419203747073,
+   "completion_tokens": 428,
+   "prompt_tokens": 171,
+   "pass": true
+  },
+  "math_shop": {
+   "type": "MATH",
+   "runs": [
+    {
+     "ttft_s": 0.1019,
+     "prompt_tokens": 143,
+     "completion_tokens": 350,
+     "finish": "stop",
+     "decode_tok_s": 41.61,
+     "e2e_s": 8.514,
+     "content": "# Solving Maria's Purchase Step by Step\n\n## Step 1: Calculate the cost of pencils\n\nPencils are sold at 3 for $0.75.\n\nMaria buys 18 pencils.\n\nNumber of pencil sets: 18 \u00f7 3 = 6 sets\n\nCost of pencils: 6 \u00d7 $0.75 = **$4.50**\n\n## Step 2: Calculate the cost of notebooks before coupon\n\nNotebooks cost $2.40 each.\n\nMaria buys 7 notebooks.\n\nCost of notebooks: 7 \u00d7 $2.40 = **$16.80**\n\n## Step 3: Apply the 15% coupon to notebooks only\n\nDiscount on notebooks: $16.80 \u00d7 0.15 = $2.52\n\nCost of notebooks after coupon: $16.80 \u2212 $2.52 = **$14.28**\n\n## Step 4: Calculate the subtotal\n\nSubtotal = Cost of pencils + Cost of notebooks after coupon\n\nSubtotal = $4.50 + $14.28 = **$18.78**\n\n## Step 5: Apply 8% sales tax to the whole purchase\n\nSales tax: $18.78 \u00d7 0.08 = $1.5024\n\n## Step 6: Calculate the total\n\nTotal = $18.78 + $1.5024 = $20.2824\n\nRounded to the nearest cent: **$20.28**\n\nFINAL: 20.28",
+     "reasoning": "",
+     "tool_calls": [],
+     "tf_tok_s": 41.48531893908149,
+     "tf_prefill_s": 0.099562725,
+     "tokens_per_round": 1.002865329512894,
+     "accepted": 0,
+     "drafted": 0,
+     "pass": true,
+     "why": "FINAL: 20.28"
+    }
+   ],
+   "ttft_s": 0.1019,
+   "decode_tok_s": 41.61,
+   "tokens_per_round": 1.002865329512894,
+   "completion_tokens": 350,
+   "prompt_tokens": 143,
+   "pass": true
+  },
+  "prose_gpu": {
+   "type": "PROSE",
+   "runs": [
+    {
+     "ttft_s": 0.0696,
+     "prompt_tokens": 62,
+     "completion_tokens": 512,
+     "finish": "length",
+     "decode_tok_s": 41.59,
+     "e2e_s": 12.356,
+     "content": "# The GPU: From Fixed-Function Pipelines to Modern AI Accelerators\n\n## Introduction\n\nThe Graphics Processing Unit (GPU) stands as one of the most remarkable examples of technological evolution in computing history. What began as a specialized chip designed solely to accelerate the rendering of two-dimensional graphics and later three-dimensional scenes has transformed into a massively parallel computational engine that powers everything from scientific simulations to large language models. This essay traces the arc of GPU development from its earliest manifestations in the 1990s through the programmable revolution of the mid-2000s, and onward to its current role as the primary accelerator for artificial intelligence workloads. Along the way, it examines the architectural innovations, market dynamics, and paradigm shifts that collectively turned a peripheral component into the most consequential piece of silicon in modern data centers.\n\n## The Fixed-Function Era: 1990s Graphics Hardware\n\n### The Birth of Dedicated Graphics Chips\n\nIn the early 1990s, personal computers rendered graphics using the host CPU, which meant that every pixel drawn on screen consumed cycles that could otherwise have been devoted to application logic. As graphical user interfaces became ubiquitous and games grew more ambitious, the bottleneck became acute. Companies like S3, 3dfx Interactive, and NVIDIA recognized an opportunity to offload graphics computation to dedicated hardware.\n\nS3's 86C911, released in 1991 and better known as the S3 Trio line, represented one of the first widely adopted 2D graphics accelerators. These chips handled basic operations\u2014blitting bitmaps, drawing lines, filling rectangles\u2014freeing the CPU for other tasks. The 3dfx Voodoo family, beginning with the Voodoo Graphics chip in 1996, pushed further by accelerating 3D rendering for PC gaming. The Voodoo was not a standalone GPU; it worked in tandem with a 2D card, a design that reflected the transitional nature of the era. Its subtextures and single-pass multi-texturing capabilities were revolutionary for their time, enabling the lush environments that defined titles like Quake and Unreal Tournament.\n\n### The Fixed-Function Pipeline\n\nDuring this period, 3D graphics hardware operated as a fixed-function pipeline\u2014a sequence of hardware stages whose behavior was hardwired into silicon and could not be altered by software developers. The pipeline typically consisted of the following stages:\n\n1. **Transform and Lighting (T&L):** Vertex positions were transformed from model space to screen space",
+     "reasoning": "",
+     "tool_calls": [],
+     "tf_tok_s": 41.59220791554047,
+     "tf_prefill_s": 0.067848813,
+     "tokens_per_round": 1.0019569471624266,
+     "accepted": 0,
+     "drafted": 0,
+     "pass": true,
+     "why": "374 words"
+    }
+   ],
+   "ttft_s": 0.0696,
+   "decode_tok_s": 41.59,
+   "tokens_per_round": 1.0019569471624266,
+   "completion_tokens": 512,
+   "prompt_tokens": 62,
+   "pass": true
+  },
+  "json_order": {
+   "type": "JSON",
+   "runs": [
+    {
+     "ttft_s": 0.1301,
+     "prompt_tokens": 250,
+     "completion_tokens": 73,
+     "finish": "stop",
+     "decode_tok_s": 42.03,
+     "e2e_s": 1.869,
+     "content": "{\"name\": \"Dana Whitfield\", \"email\": \"dana.whitfield@larkspur.io\", \"company\": \"Larkspur Analytics\", \"order_id\": \"LA-55821\", \"quantity\": 14, \"total_usd\": 1189.50, \"expedited\": true}",
+     "reasoning": "",
+     "tool_calls": [],
+     "tf_tok_s": 41.408506864269775,
+     "tf_prefill_s": 0.127864305,
+     "tokens_per_round": 1.0138888888888888,
+     "accepted": 0,
+     "drafted": 0,
+     "pass": true,
+     "why": "missing=[] extra=[] badtype=[] wrong=[]"
+    }
+   ],
+   "ttft_s": 0.1301,
+   "decode_tok_s": 42.03,
+   "tokens_per_round": 1.0138888888888888,
+   "completion_tokens": 73,
+   "prompt_tokens": 250,
+   "pass": true
+  },
+  "json_meeting": {
+   "type": "JSON",
+   "runs": [
+    {
+     "ttft_s": 0.1307,
+     "prompt_tokens": 300,
+     "completion_tokens": 134,
+     "finish": "stop",
+     "decode_tok_s": 41.75,
+     "e2e_s": 3.342,
+     "content": "{\"title\": \"Kickoff for Project Halyard\", \"date\": \"2026-03-17\", \"location\": \"Denver office (room 4B)\", \"attendees\": [\"Priya Nair\", \"Tom Becker\", \"Luis Ortega\", \"Mei Chen\"], \"budget_usd\": 85000, \"action_items\": [{\"owner\": \"Priya Nair\", \"task\": \"Draft the vendor shortlist\"}, {\"owner\": \"Tom Becker\", \"task\": \"Set up the test environment\"}, {\"owner\": \"Mei Chen\", \"task\": \"Schedule the customer interviews\"}]}",
+     "reasoning": "",
+     "tool_calls": [],
+     "tf_tok_s": 41.41232337288729,
+     "tf_prefill_s": 0.127966481,
+     "tokens_per_round": 1.0075187969924813,
+     "accepted": 0,
+     "drafted": 0,
+     "pass": true,
+     "why": "missing=[] extra=[] badtype=[] wrong=[]"
+    }
+   ],
+   "ttft_s": 0.1307,
+   "decode_tok_s": 41.75,
+   "tokens_per_round": 1.0075187969924813,
+   "completion_tokens": 134,
+   "prompt_tokens": 300,
+   "pass": true
+  },
+  "chat_short": {
+   "type": "CHAT",
+   "runs": [
+    {
+     "ttft_s": 0.0638,
+     "prompt_tokens": 43,
+     "completion_tokens": 76,
+     "finish": "stop",
+     "decode_tok_s": 42.27,
+     "e2e_s": 1.863,
+     "content": "Blowing on coffee accelerates cooling through two mechanisms: it replaces the warm, moisture-laden air layer sitting just above the liquid with drier, cooler air (boosting evaporative heat loss), and it increases convective heat transfer by raising the airflow speed across the surface. Both effects work together to carry thermal energy away from the coffee much faster than still air would.",
+     "reasoning": "",
+     "tool_calls": [],
+     "tf_tok_s": 41.67706449225544,
+     "tf_prefill_s": 0.061264534,
+     "tokens_per_round": 1.0133333333333334,
+     "accepted": 0,
+     "drafted": 0,
+     "pass": true,
+     "why": "2 sentences"
+    }
+   ],
+   "ttft_s": 0.0638,
+   "decode_tok_s": 42.27,
+   "tokens_per_round": 1.0133333333333334,
+   "completion_tokens": 76,
+   "prompt_tokens": 43,
+   "pass": true
+  },
+  "tool_weather": {
+   "type": "TOOL",
+   "runs": [
+    {
+     "ttft_s": 0.2671,
+     "prompt_tokens": 217,
+     "completion_tokens": 38,
+     "finish": "tool_calls",
+     "decode_tok_s": null,
+     "e2e_s": 1.016,
+     "content": "",
+     "reasoning": "",
+     "tool_calls": [
+      {
+       "name": "get_weather",
+       "arguments": "{\"city\":\"Atlanta\",\"unit\":\"f\"}"
+      }
+     ],
+     "tf_tok_s": 41.297148248196955,
+     "tf_prefill_s": 0.116937784,
+     "tokens_per_round": 1.027027027027027,
+     "accepted": 0,
+     "drafted": 0,
+     "pass": true,
+     "why": "get_weather({\"city\": \"Atlanta\", \"unit\": \"f\"}) finish=tool_calls"
+    }
+   ],
+   "ttft_s": 0.2671,
+   "decode_tok_s": null,
+   "tokens_per_round": 1.027027027027027,
+   "completion_tokens": 38,
+   "prompt_tokens": 217,
+   "pass": true
+  }
+ }
+}

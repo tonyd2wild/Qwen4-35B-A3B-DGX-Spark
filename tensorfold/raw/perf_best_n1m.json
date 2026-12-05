@@ -1,0 +1,17 @@
+{
+ "label": "best_n1m",
+ "utc": "2026-12-04T19:43:06+00:00",
+ "ttft": [],
+ "users": [],
+ "needle": [
+  {
+   "target": 1000000,
+   "rep": 0,
+   "prompt_tokens": 931747,
+   "ttft_s": 463.06,
+   "prefill_tok_s": 2012.1,
+   "ok": true,
+   "reply": "The secret code is BLUE-OTTER-434E-27, and the meeting room is number 314."
+  }
+ ]
+}

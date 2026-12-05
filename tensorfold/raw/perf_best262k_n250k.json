@@ -1,0 +1,17 @@
+{
+ "label": "best262k_n250k",
+ "utc": "2026-12-04T19:38:00+00:00",
+ "ttft": [],
+ "users": [],
+ "needle": [
+  {
+   "target": 250000,
+   "rep": 0,
+   "prompt_tokens": 232987,
+   "ttft_s": 67.16,
+   "prefill_tok_s": 3469.1,
+   "ok": true,
+   "reply": "The secret code is **BLUE-OTTER-1348-31** and the meeting room number is **314**."
+  }
+ ]
+}

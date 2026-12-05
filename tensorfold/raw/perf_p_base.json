@@ -1,0 +1,178 @@
+{
+ "label": "p_base",
+ "utc": "2026-12-04T19:19:41+00:00",
+ "ttft": [
+  {
+   "target": 200,
+   "prompt_tokens": 245,
+   "ttft_s_median": 0.154,
+   "prefill_tok_s": 1590.9,
+   "runs": [
+    {
+     "ttft_s": 0.154,
+     "prompt_tokens": 245,
+     "cold": true,
+     "prefill_tok_s": 1587.5,
+     "tf_prefill_tok_s": 1617.1
+    }
+   ]
+  },
+  {
+   "target": 2000,
+   "prompt_tokens": 1928,
+   "ttft_s_median": 0.449,
+   "prefill_tok_s": 4294.0,
+   "runs": [
+    {
+     "ttft_s": 0.449,
+     "prompt_tokens": 1928,
+     "cold": true,
+     "prefill_tok_s": 4289.2,
+     "tf_prefill_tok_s": 4322.6
+    }
+   ]
+  },
+  {
+   "target": 9000,
+   "prompt_tokens": 8453,
+   "ttft_s_median": 2.006,
+   "prefill_tok_s": 4213.9,
+   "runs": [
+    {
+     "ttft_s": 2.006,
+     "prompt_tokens": 8453,
+     "cold": true,
+     "prefill_tok_s": 4213.1,
+     "tf_prefill_tok_s": 4227.1
+    }
+   ]
+  },
+  {
+   "target": 32000,
+   "prompt_tokens": 29872,
+   "ttft_s_median": 7.208,
+   "prefill_tok_s": 4144.3,
+   "runs": [
+    {
+     "ttft_s": 7.208,
+     "prompt_tokens": 29872,
+     "cold": true,
+     "prefill_tok_s": 4144.1,
+     "tf_prefill_tok_s": 4150.1
+    }
+   ]
+  }
+ ],
+ "users": [
+  {
+   "users": 1,
+   "agg_tok_s_median": 53.45,
+   "per_stream_median": 53.9,
+   "reps": [
+    {
+     "agg_tok_s": 53.45,
+     "per_stream": [
+      53.9
+     ],
+     "ttfts": [
+      0.099
+     ],
+     "tpr": [
+      2.0317460317460316
+     ]
+    }
+   ]
+  },
+  {
+   "users": 2,
+   "agg_tok_s_median": 83.06,
+   "per_stream_median": 42.7,
+   "reps": [
+    {
+     "agg_tok_s": 83.06,
+     "per_stream": [
+      41.8,
+      43.6
+     ],
+     "ttfts": [
+      0.096,
+      0.2
+     ],
+     "tpr": [
+      1.9616858237547892,
+      2.048
+     ]
+    }
+   ]
+  },
+  {
+   "users": 4,
+   "agg_tok_s_median": 128.66,
+   "per_stream_median": 34.55,
+   "reps": [
+    {
+     "agg_tok_s": 128.66,
+     "per_stream": [
+      34.6,
+      35.2,
+      32.7,
+      34.5
+     ],
+     "ttfts": [
+      0.093,
+      0.189,
+      0.291,
+      0.395
+     ],
+     "tpr": [
+      1.9541984732824427,
+      1.9768339768339769,
+      1.7777777777777777,
+      1.903345724907063
+     ]
+    }
+   ]
+  },
+  {
+   "users": 8,
+   "agg_tok_s_median": 164.59,
+   "per_stream_median": 24.7,
+   "reps": [
+    {
+     "agg_tok_s": 164.59,
+     "per_stream": [
+      22.5,
+      23.4,
+      26.1,
+      26.0,
+      21.1,
+      23.0,
+      26.1,
+      26.8
+     ],
+     "ttfts": [
+      0.285,
+      0.094,
+      0.188,
+      0.481,
+      0.687,
+      0.791,
+      0.377,
+      0.583
+     ],
+     "tpr": [
+      1.4382022471910112,
+      1.5238095238095237,
+      1.7123745819397993,
+      1.678688524590164,
+      1.2518337408312958,
+      1.4341736694677871,
+      1.695364238410596,
+      1.7239057239057238
+     ]
+    }
+   ]
+  }
+ ],
+ "needle": []
+}

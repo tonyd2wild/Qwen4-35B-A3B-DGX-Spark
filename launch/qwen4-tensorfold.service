@@ -1,0 +1,23 @@
+# systemd USER unit for the TensorFold tier (launch/tensorfold.sh, lossless profile by default). Install:
+#   systemctl --user disable --now qwen4-vllm 2>/dev/null     # both units serve port 8000: one engine at a time
+#   mkdir -p ~/.config/systemd/user && cp launch/qwen4-tensorfold.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload && systemctl --user enable --now qwen4-tensorfold
+#   sudo loginctl enable-linger "$USER"     # start at boot without a login session
+# %h = your home directory. Edit ExecStart if you cloned the repo elsewhere.
+# Settings go in ~/qwen4/tensorfold.env (copy launch/tensorfold.env.example): HOST_IP, PROFILE=fast, TF_BIN, MODEL_DIR, ...
+# It is a separate file from the vLLM unit's serve.env on purpose: that one may point MODEL_DIR at the FP8 checkpoint.
+[Unit]
+Description=Qwen4-35B-A3B NVFP4 + DFlash2 on TensorFold, one DGX Spark
+
+[Service]
+Type=simple
+EnvironmentFile=-%h/qwen4/tensorfold.env
+ExecStart=%h/qwen4/Qwen4-35B-A3B-DGX-Spark/launch/tensorfold.sh
+SuccessExitStatus=143
+Restart=on-failure
+RestartSec=30
+TimeoutStartSec=0
+TimeoutStopSec=60
+
+[Install]
+WantedBy=default.target

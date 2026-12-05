@@ -1,0 +1,451 @@
+{
+ "label": "mx8f",
+ "utc": "2026-12-04T22:26:39+00:00",
+ "ttft": [
+  {
+   "target": 200,
+   "prompt_tokens": 247,
+   "ttft_s_median": 0.145,
+   "prefill_tok_s": 1703.4,
+   "runs": [
+    {
+     "ttft_s": 0.145,
+     "prompt_tokens": 247,
+     "cold": false,
+     "prefill_tok_s": 1702.0,
+     "tf_prefill_tok_s": 1735.3
+    },
+    {
+     "ttft_s": 0.145,
+     "prompt_tokens": 245,
+     "cold": false,
+     "prefill_tok_s": 1695.4,
+     "tf_prefill_tok_s": 1730.9
+    },
+    {
+     "ttft_s": 0.143,
+     "prompt_tokens": 242,
+     "cold": false,
+     "prefill_tok_s": 1693.6,
+     "tf_prefill_tok_s": 1713.8
+    }
+   ]
+  },
+  {
+   "target": 2000,
+   "prompt_tokens": 1922,
+   "ttft_s_median": 0.482,
+   "prefill_tok_s": 3987.6,
+   "runs": [
+    {
+     "ttft_s": 0.482,
+     "prompt_tokens": 1922,
+     "cold": false,
+     "prefill_tok_s": 3987.9,
+     "tf_prefill_tok_s": 4023.8
+    },
+    {
+     "ttft_s": 0.487,
+     "prompt_tokens": 1924,
+     "cold": false,
+     "prefill_tok_s": 3951.5,
+     "tf_prefill_tok_s": 3983.4
+    },
+    {
+     "ttft_s": 0.482,
+     "prompt_tokens": 1922,
+     "cold": false,
+     "prefill_tok_s": 3989.6,
+     "tf_prefill_tok_s": 4021.2
+    }
+   ]
+  },
+  {
+   "target": 9000,
+   "prompt_tokens": 8451,
+   "ttft_s_median": 2.08,
+   "prefill_tok_s": 4063.0,
+   "runs": [
+    {
+     "ttft_s": 2.08,
+     "prompt_tokens": 8451,
+     "cold": false,
+     "prefill_tok_s": 4062.6,
+     "tf_prefill_tok_s": 4073.2
+    },
+    {
+     "ttft_s": 2.103,
+     "prompt_tokens": 8452,
+     "cold": false,
+     "prefill_tok_s": 4018.2,
+     "tf_prefill_tok_s": 4032.4
+    },
+    {
+     "ttft_s": 2.074,
+     "prompt_tokens": 8450,
+     "cold": false,
+     "prefill_tok_s": 4074.2,
+     "tf_prefill_tok_s": 4081.6
+    }
+   ]
+  },
+  {
+   "target": 32000,
+   "prompt_tokens": 29875,
+   "ttft_s_median": 7.512,
+   "prefill_tok_s": 3977.0,
+   "runs": [
+    {
+     "ttft_s": 7.504,
+     "prompt_tokens": 29875,
+     "cold": false,
+     "prefill_tok_s": 3981.4,
+     "tf_prefill_tok_s": 3989.9
+    },
+    {
+     "ttft_s": 7.512,
+     "prompt_tokens": 29871,
+     "cold": false,
+     "prefill_tok_s": 3976.6,
+     "tf_prefill_tok_s": 3984.9
+    },
+    {
+     "ttft_s": 7.527,
+     "prompt_tokens": 29871,
+     "cold": false,
+     "prefill_tok_s": 3968.4,
+     "tf_prefill_tok_s": 3976.6
+    }
+   ]
+  }
+ ],
+ "users": [
+  {
+   "users": 1,
+   "agg_tok_s_median": 67.08,
+   "per_stream_median": 67.8,
+   "reps": [
+    {
+     "agg_tok_s": 70.83,
+     "per_stream": [
+      71.7
+     ],
+     "ttfts": [
+      0.097
+     ],
+     "tpr": [
+      2.0728744939271255
+     ]
+    },
+    {
+     "agg_tok_s": 66.28,
+     "per_stream": [
+      67.0
+     ],
+     "ttfts": [
+      0.097
+     ],
+     "tpr": [
+      1.9541984732824427
+     ]
+    },
+    {
+     "agg_tok_s": 67.08,
+     "per_stream": [
+      67.8
+     ],
+     "ttfts": [
+      0.096
+     ],
+     "tpr": [
+      2.007843137254902
+     ]
+    }
+   ]
+  },
+  {
+   "users": 2,
+   "agg_tok_s_median": 100.19,
+   "per_stream_median": 52.849999999999994,
+   "reps": [
+    {
+     "agg_tok_s": 99.86,
+     "per_stream": [
+      53.9,
+      50.9
+     ],
+     "ttfts": [
+      0.096,
+      0.206
+     ],
+     "tpr": [
+      1.9176029962546817,
+      1.7534246575342465
+     ]
+    },
+    {
+     "agg_tok_s": 108.12,
+     "per_stream": [
+      55.1,
+      56.9
+     ],
+     "ttfts": [
+      0.192,
+      0.095
+     ],
+     "tpr": [
+      1.9320754716981132,
+      2.0317460317460316
+     ]
+    },
+    {
+     "agg_tok_s": 100.19,
+     "per_stream": [
+      51.8,
+      51.0
+     ],
+     "ttfts": [
+      0.098,
+      0.196
+     ],
+     "tpr": [
+      1.78397212543554,
+      1.7297297297297298
+     ]
+    }
+   ]
+  },
+  {
+   "users": 4,
+   "agg_tok_s_median": 156.21,
+   "per_stream_median": 41.9,
+   "reps": [
+    {
+     "agg_tok_s": 157.99,
+     "per_stream": [
+      40.2,
+      41.2,
+      40.4,
+      43.2
+     ],
+     "ttfts": [
+      0.197,
+      0.098,
+      0.309,
+      0.421
+     ],
+     "tpr": [
+      1.656957928802589,
+      1.7181208053691275,
+      1.6463022508038585,
+      1.7594501718213058
+     ]
+    },
+    {
+     "agg_tok_s": 145.31,
+     "per_stream": [
+      43.1,
+      42.3,
+      37.3,
+      43.0
+     ],
+     "ttfts": [
+      0.097,
+      0.294,
+      0.392,
+      0.195
+     ],
+     "tpr": [
+      1.8351254480286738,
+      1.7655172413793103,
+      1.4670487106017192,
+      1.8156028368794326
+     ]
+    },
+    {
+     "agg_tok_s": 156.21,
+     "per_stream": [
+      43.0,
+      39.6,
+      45.5,
+      41.5
+     ],
+     "ttfts": [
+      0.097,
+      0.195,
+      0.292,
+      0.389
+     ],
+     "tpr": [
+      1.8754578754578755,
+      1.6623376623376624,
+      1.9541984732824427,
+      1.7414965986394557
+     ]
+    }
+   ]
+  },
+  {
+   "users": 8,
+   "agg_tok_s_median": 212.53,
+   "per_stream_median": 28.5,
+   "reps": [
+    {
+     "agg_tok_s": 212.53,
+     "per_stream": [
+      32.7,
+      33.2,
+      27.6,
+      31.2,
+      33.9,
+      28.2,
+      28.1,
+      28.5
+     ],
+     "ttfts": [
+      0.198,
+      0.099,
+      0.731,
+      0.293,
+      0.389,
+      0.501,
+      0.614,
+      0.839
+     ],
+     "tpr": [
+      1.7009966777408638,
+      1.735593220338983,
+      1.3264248704663213,
+      1.6,
+      1.7414965986394557,
+      1.3989071038251366,
+      1.3837837837837839,
+      1.3837837837837839
+     ]
+    },
+    {
+     "agg_tok_s": 218.78,
+     "per_stream": [
+      28.9,
+      35.1,
+      28.3,
+      28.2,
+      28.3,
+      28.2,
+      28.5,
+      30.4
+     ],
+     "ttfts": [
+      0.098,
+      0.841,
+      0.39,
+      0.195,
+      0.293,
+      0.614,
+      0.502,
+      0.728
+     ],
+     "tpr": [
+      1.501466275659824,
+      1.7414965986394557,
+      1.4382022471910112,
+      1.4545454545454546,
+      1.4504249291784703,
+      1.4065934065934067,
+      1.4422535211267606,
+      1.5238095238095237
+     ]
+    },
+    {
+     "agg_tok_s": 206.74,
+     "per_stream": [
+      30.2,
+      27.7,
+      26.2,
+      30.7,
+      26.8,
+      27.5,
+      32.7,
+      30.9
+     ],
+     "ttfts": [
+      0.504,
+      0.098,
+      0.293,
+      0.391,
+      0.195,
+      0.84,
+      0.615,
+      0.726
+     ],
+     "tpr": [
+      1.5375375375375375,
+      1.426183844011142,
+      1.3027989821882953,
+      1.5802469135802468,
+      1.3580901856763925,
+      1.3438320209973753,
+      1.6623376623376624,
+      1.5562310030395137
+     ]
+    }
+   ]
+  }
+ ],
+ "needle": [
+  {
+   "target": 32000,
+   "rep": 0,
+   "prompt_tokens": 29887,
+   "ttft_s": 7.55,
+   "prefill_tok_s": 3960.0,
+   "ok": true,
+   "reply": "The secret code is **BLUE-OTTER-2FF8-87** and the meeting room number is **314**."
+  },
+  {
+   "target": 32000,
+   "rep": 1,
+   "prompt_tokens": 29887,
+   "ttft_s": 7.6,
+   "prefill_tok_s": 3935.0,
+   "ok": true,
+   "reply": "The secret code is **BLUE-OTTER-84FE-87** and the meeting room number is **314**."
+  },
+  {
+   "target": 32000,
+   "rep": 2,
+   "prompt_tokens": 29887,
+   "ttft_s": 7.57,
+   "prefill_tok_s": 3946.0,
+   "ok": true,
+   "reply": "The secret code is **BLUE-OTTER-D954-87** and the meeting room number is **314**."
+  },
+  {
+   "target": 128000,
+   "rep": 0,
+   "prompt_tokens": 119332,
+   "ttft_s": 33.02,
+   "prefill_tok_s": 3613.9,
+   "ok": true,
+   "reply": "The secret code is **BLUE-OTTER-BDDA-57**, and the meeting room number is **314**."
+  },
+  {
+   "target": 128000,
+   "rep": 1,
+   "prompt_tokens": 119333,
+   "ttft_s": 33.27,
+   "prefill_tok_s": 3587.3,
+   "ok": true,
+   "reply": "The secret code is **BLUE-OTTER-FF29-57**, and the meeting room number is **314**."
+  },
+  {
+   "target": 128000,
+   "rep": 2,
+   "prompt_tokens": 119333,
+   "ttft_s": 33.54,
+   "prefill_tok_s": 3558.1,
+   "ok": true,
+   "reply": "The secret code is **BLUE-OTTER-3FDE-57**, and the meeting room number is **314**."
+  }
+ ]
+}

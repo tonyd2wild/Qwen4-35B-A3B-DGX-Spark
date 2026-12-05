@@ -1,0 +1,38 @@
+{
+ "label": "best2_cold",
+ "utc": "2026-12-04T22:03:12+00:00",
+ "ttft": [
+  {
+   "target": 9000,
+   "prompt_tokens": 8455,
+   "ttft_s_median": 1.968,
+   "prefill_tok_s": 4296.2,
+   "runs": [
+    {
+     "ttft_s": 1.968,
+     "prompt_tokens": 8455,
+     "cold": true,
+     "prefill_tok_s": 4296.5,
+     "tf_prefill_tok_s": 4310.4
+    }
+   ]
+  },
+  {
+   "target": 32000,
+   "prompt_tokens": 29872,
+   "ttft_s_median": 6.974,
+   "prefill_tok_s": 4283.3,
+   "runs": [
+    {
+     "ttft_s": 6.974,
+     "prompt_tokens": 29872,
+     "cold": true,
+     "prefill_tok_s": 4283.2,
+     "tf_prefill_tok_s": 4293.1
+    }
+   ]
+  }
+ ],
+ "users": [],
+ "needle": []
+}

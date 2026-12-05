@@ -3,12 +3,15 @@
 Stdlib only. Usage: python3 bench_qwen4.py <base_url> <model> [image.jpg]
 base_url has no /v1, e.g. http://127.0.0.1:8000. QUICK=1 runs only 2 single streams + 1 x4 run.
 Decode tok/s = (completion_tokens - 1) / (last token time - first token time).
+PRESENCE_PENALTY=none leaves presence_penalty out of every request (default 1.5, the model card's non-thinking value):
+TensorFold's CUDA backend answers 400 to any non-zero presence or frequency penalty.
 """
-import json, sys, time, base64, threading, urllib.request
+import json, os, sys, time, base64, threading, urllib.request
 
 BASE = sys.argv[1].rstrip("/")
 MODEL = sys.argv[2]
 IMG = sys.argv[3] if len(sys.argv) > 3 else None
+PRESENCE = os.environ.get("PRESENCE_PENALTY", "1.5")
 
 LONG_PROMPT = ("Write a detailed, multi-section technical essay (at least 1500 words) on the history of "
                "the GPU, from fixed-function graphics pipelines to modern AI accelerators. Use headings.")
@@ -23,8 +26,10 @@ def post(path, body, stream=False, timeout=900):
 def stream_chat(messages, max_tokens=512, effort="none", extra=None):
     body = {"model": MODEL, "messages": messages, "max_tokens": max_tokens, "stream": True,
             "stream_options": {"include_usage": True},
-            "temperature": 0.7, "top_p": 0.8, "top_k": 20, "presence_penalty": 1.5,
+            "temperature": 0.7, "top_p": 0.8, "top_k": 20,
             "reasoning_effort": effort}
+    if PRESENCE not in ("", "none"):
+        body["presence_penalty"] = float(PRESENCE)
     if extra:
         body.update(extra)
     t0 = time.perf_counter()

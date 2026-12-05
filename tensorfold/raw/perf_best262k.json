@@ -1,0 +1,466 @@
+{
+ "label": "best262k",
+ "utc": "2026-12-04T19:31:38+00:00",
+ "ttft": [
+  {
+   "target": 200,
+   "prompt_tokens": 244,
+   "ttft_s_median": 0.162,
+   "prefill_tok_s": 1506.2,
+   "runs": [
+    {
+     "ttft_s": 0.164,
+     "prompt_tokens": 244,
+     "cold": true,
+     "prefill_tok_s": 1489.4,
+     "tf_prefill_tok_s": 1521.4
+    },
+    {
+     "ttft_s": 0.159,
+     "prompt_tokens": 245,
+     "cold": true,
+     "prefill_tok_s": 1538.0,
+     "tf_prefill_tok_s": 1557.0
+    },
+    {
+     "ttft_s": 0.162,
+     "prompt_tokens": 241,
+     "cold": true,
+     "prefill_tok_s": 1489.5,
+     "tf_prefill_tok_s": 1517.4
+    }
+   ]
+  },
+  {
+   "target": 2000,
+   "prompt_tokens": 1927,
+   "ttft_s_median": 0.459,
+   "prefill_tok_s": 4198.3,
+   "runs": [
+    {
+     "ttft_s": 0.46,
+     "prompt_tokens": 1927,
+     "cold": true,
+     "prefill_tok_s": 4187.5,
+     "tf_prefill_tok_s": 4219.8
+    },
+    {
+     "ttft_s": 0.455,
+     "prompt_tokens": 1922,
+     "cold": true,
+     "prefill_tok_s": 4222.2,
+     "tf_prefill_tok_s": 4264.8
+    },
+    {
+     "ttft_s": 0.459,
+     "prompt_tokens": 1924,
+     "cold": true,
+     "prefill_tok_s": 4193.8,
+     "tf_prefill_tok_s": 4223.2
+    }
+   ]
+  },
+  {
+   "target": 9000,
+   "prompt_tokens": 8452,
+   "ttft_s_median": 1.958,
+   "prefill_tok_s": 4316.6,
+   "runs": [
+    {
+     "ttft_s": 1.964,
+     "prompt_tokens": 8452,
+     "cold": true,
+     "prefill_tok_s": 4304.2,
+     "tf_prefill_tok_s": 4318.6
+    },
+    {
+     "ttft_s": 1.952,
+     "prompt_tokens": 8446,
+     "cold": true,
+     "prefill_tok_s": 4325.8,
+     "tf_prefill_tok_s": 4341.0
+    },
+    {
+     "ttft_s": 1.958,
+     "prompt_tokens": 8451,
+     "cold": true,
+     "prefill_tok_s": 4316.9,
+     "tf_prefill_tok_s": 4332.5
+    }
+   ]
+  },
+  {
+   "target": 32000,
+   "prompt_tokens": 29868,
+   "ttft_s_median": 6.959,
+   "prefill_tok_s": 4292.0,
+   "runs": [
+    {
+     "ttft_s": 6.959,
+     "prompt_tokens": 29868,
+     "cold": true,
+     "prefill_tok_s": 4292.3,
+     "tf_prefill_tok_s": 4302.3
+    },
+    {
+     "ttft_s": 6.947,
+     "prompt_tokens": 29873,
+     "cold": true,
+     "prefill_tok_s": 4300.2,
+     "tf_prefill_tok_s": 4310.0
+    },
+    {
+     "ttft_s": 6.971,
+     "prompt_tokens": 29871,
+     "cold": true,
+     "prefill_tok_s": 4285.0,
+     "tf_prefill_tok_s": 4295.0
+    }
+   ]
+  },
+  {
+   "target": 128000,
+   "prompt_tokens": 119320,
+   "ttft_s_median": 30.663,
+   "prefill_tok_s": 3891.3,
+   "runs": [
+    {
+     "ttft_s": 30.663,
+     "prompt_tokens": 119320,
+     "cold": true,
+     "prefill_tok_s": 3891.4,
+     "tf_prefill_tok_s": 3897.2
+    }
+   ]
+  }
+ ],
+ "users": [
+  {
+   "users": 1,
+   "agg_tok_s_median": 51.73,
+   "per_stream_median": 52.2,
+   "reps": [
+    {
+     "agg_tok_s": 50.86,
+     "per_stream": [
+      51.3
+     ],
+     "ttfts": [
+      0.106
+     ],
+     "tpr": [
+      1.9922178988326849
+     ]
+    },
+    {
+     "agg_tok_s": 55.75,
+     "per_stream": [
+      56.3
+     ],
+     "ttfts": [
+      0.105
+     ],
+     "tpr": [
+      2.169491525423729
+     ]
+    },
+    {
+     "agg_tok_s": 51.73,
+     "per_stream": [
+      52.2
+     ],
+     "ttfts": [
+      0.104
+     ],
+     "tpr": [
+      1.9922178988326849
+     ]
+    }
+   ]
+  },
+  {
+   "users": 2,
+   "agg_tok_s_median": 80.96,
+   "per_stream_median": 41.25,
+   "reps": [
+    {
+     "agg_tok_s": 80.96,
+     "per_stream": [
+      41.1,
+      41.1
+     ],
+     "ttfts": [
+      0.104,
+      0.224
+     ],
+     "tpr": [
+      2.0317460317460316,
+      2.007843137254902
+     ]
+    },
+    {
+     "agg_tok_s": 84.27,
+     "per_stream": [
+      43.1,
+      42.8
+     ],
+     "ttfts": [
+      0.103,
+      0.208
+     ],
+     "tpr": [
+      2.0813008130081303,
+      2.039840637450199
+     ]
+    },
+    {
+     "agg_tok_s": 78.97,
+     "per_stream": [
+      41.4,
+      40.1
+     ],
+     "ttfts": [
+      0.104,
+      0.211
+     ],
+     "tpr": [
+      2.015748031496063,
+      1.9104477611940298
+     ]
+    }
+   ]
+  },
+  {
+   "users": 4,
+   "agg_tok_s_median": 132.47,
+   "per_stream_median": 35.6,
+   "reps": [
+    {
+     "agg_tok_s": 132.47,
+     "per_stream": [
+      35.7,
+      35.9,
+      33.5,
+      36.7
+     ],
+     "ttfts": [
+      0.105,
+      0.334,
+      0.212,
+      0.455
+     ],
+     "tpr": [
+      2.0317460317460316,
+      2.007843137254902,
+      1.848375451263538,
+      2.039840637450199
+     ]
+    },
+    {
+     "agg_tok_s": 140.01,
+     "per_stream": [
+      35.2,
+      35.5,
+      36.9,
+      36.2
+     ],
+     "ttfts": [
+      0.103,
+      0.208,
+      0.312,
+      0.417
+     ],
+     "tpr": [
+      1.9692307692307693,
+      1.9768339768339769,
+      2.039840637450199,
+      1.9844961240310077
+     ]
+    },
+    {
+     "agg_tok_s": 131.28,
+     "per_stream": [
+      34.4,
+      34.3,
+      33.4,
+      35.8
+     ],
+     "ttfts": [
+      0.102,
+      0.205,
+      0.31,
+      0.414
+     ],
+     "tpr": [
+      1.9692307692307693,
+      1.9393939393939394,
+      1.848375451263538,
+      2.007843137254902
+     ]
+    }
+   ]
+  },
+  {
+   "users": 8,
+   "agg_tok_s_median": 175.13,
+   "per_stream_median": 24.549999999999997,
+   "reps": [
+    {
+     "agg_tok_s": 175.13,
+     "per_stream": [
+      21.9,
+      24.7,
+      23.7,
+      23.8,
+      24.7,
+      22.9,
+      23.0,
+      24.3
+     ],
+     "ttfts": [
+      0.104,
+      0.315,
+      0.209,
+      0.542,
+      0.664,
+      0.42,
+      0.785,
+      0.907
+     ],
+     "tpr": [
+      1.3989071038251366,
+      1.5900621118012421,
+      1.5375375375375375,
+      1.514792899408284,
+      1.5657492354740061,
+      1.4586894586894588,
+      1.4422535211267606,
+      1.5192878338278932
+     ]
+    },
+    {
+     "agg_tok_s": 175.25,
+     "per_stream": [
+      22.2,
+      24.4,
+      26.0,
+      25.9,
+      25.6,
+      25.4,
+      22.8,
+      23.2
+     ],
+     "ttfts": [
+      0.312,
+      0.102,
+      0.207,
+      0.416,
+      0.654,
+      0.774,
+      0.535,
+      0.892
+     ],
+     "tpr": [
+      1.3800539083557952,
+      1.5753846153846154,
+      1.673202614379085,
+      1.6516129032258065,
+      1.610062893081761,
+      1.5900621118012421,
+      1.4222222222222223,
+      1.4222222222222223
+     ]
+    },
+    {
+     "agg_tok_s": 172.84,
+     "per_stream": [
+      24.7,
+      25.1,
+      22.4,
+      24.9,
+      24.7,
+      26.9,
+      22.1,
+      24.7
+     ],
+     "ttfts": [
+      0.103,
+      0.208,
+      0.312,
+      0.654,
+      0.416,
+      0.773,
+      0.536,
+      0.89
+     ],
+     "tpr": [
+      1.5950155763239875,
+      1.610062893081761,
+      1.3950953678474114,
+      1.5657492354740061,
+      1.5705521472392638,
+      1.678688524590164,
+      1.3403141361256545,
+      1.5238095238095237
+     ]
+    }
+   ]
+  }
+ ],
+ "needle": [
+  {
+   "target": 32000,
+   "rep": 0,
+   "prompt_tokens": 29888,
+   "ttft_s": 6.94,
+   "prefill_tok_s": 4304.8,
+   "ok": true,
+   "reply": "The secret code is **BLUE-OTTER-409C-87** and the meeting room number is **314**."
+  },
+  {
+   "target": 32000,
+   "rep": 1,
+   "prompt_tokens": 29888,
+   "ttft_s": 6.98,
+   "prefill_tok_s": 4283.3,
+   "ok": true,
+   "reply": "The secret code is **BLUE-OTTER-42A3-87**, and the meeting room is number **314**."
+  },
+  {
+   "target": 32000,
+   "rep": 2,
+   "prompt_tokens": 29888,
+   "ttft_s": 7.0,
+   "prefill_tok_s": 4267.5,
+   "ok": true,
+   "reply": "The secret code is **BLUE-OTTER-992A-87**, and the meeting room number is **314**."
+  },
+  {
+   "target": 128000,
+   "rep": 0,
+   "prompt_tokens": 119333,
+   "ttft_s": 30.54,
+   "prefill_tok_s": 3907.5,
+   "ok": true,
+   "reply": "The secret code is **BLUE-OTTER-EEB7-57** and the meeting room number is **314**."
+  },
+  {
+   "target": 128000,
+   "rep": 1,
+   "prompt_tokens": 119333,
+   "ttft_s": 30.66,
+   "prefill_tok_s": 3892.7,
+   "ok": true,
+   "reply": "The secret code is **BLUE-OTTER-45FB-57** and the meeting room number is **314**."
+  },
+  {
+   "target": 128000,
+   "rep": 2,
+   "prompt_tokens": 119334,
+   "ttft_s": 30.63,
+   "prefill_tok_s": 3896.6,
+   "ok": true,
+   "reply": "The secret code is **BLUE-OTTER-5684-57** and the meeting room number is **314**."
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "label": "TensorFold MXFP8 dense hybrid + DFlash2, fast profile, 262K, no presence penalty",
+ "ttft_short_s": {
+  "median": 0.078,
+  "runs": [
+   0.077,
+   0.078,
+   0.078
+  ]
+ },
+ "single_decode_tok_s": {
+  "mean": 71.58,
+  "runs": [
+   73.15,
+   72.32,
+   69.27
+  ]
+ },
+ "x4": {
+  "streams": 4,
+  "wall_s": 13.545651101000203,
+  "total_tokens": 2048,
+  "aggregate_tok_s": 151.1924369474404,
+  "per_stream_decode_tok_s": [
+   46.0,
+   38.3,
+   44.6,
+   43.8
+  ],
+  "ttfts_s": [
+   0.31,
+   0.202,
+   0.093,
+   0.418
+  ]
+ },
+ "ttft_8k_cold": {
+  "prompt_tokens": 9025,
+  "ttft_s": 2.208,
+  "dropped_caches": true
+ },
+ "ttft_8k_warm": [
+  {
+   "prompt_tokens": 9024,
+   "ttft_s": 2.204
+  },
+  {
+   "prompt_tokens": 9021,
+   "ttft_s": 2.208
+  }
+ ]
+}

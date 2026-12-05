@@ -1,4 +1,11 @@
-# Qwen 4 35B-A3B on One DGX Spark: Day-0 Recipes, FP8 and NVFP4, vLLM and SGLang + DFlash2
+# Qwen 4 35B-A3B on One DGX Spark: FP8 and NVFP4 on vLLM, SGLang and TensorFold + DFlash2
+
+**Update, 2026-12-04: the default is now TensorFold.** RadixArk's NVFP4 checkpoint with the DFlash2 drafter on the [TensorFold](https://github.com/ashhart/TensorFold) engine, built from [keys' recipe](https://github.com/drowzeys/keys-TF-Qwen4-35B-NVFP4-DFlash2-DGX-Spark) and tuned here:
+- **Lossless profile: 96.7 tok/s** mean over a 16-prompt suite (code 128, math 144, JSON 157, prose 59), against 52.3 for vLLM NVFP4 and 90.8 for the recipe as published. Greedy output is byte-identical to plain decode.
+- **Fast profile: 109.6 tok/s** on an MXFP8 dense hybrid checkpoint this repo's converter makes in a minute. It changes the weights and costs accuracy on one-shot arithmetic, so it is opt-in.
+- It does not take images and it rejects `presence_penalty`; vLLM NVFP4 stays the pick for those. See [TensorFold NVFP4 + DFlash2](#tensorfold-nvfp4--dflash2-the-default).
+
+The day-0 write-up, which the rest of this page still is:
 
 Qwen's own FP8 checkpoint, [`Qwen/Qwen4-35B-A3B-FP8`](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8) (Apache-2.0, text + image, ~60.2 GB in 33 shards), served from **one NVIDIA DGX Spark (GB10)** with the day-0 vLLM image `vllm/vllm-openai:qwen4`. Day-0: we had it up and benchmarked on 2026-12-03, 9:34 to 10:35 PM ET, about an hour after the Qwen 4 release. Nothing is patched or requantized: stock image, stock weights, plus the handful of flags the Spark forces (FP8 KV, MTP=1, a safe memory budget, and where the n-gram table lives).
 
@@ -10,27 +17,135 @@ Qwen's own FP8 checkpoint, [`Qwen/Qwen4-35B-A3B-FP8`](https://huggingface.co/Qwe
 
 Most of the gain over FP8 comes from NVFP4, not from the drafter.
 
-Unofficial community recipe, not affiliated with Qwen / Alibaba, vLLM or NVIDIA. All numbers below were measured on our DGX Spark. These are speed and function checks only; no accuracy evals were run.
+Unofficial community recipe, not affiliated with Qwen / Alibaba, vLLM, SGLang, TensorFold or NVIDIA. All numbers below were measured on our DGX Spark. The vLLM and SGLang tiers got speed and function checks only; the TensorFold tier adds a small quality gate (a few hundred graded items, not a benchmark suite).
 
 ## Pick a profile
 
-Every tier ran on the same Spark with the same client ([`bench/ab_bench.py`](bench/ab_bench.py)): 512-token outputs, thinking off, 3 single-stream runs, one 4-stream run, and a ~9K-token prompt with the page cache dropped first. The FP8 vLLM A/B ran at util 0.68; `context.sh` defaults to 0.62 (KV and memory at 0.62 are in brackets). vLLM NVFP4 ran at 0.62.
+Every tier ran on the same Spark with the same client ([`bench/ab_bench.py`](bench/ab_bench.py)): 512-token outputs, thinking off, 3 single-stream runs, one 4-stream run, and a ~9K-token prompt with the page cache dropped first. The FP8 vLLM A/B ran at util 0.68; `context.sh` defaults to 0.62 (KV and memory at 0.62 are in brackets). vLLM NVFP4 ran at 0.62. The two TensorFold rows ran the same client a day later without `presence_penalty` (TensorFold rejects it).
 
 | Tier | Weights | Runtime | Launch | 1 / 4 streams, tok/s | ~9K TTFT, cold | KV cache, tokens | Memory low point (MemAvailable) | What it costs |
 |---|---|---|---|---|---|---|---|---|
 | FP8 vLLM **SPEED** | Qwen FP8, 60.2 GB | `vllm/vllm-openai:qwen4` (Docker) | `./launch/speed.sh` (util 0.68) | 42.79 / 103.6 | 2.315 s | 596,285 | 33 GiB | The n-gram table pins ~33 GiB of the budget: 5.3x less KV than CONTEXT; won't boot at util 0.62 |
 | FP8 vLLM **CONTEXT** (recommended FP8) | Qwen FP8, 60.2 GB | `vllm/vllm-openai:qwen4` (Docker) | `./launch/context.sh` (util 0.62) | 42.17 / 102.1 | 2.357 s | 3,145,728 [2,575,287 at 0.62] | 33 GiB [40 GiB at 0.62] | -1.5% decode and +42 ms on a cold ~9K prompt vs SPEED; reads the n-gram table from the SSD every step |
 | FP8 + DFlash2 (SGLang) | Qwen FP8 + RadixArk DFlash2 drafter (0.75 GB) | SGLang PR #55182 branch (venv) | `MODEL_DIR=$HOME/qwen4/Qwen4-35B-A3B-FP8 SERVED=qwen4-35b-a3b-fp8 PLE_ARGS= ./launch/sglang_nvfp4_dflash2.sh` | 40.41 / 91.5 | 2.445 s | 385,472 (bf16 KV) | 12 GiB (a 47 GB download was running at the same time) | Slower than vLLM FP8 + MTP=1 at 1 and 4 streams; ~13 min first boot; 6.7x less KV than CONTEXT at 0.62 |
-| NVFP4 + DFlash2 (SGLang), **FASTEST single stream** (by ~2%) | RadixArk NVFP4, 46.9 GB + DFlash2 drafter (0.75 GB) | SGLang PR #55182 branch (venv) | `./launch/sglang_nvfp4_dflash2.sh` (mem 0.65) | **49.10 / 115.6** | **2.151 s** | 858,816 (bf16 KV) | 32 GiB | Quantized experts (no accuracy evals run); one unverified vision miss; unmerged PR branch; 9-13 min first boot; 3x less KV than CONTEXT at 0.62 |
-| **vLLM NVFP4 + MTP=1 (CONTEXT), FASTEST multi-user, best all-round** | RadixArk NVFP4, 46.9 GB | `vllm/vllm-openai:qwen4` (Docker) | `./launch/vllm_nvfp4.sh` (util 0.62) | 48.06 / **140.9** | **1.793 s** | **3,577,711** (fp8 KV) | 40 GiB | Quantized experts (no accuracy evals run); vaguer vision answer than FP8 (one run); ~2% behind SGLang + DFlash2 on single stream |
+| NVFP4 + DFlash2 (SGLang) | RadixArk NVFP4, 46.9 GB + DFlash2 drafter (0.75 GB) | SGLang PR #55182 branch (venv) | `./launch/sglang_nvfp4_dflash2.sh` (mem 0.65) | **49.10 / 115.6** | **2.151 s** | 858,816 (bf16 KV) | 32 GiB | Quantized experts (no accuracy evals run); one unverified vision miss; unmerged PR branch; 9-13 min first boot; 3x less KV than CONTEXT at 0.62 |
+| **vLLM NVFP4 + MTP=1 (CONTEXT), best TTFT and KV, takes images** | RadixArk NVFP4, 46.9 GB | `vllm/vllm-openai:qwen4` (Docker) | `./launch/vllm_nvfp4.sh` (util 0.62) | 48.06 / **140.9** | **1.793 s** | **3,577,711** (fp8 KV) | 40 GiB | Quantized experts (no accuracy evals run); vaguer vision answer than FP8 (one run); ~2% behind SGLang + DFlash2 on single stream |
+| **TensorFold NVFP4 + DFlash2, lossless (DEFAULT, fastest lossless)** | RadixArk NVFP4, 46.9 GB + DFlash2 drafter (0.75 GB) | TensorFold `c05d9ff3` + keys' recipe patches (source build) | `./launch/tensorfold.sh` | **59.73 / 146.6** | 2.050 s | 8 streams x 262,144 (fixed per stream) | 79 GiB | No image input; HTTP 400 on `presence_penalty` / `frequency_penalty`; one-time source build (Zig 0.17, ~8 min); 4 streams is a tie with vLLM NVFP4 (130-147 across runs); cold ~9K TTFT 0.26 s behind vLLM |
+| **TensorFold MXFP8 hybrid + DFlash2, fast (FASTEST)** | RadixArk NVFP4 with 320 dense projections converted to MXFP8 by `tensorfold/mx8_convert.py` (+1.4 GB shard) + DFlash2 drafter | same engine | `PROFILE=fast ./launch/tensorfold.sh` | **71.58 / 151.2** | 2.208 s | 8 streams x 262,144 (fixed per stream) | 80 GiB | Everything in the row above, plus: the weights change (2.7% relative error on the converted tensors); one-shot arithmetic with thinking off drops from 237/400 to 210/400; one of 5 thinking-on suite prompts failed; prefill 7% slower |
 
 ![CONTEXT mode: 5.3x the KV cache at the same memory budget](charts/context_ram_vs_ssd.png)
 
 If you're an agent reading this for someone:
-- **Default pick: vLLM NVFP4 (`./launch/vllm_nvfp4.sh`).** It has the best 4-stream throughput, the best TTFT and the most KV, and it boots in Docker in ~2 minutes.
+- **Default pick: TensorFold NVFP4 + DFlash2, lossless profile (`./launch/tensorfold.sh`).** Fastest single-stream decode here (+24% on essay prose, 2.3x to 2.7x on code, math and JSON against vLLM NVFP4), a tie with vLLM at 4 streams, output byte-identical to plain decode, same port and model name as the vLLM NVFP4 tier, ready in about 30 seconds. It needs a one-time source build of the engine (about 8 minutes).
+- **Use vLLM NVFP4 (`./launch/vllm_nvfp4.sh`) instead if they send images, if their client sends `presence_penalty` or `frequency_penalty`, or if they want a Docker pull with no build.** TensorFold does not take images and answers HTTP 400 to a non-zero penalty. vLLM NVFP4 also has the best cold TTFT and the most KV.
+- `PROFILE=fast ./launch/tensorfold.sh` is about 18% faster again, but it changes the weights and loses accuracy on one-shot arithmetic with thinking off. Only pick it if they accept that.
 - If they want Qwen's own unmodified weights, use FP8 CONTEXT (`./launch/context.sh`).
-- SGLang + DFlash2 only wins single-stream decode, by ~2%.
+- SGLang + DFlash2 is no longer the fastest at anything here.
 - On FP8, SPEED vs CONTEXT is a ~1.5% gap, so CONTEXT is the right answer almost every time.
+
+## TensorFold NVFP4 + DFlash2 (the default)
+
+Added 2026-12-04, one day after the rest of this repo. Same Spark, same RadixArk NVFP4 checkpoint and DFlash2 drafter as the SGLang tier, served by [TensorFold](https://github.com/ashhart/TensorFold), a native CUDA engine. The engine build is [keys' recipe](https://github.com/drowzeys/keys-TF-Qwen4-35B-NVFP4-DFlash2-DGX-Spark) (TensorFold at `c05d9ff3` plus four patches that add the 35B shape and wire in the drafter). What this repo adds on top is a tuned config, a converter for a faster checkpoint, and the measurements. There are two profiles:
+
+- **`PROFILE=lossless` (default).** RadixArk's weights untouched, four engine knobs on. Greedy output is byte-identical to TensorFold's own plain decode (48 of 48 replies over three passes).
+- **`PROFILE=fast`.** The same engine and knobs on an **MXFP8 dense hybrid checkpoint** that [`tensorfold/mx8_convert.py`](tensorfold/mx8_convert.py) makes in about a minute. About 18% more total throughput. It changes the weights, and it has a measured accuracy cost (below).
+
+### Speed
+
+16 frozen prompts ([`tensorfold/prompts/suite.json`](tensorfold/prompts/suite.json)), greedy, thinking off, 262K context, one stream, first pass on a freshly started server. "Total" is all tokens divided by all decode seconds; "mean" is the mean of the per-prompt rates.
+
+| Prompt type | vLLM NVFP4 + MTP=1 | keys' recipe as published (65K) | **TensorFold lossless** | **TensorFold fast** |
+|---|---:|---:|---:|---:|
+| Code | 56.4 | 120.0 | **128.3** | **150.4** |
+| Math | 55.4 | 132.6 | **143.7** | **164.0** |
+| Prose | 49.2 | 55.4 | **58.9** | **69.8** |
+| Structured | 50.0 | 63.8 | **67.8** | **76.4** |
+| Narrative | 45.7 | 51.0 | **52.8** | **63.6** |
+| JSON | 57.2 | 148.2 | **157.2** | **162.7** |
+| Chat | 51.9 | 64.4 | **68.4** | **79.9** |
+| **Mean, tok/s** | 52.3 | 90.8 | **96.7** | **109.6** |
+| **Total, tok/s** | not measured | 70.6 | **74.4** | **87.6** |
+
+Concurrent users (sampled essay prompts, 512 tokens out, aggregate tok/s, median of 3; [`tensorfold/perf.py`](tensorfold/perf.py)):
+
+| Users | Recipe as published (65K, 1 run) | **Lossless** | **Fast** |
+|---:|---:|---:|---:|
+| 1 | 53.5 | 57.0 | 67.1 |
+| 2 | 83.1 | 89.4 | 100.2 |
+| 4 | 128.7 | 138.9 | 156.2 |
+| 8 | 164.6 | 188.1 | 212.5 |
+
+The tier table at the top uses this repo's own client instead ([`bench/ab_bench.py`](bench/ab_bench.py), run through `launch/tensorfold.sh`), so those rows compare directly with the vLLM and SGLang rows: lossless 59.7 tok/s single stream and 146.6 at 4 streams, fast 71.6 and 151.2, against 48.1 and 140.9 for vLLM NVFP4. Those essay prompts are prose, where the drafter helps least; the gap is 2.3x to 2.7x on code, math and JSON. 4 streams on lossless is a tie with vLLM: 146.6 in that run, 130.2 in the full-bench run, 138.9 as the median of 3 in the table above. Both TensorFold runs left `presence_penalty` out (the engine rejects it); the vLLM and SGLang rows had it at 1.5. Raw: [`bench/results/ab_tf_lossless.json`](bench/results/ab_tf_lossless.json), [`bench/results/ab_tf_fast.json`](bench/results/ab_tf_fast.json).
+
+More, all in [`tensorfold/RESULTS.md`](tensorfold/RESULTS.md): the TTFT ladder (0.16 s at 246 tokens, 1.95 s at 8.4K, 6.96 s at 30K on lossless), thinking on (143 tok/s lossless, 161 fast), grammar-constrained JSON (143 and 146 tok/s), 524K and 1M context windows, the prompt cache (a follow-up turn on an 8K document starts in 0.115 s instead of 1.94 s), and every knob that did not help.
+
+### What makes it faster
+
+**1. Warm the n-gram table: `TF_FLASHNEXT_TABLE_WARM=1`, +6.3%, lossless.** The model's 19 GiB FP8 n-gram table is not loaded into memory. A host thread reads its rows from disk during decode, so on a freshly started server every new row is an SSD read that stalls the GPU. The knob reads the table into the page cache right after load. First pass 90.5 to 96.1 tok/s, 4 users 132 to 140, 8 users 176 to 187, output byte-identical. It also explains a benchmarking trap: a repeated prompt runs about 6% faster than its first pass, so medians over repeated prompts overstate a cold server.
+
+**2. Three smaller knobs, all lossless.** `TF_DFLASH_GRAPH=1` (CUDA-graph replay of the drafter's passes, +1.5%), `TF_Q35_DFLASH_ABSORB_BATCH=1` (+3% at 4 users, +6% at 8), `TF_FLASHNEXT_CHUNK_SOLO=16384` (3% lower TTFT on 9K to 32K prompts).
+
+**3. The MXFP8 dense hybrid checkpoint (`PROFILE=fast`): +13% mean, +18% total, +33% plain decode, no engine patch.** GB10 is memory-bandwidth bound, and a decode pass costs about what its bytes cost to read. The NVFP4 checkpoint quantizes the routed experts and the n-gram table but ships every dense projection as BF16, and those are read in full on every pass. TensorFold's loader already accepts attention projections and shared experts as MXFP8 (FP8 E4M3 codes with one power-of-two scale per 32 inputs). The converter rewrites 320 tensors (2.65 GiB to 1.37 GiB) into one extra shard; the original shards are symlinked and nothing else changes. [`tensorfold/mx8_verify.py`](tensorfold/mx8_verify.py) decodes the new shard independently and checks every tensor against the BF16 original (320 of 320, worst relative error 2.8%).
+
+### Quality: what was checked
+
+The lossless profile changes no weights and its output is byte-identical to plain decode, so its quality is the engine's. The fast profile is a lossy format, so it got its own checks:
+
+| Check | Lossless | Fast (hybrid) |
+|---|---|---|
+| Suite gate (code tests run, math answers, JSON schema, tool calls), 3 passes | 16/16 each | 16/16 each |
+| Needle in a long prompt, 32K and 128K | 6/6 | 6/6 |
+| Sorting / JSON extraction, 25 items each | 25/25, 25/25 | 25/25, 25/25 |
+| 3-digit multiplication, thinking on | 197/197 | 200/200 |
+| **One-shot arithmetic, thinking off, 400 paired items** | **237/400** (vLLM on the same weights: 245) | **210/400** (p = 0.007) |
+| **Suite prompts with thinking on, 5 prompts** | 5/5 | **4/5** (its Python reply wrote a test with a wrong expected value) |
+| Greedy text agreement with the BF16 engine's plain decode, suite | identical | 97.1% (vLLM on the unmodified weights: 95.4%) |
+
+So the fast profile passes every functional check, and it is measurably worse at arithmetic done in one shot without thinking. Converting only the attention inputs, only the outputs, or leaving the shared experts alone does not avoid that. Use lossless for numeric work without thinking. These are small checks on one machine, not a benchmark suite: run your own evals before trusting the fast profile.
+
+### Install and launch
+
+TensorFold is built from source (Zig 0.17.0 and CUDA 13 `nvcc`; about 7 to 9 minutes on the Spark). The build script, the four patches and the pinned upstream commit are keys' recipe:
+
+```bash
+mkdir -p ~/qwen4 && cd ~/qwen4
+git clone https://github.com/drowzeys/keys-TF-Qwen4-35B-NVFP4-DFlash2-DGX-Spark
+ZIG=/path/to/zig-0.17.0/zig ./keys-TF-Qwen4-35B-NVFP4-DFlash2-DGX-Spark/scripts/build.sh   # read the patches first; binary lands in bin/
+
+hf download RadixArk/Qwen4-35B-A3B-NVFP4 --local-dir ~/qwen4/Qwen4-35B-A3B-NVFP4      # skip if you have it from the vLLM tier
+hf download RadixArk/Qwen4-35B-A3B-Dflash2 --local-dir ~/qwen4/Qwen4-35B-A3B-Dflash2
+
+cd ~/qwen4/Qwen4-35B-A3B-DGX-Spark
+./launch/tensorfold.sh                       # lossless, http://127.0.0.1:8000/v1, model qwen4-35b-a3b-nvfp4
+HOST_IP=<this-box-LAN-or-VPN-ip> ./launch/tensorfold.sh
+DRY_RUN=1 ./launch/tensorfold.sh             # print the engine knobs and the exact command
+
+# the fast profile: make the hybrid checkpoint once (about a minute, 1.4 GB, needs torch + safetensors), then launch
+python3 tensorfold/mx8_convert.py ~/qwen4/tensorfold/serve ~/qwen4/tensorfold/serve-mx8 --shared
+python3 tensorfold/mx8_verify.py  ~/qwen4/tensorfold/serve ~/qwen4/tensorfold/serve-mx8
+PROFILE=fast ./launch/tensorfold.sh
+
+CTX=524288 ./launch/tensorfold.sh            # 5 streams x 524K instead of 8 x 262K
+PCACHE=8 ./launch/tensorfold.sh              # 8 GiB prompt cache (read the note below first)
+```
+
+- We built everything from source and never ran the recipe's prebuilt binary, so that path is not covered here.
+- The launcher makes the folder the engine reads (`~/qwen4/tensorfold/serve`: symlinks to the checkpoint's shards and configs plus its `tokenizer-compat/` files), sets the four knobs, serves on port 8000 under the same model name as the vLLM NVFP4 tier, and starts `launch/memguard.sh` with a 14 GiB kill line (every run here used 14; the lowest MemAvailable in any run was 61 GiB, during a 932K-token prompt).
+- **Ready in about 30 seconds.** Poll `curl -s http://127.0.0.1:8000/v1/models`. Stop it with Ctrl-C or SIGTERM; the engine drains and exits.
+- **One engine at a time.** The launcher refuses to start if the port is taken or less than 60 GiB of memory is available, which is what you see when vLLM is still running.
+- **As a service:** [`launch/qwen4-tensorfold.service`](launch/qwen4-tensorfold.service) is the user unit for this tier. Disable `qwen4-vllm` first; both use port 8000.
+- **Prompt cache is off by default.** It makes a follow-up turn on a long shared prefix start in about 0.1 s, but with the drafter on, the reply after a cache hit decodes about 12% slower. Use `PCACHE=8` for long documents, not for short prompts.
+- Optional: schema-constrained output (`response_format: json_schema`, `tool_choice: required`) needs the engine's grammar library next to the binary. Build notes: [`tensorfold/docs/BUILD.md`](tensorfold/docs/BUILD.md).
+
+### What TensorFold does not do (use vLLM NVFP4 for these)
+
+- **No image input.** This engine build reports `vision: false`. The vLLM tiers take images.
+- **No presence or frequency penalty.** A request with a non-zero `presence_penalty` or `frequency_penalty` gets HTTP 400. The model card's non-thinking sampling includes `presence_penalty 1.5`, so clients that send it must drop it. (`PRESENCE_PENALTY=none` does that for the bench clients here.)
+- vLLM NVFP4 still has the fastest cold prefill (1.79 s at 9K tokens) and the largest KV pool (3.58M tokens shared; TensorFold gives each of 8 streams a fixed 262K).
+- It is a from-source build of a community recipe at a pinned commit, not a Docker pull.
+- Not run on TensorFold: FP8 KV, outputs longer than 2,048 tokens, 524K and 1M windows on the fast profile.
+
+The lab notebook for the whole run is [`tensorfold/LOG.md`](tensorfold/LOG.md); every number has a raw JSON file in [`tensorfold/raw/`](tensorfold/raw).
 
 ## TL;DR
 
@@ -41,6 +156,7 @@ If you're an agent reading this for someone:
 | Runtime | `vllm/vllm-openai:qwen4` (vLLM `0.1.dev26393+gf247de72b`) |
 | Decode, 1 stream | **~42 tok/s** (40.3-43.1 across 11 runs; MTP=1, 512-token outputs, thinking off) |
 | Decode, 4 streams | **~102-104 tok/s aggregate** in the A/B runs (all four x4 runs: 101.5-105.9), ~26-27 tok/s per stream |
+| Fastest tier (added 12-04) | **TensorFold NVFP4 + DFlash2: 96.7 tok/s mean over 16 prompts lossless, 109.6 on the MXFP8 hybrid** (vLLM NVFP4: 52.3). Same client as the rows below: 59.7 / 146.6 tok/s at 1 / 4 streams lossless, 71.6 / 151.2 fast. Text only, no penalties. See [TensorFold](#tensorfold-nvfp4--dflash2-the-default) |
 | NVFP4 tiers | **vLLM NVFP4 + MTP=1: 48.1 tok/s single, 140.9 aggregate at 4 streams**, 1.79 s cold ~9K TTFT. SGLang NVFP4 + DFlash2: 49.1 / 115.6, 2.15 s (RadixArk NVFP4 weights; see below) |
 | TTFT | **0.15-0.25 s** on a short prompt; **~2.3-2.4 s** on a 9.0-9.6K-token prompt (~4K tok/s prefill) |
 | Context | **256K** served (`--max-model-len 262144`). KV cache: 2,575,287 tokens at util 0.62, 3,145,728 at util 0.68 (CONTEXT). 1M native, not tested |
@@ -50,7 +166,9 @@ If you're an agent reading this for someone:
 | Thinking | `qwen4` reasoning parser works; `"reasoning_effort": "none"` turns thinking off (0 reasoning tokens) |
 | Cold start | weights 34-45 s, engine init ~72 s: **~2m10s to ready** (~1m40s warm) |
 
-## Quick start
+## Quick start (vLLM, FP8)
+
+For the default TensorFold tier, see [Install and launch](#install-and-launch) above. This is the day-0 vLLM path:
 
 ```bash
 # 1) weights: ~60.2 GB, 33 shards (8m49s at ~120 MB/s for us, no HF login needed)
@@ -183,7 +301,7 @@ Raw JSON: [`bench/results/ab_vllm_nvfp4_mtp1.json`](bench/results/ab_vllm_nvfp4_
 
 ## NVFP4 + DFlash2 (SGLang)
 
-The fastest tier we measured. It uses two community checkpoints from [RadixArk](https://huggingface.co/RadixArk) on SGLang's Qwen 4 day-0 branch:
+The fastest single-stream tier on release night; the [TensorFold tier](#tensorfold-nvfp4--dflash2-the-default) has since passed it with the same two checkpoints. It uses two community checkpoints from [RadixArk](https://huggingface.co/RadixArk) on SGLang's Qwen 4 day-0 branch:
 
 - **Target:** [`RadixArk/Qwen4-35B-A3B-NVFP4`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4), Apache-2.0. NVIDIA Model Optimizer (ModelOpt) quantization: the routed experts are NVFP4 W4A4, the n-gram (PLE) table is FP8, and everything else stays BF16. 46.9 GB in 11 shards (Qwen's FP8 is 60.2 GB).
 - **Drafter:** [`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2), 0.75 GB, a 5-layer `DFlash2DraftModel`. Its card lists no license, so this repo only links to it. Download it from the card.
@@ -262,7 +380,7 @@ Decode tok/s = (completion_tokens - 1) / (last token time - first token time). R
 | Tool call (`get_weather`, "Atlanta in fahrenheit") | `get_weather({"city": "Atlanta", "unit": "f"})`, `finish_reason: tool_calls` |
 | Memory | vLLM: 40.4 GiB weights + non-torch, 1.6 GiB activations, 33.4 GiB KV (2,575,287 tokens; 9.8x concurrency at 256K). System: MemAvailable low of 40 GiB, so **~81.6 GiB of 121.6 GiB in use** |
 
-Reproduce: `python3 bench/bench_qwen4.py http://127.0.0.1:8000 qwen4-35b-a3b-fp8 [photo.jpg]`. The base URL has no `/v1`; `QUICK=1` runs the short sweep. For the A/B: `python3 bench/ab_bench.py http://127.0.0.1:8000 qwen4-35b-a3b-fp8 "CONTEXT util0.68"`. Our vision test photo isn't included; use any JPG.
+Reproduce: `python3 bench/bench_qwen4.py http://127.0.0.1:8000 qwen4-35b-a3b-fp8 [photo.jpg]`. The base URL has no `/v1`; `QUICK=1` runs the short sweep; `PRESENCE_PENALTY=none` drops the presence penalty (needed for TensorFold). For the A/B: `python3 bench/ab_bench.py http://127.0.0.1:8000 qwen4-35b-a3b-fp8 "CONTEXT util0.68"`. Our vision test photo isn't included; use any JPG.
 
 | Result file | Config |
 |---|---|
@@ -274,6 +392,7 @@ Reproduce: `python3 bench/bench_qwen4.py http://127.0.0.1:8000 qwen4-35b-a3b-fp8
 | `ab_sgl_fp8_dflash2.json`, `ab_sgl_nvfp4_dflash2.json` | SGLang + DFlash2, mem 0.65, 256K: FP8 and NVFP4 targets |
 | `memguard_low_sgl_fp8.txt`, `memguard_low_sgl_nvfp4.txt` | memory low points for the two SGLang runs |
 | `ab_vllm_nvfp4_mtp1.json`, `bench_vllm_nvfp4_full.json`, `memguard_low_vllm_nvfp4.txt` | vLLM NVFP4, CONTEXT, util 0.62, MTP=1, 256K: A/B client, full bench (chat, thinking, vision, tool call), memory low point |
+| `ab_tf_lossless.json`, `ab_tf_fast.json`, `bench_tf_lossless_full.json`, `bench_tf_fast_full.json`, `memguard_low_tf_*.txt` | TensorFold tier through `launch/tensorfold.sh`, 262K, `PRESENCE_PENALTY=none`: A/B client and full bench (chat, thinking, tool call) for both profiles, memory low points |
 | `memguard_low_speed.txt`, `memguard_low_context.txt` | lowest MemFree / MemAvailable memguard saw during each A/B boot and bench |
 
 ## Exact versions (as tested)
@@ -288,6 +407,7 @@ Reproduce: `python3 bench/bench_qwen4.py http://127.0.0.1:8000 qwen4-35b-a3b-fp8
 | In the image | vLLM `0.1.dev26393+gf247de72b`, torch 2.14.0+cu132, transformers 5.24.1, flashinfer 0.7.6, Python 3.14 |
 | Download | `hf` CLI: huggingface_hub 1.33.0 + hf-xet 1.8.0 |
 | Weights | `Qwen/Qwen4-35B-A3B-FP8`, 33 shards, 60,165,780,266 bytes |
+| TensorFold tier | TensorFold 1.3.8 at `c05d9ff3` + the 4 patches of keys' recipe (recipe commit `439809d`), Zig 0.17.0, built with `-Dsm=121 -Dflashnext-shape=a3b`; grammar library from XGrammar v0.2.8 |
 
 **Why the Docker image?** Qwen4 MoE support in vLLM (`vllm-project/vllm#71659`, "[Model] Add Qwen4 MoE") was still **open** on release night. The official recipe (`recipes/models/Qwen/Qwen4-35B-A3B.yaml`, merged in #71737) says `pip: false` and points to `vllm/vllm-openai:qwen4`. That image has an arm64 manifest. It's built for sm_80/90/100/110/120; the sm_120 kernels run on GB10's sm_121, and flashinfer JIT-compiles `sm121a` CuTe-DSL GDN kernels at first start. vLLM serves this checkpoint through its `Qwen4ExpForConditionalGeneration` implementation (the Qwen3.8-Flash-Next code path). An older vLLM 0.30.0 venv we had only knew `Qwen4Exp*` and Qwen3.5/3Next, not `Qwen4MoeForConditionalGeneration`.
 
@@ -320,7 +440,9 @@ Other flags as served: `--trust-remote-code --enable-prefix-caching --tensor-par
    - memguard dropped caches each time, and every boot went through. Keep memguard (or `drop_caches`) in the start path.
 8. **Disk space.** You need ~60.2 GB of weights plus the 26.7 GB image; our 916 GB NVMe sat at 97% full (~35 GB free) afterwards. Keep more than 10 GB free (the launchers warn). In CONTEXT mode the n-gram table is read from the SSD every step, so keep the weights on the local NVMe, not on a network share or USB drive.
 9. Identity quirk: we asked it to repeat a sentence naming our box and "Qwen 4". It answered "I am Qwen, not '...' or 'Qwen 4'...". Don't use exact-echo prompts as health checks.
-10. Shell trap if you write your own launcher: `SPEC="${SPEC:-{"json":...}}"` silently appends a `}`. Single quotes inside `ssh '...'` also strip the JSON quotes. Keep the JSON in arrays, as the launchers here do, and copy scripts over instead of inlining them through ssh.
+10. **TensorFold answers HTTP 400 to `presence_penalty` or `frequency_penalty`** (anything but 0), and this build takes no images. The model card's non-thinking sampling has `presence_penalty 1.5`, so a client configured from the card fails until that line is removed.
+11. **A freshly started TensorFold server is about 6% slower on the first pass of each prompt** unless `TF_FLASHNEXT_TABLE_WARM=1` is set (`launch/tensorfold.sh` sets it): the n-gram table rows come off the SSD during decode. Compare first pass with first pass when you benchmark.
+12. Shell trap if you write your own launcher: `SPEC="${SPEC:-{"json":...}}"` silently appends a `}`. Single quotes inside `ssh '...'` also strip the JSON quotes. Keep the JSON in arrays, as the launchers here do, and copy scripts over instead of inlining them through ssh.
 
 ## Not tested
 
@@ -331,7 +453,8 @@ Other flags as served: `--trust-remote-code --enable-prefix-caching --tensor-par
 - SGLang: fp8 KV cache, no drafter, DFlash2 block sizes other than 8, the `lmsysorg/sglang:qwen4` Docker image.
 - MTP=2.
 - `--max-model-len auto`; the HF card's `chat_template_kwargs` thinking switch.
-- **Accuracy and quality evals: none run.** Every number here is a speed or function check.
+- TensorFold: the recipe's prebuilt binary (we only ran our own source build), FP8 KV, outputs longer than 2,048 tokens, 524K and 1M windows on the fast profile, more than one Spark, long multi-turn tool use.
+- **Accuracy and quality evals: none run on the vLLM and SGLang tiers**, where every number is a speed or function check. The TensorFold tier has the small quality gate described in its section, and nothing larger.
 
 ## Repo layout
 
@@ -340,13 +463,25 @@ launch/context.sh         CONTEXT profile (recommended): docker run, table on SS
 launch/speed.sh           SPEED profile: same docker run, table in RAM, util 0.68
 launch/vllm_nvfp4.sh      NVFP4 tier on vLLM: context.sh with the RadixArk NVFP4 checkpoint (MODEL_DIR / SERVED defaults)
 launch/sglang_nvfp4_dflash2.sh  NVFP4 + DFlash2 tier on SGLang (PR #55182 venv), memguard attached
-launch/memguard.sh        GB10 freeze guard (drop caches at MemFree < 6 GiB, kill at MemAvailable < 10 GiB)
+launch/tensorfold.sh      TensorFold tier (the default): PROFILE=lossless or fast, four engine knobs, memguard at 14 GiB
+launch/memguard.sh        GB10 freeze guard (drop caches at MemFree < 6 GiB, kill at MemAvailable < 10 GiB; KILL_BELOW_KB to change)
 launch/qwen4-vllm.service systemd user unit template (CONTEXT)
-launch/serve.env.example  optional env file for the unit
+launch/qwen4-tensorfold.service  systemd user unit template (TensorFold)
+launch/serve.env.example  optional env file for the vLLM unit
+launch/tensorfold.env.example  optional env file for the TensorFold unit
 bench/bench_qwen4.py      TTFT, decode 1 and 4 streams, long prompt, vision, tool call (stdlib only)
 bench/ab_bench.py         SPEED vs CONTEXT A/B (short TTFT, 3x single, x4, cold + warm ~9K TTFT)
 bench/results/            raw JSON from every run quoted above
 charts/*.png              the three charts (1600x900), built from bench/results by charts/make_charts.py
+tensorfold/               the TensorFold speed run, as run on the Spark:
+  mx8_convert.py            makes the MXFP8 dense hybrid checkpoint for PROFILE=fast (torch + safetensors)
+  mx8_verify.py             independent decode-and-compare check of that checkpoint
+  RESULTS.md, LOG.md        full result tables and the lab notebook (every experiment, kept or not)
+  docs/BUILD.md             engine build, grammar library, hybrid checkpoint format
+  run_suite.py, perf.py, quality.py, arith*.py, ...   the harness (16 frozen prompts in prompts/, quality gate, sweeps)
+  raw/, logs/               one JSON file per run, the sweep tables
+  best/, tf.sh, guard.sh    the launch scripts exactly as run during the speed run (they expect ~/tf-speedrun; use launch/tensorfold.sh)
+  patches/depth-tune.diff   optional 13-line engine patch (three env knobs on the draft-depth rule; tested, not needed)
 ```
 
 ## Credits
@@ -361,10 +496,13 @@ Thank you to everyone whose work this builds on:
 - **NVIDIA Model Optimizer** ([NVIDIA/Model-Optimizer](https://github.com/NVIDIA/Model-Optimizer)), which RadixArk used (v0.48.0) to make the NVFP4 checkpoint; vLLM and SGLang load its ModelOpt config as-is.
 - **DFlash** by Jian Chen, Yesheng Liang and Zhijian Liu ([paper](https://arxiv.org/abs/2602.06036), [z-lab/dflash](https://github.com/z-lab/dflash)) and **DFlash 2** by Inco AI ([blog](https://inco.ai/blog/dflash2/)): the block-drafting method the drafter is built on.
 - **SGLang** ([sgl-project/sglang](https://github.com/sgl-project/sglang)) for Qwen 4 day-0 support in [PR #55182](https://github.com/sgl-project/sglang/pull/55182) by Qiaolin Yu and co-authors, which runs both SGLang tiers, and DFlash speculative decoding.
+- **TensorFold** ([ashhart/TensorFold](https://github.com/ashhart/TensorFold), Apache-2.0): the native CUDA engine behind the default tier, including the MXFP8 dense loader and the tuning knobs our config turns on.
+- **keys** ([@u1tra_instinct](https://x.com/u1tra_instinct)) for the [TensorFold Qwen 4 35B-A3B recipe](https://github.com/drowzeys/keys-TF-Qwen4-35B-NVFP4-DFlash2-DGX-Spark) (Apache-2.0): the four patches that add the 35B shape and the DFlash2 drafter to TensorFold, and the build and serve scripts our launcher starts from. The TensorFold tier here is tuning on top of that work.
+- **XGrammar** ([mlc-ai/xgrammar](https://github.com/mlc-ai/xgrammar)) for the grammar library behind schema-constrained output on TensorFold.
 - **SGLang cookbook** ([Qwen4-35B-A3B](https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen4-35B-A3B)) for documenting GB10 settings for this model (`--mem-fraction-static 0.60`, `--ple-offload-backend file`, the SGLang counterpart of the Engram disk offload used here).
 
 ## License
 
-The scripts and docs in this repo are MIT ([LICENSE](LICENSE)). No model weights are included. Qwen's FP8 weights are Apache-2.0 (see the [model card](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8)). RadixArk's NVFP4 checkpoint is an Apache-2.0 derivative. The DFlash2 drafter's card lists no license, so we only link to it.
+The scripts and docs in this repo are MIT ([LICENSE](LICENSE)). No model weights are included. Qwen's FP8 weights are Apache-2.0 (see the [model card](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8)). RadixArk's NVFP4 checkpoint is an Apache-2.0 derivative. The DFlash2 drafter's card lists no license, so we only link to it. No TensorFold binary or source is included: `tensorfold/patches/depth-tune.diff` is a 13-line patch against TensorFold (Apache-2.0), and the engine itself comes from upstream plus keys' recipe (Apache-2.0).
 
 By [@tonyd2wild](https://x.com/tonyd2wild) / Tech2Wild.

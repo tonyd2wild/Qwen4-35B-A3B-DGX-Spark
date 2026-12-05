@@ -1,0 +1,105 @@
+{
+ "label": "best2",
+ "mode": "greedy",
+ "effort": "none",
+ "runs": 2,
+ "max_tokens": 512,
+ "rf": true,
+ "utc": "2026-12-04T22:03:26+00:00",
+ "prompts": {
+  "json_order": {
+   "type": "JSON",
+   "runs": [
+    {
+     "ttft_s": 0.5307,
+     "prompt_tokens": 250,
+     "completion_tokens": 73,
+     "finish": "stop",
+     "decode_tok_s": 135.37,
+     "e2e_s": 1.063,
+     "content": "{\"name\": \"Dana Whitfield\", \"email\": \"dana.whitfield@larkspur.io\", \"company\": \"Larkspur Analytics\", \"order_id\": \"LA-55821\", \"quantity\": 14, \"total_usd\": 1189.50, \"expedited\": true}",
+     "reasoning": "",
+     "tool_calls": [],
+     "tf_tok_s": 135.19653257997868,
+     "tf_prefill_s": 0.170658502,
+     "tokens_per_round": 6.083333333333333,
+     "accepted": 60,
+     "drafted": 61,
+     "pass": true,
+     "why": "missing=[] extra=[] badtype=[] wrong=[]"
+    },
+    {
+     "ttft_s": 0.1609,
+     "prompt_tokens": 250,
+     "completion_tokens": 73,
+     "finish": "stop",
+     "decode_tok_s": 145.29,
+     "e2e_s": 0.657,
+     "content": "{\"name\": \"Dana Whitfield\", \"email\": \"dana.whitfield@larkspur.io\", \"company\": \"Larkspur Analytics\", \"order_id\": \"LA-55821\", \"quantity\": 14, \"total_usd\": 1189.50, \"expedited\": true}",
+     "reasoning": "",
+     "tool_calls": [],
+     "tf_tok_s": 145.2915720449418,
+     "tf_prefill_s": 0.159568571,
+     "tokens_per_round": 6.083333333333333,
+     "accepted": 60,
+     "drafted": 61,
+     "pass": true,
+     "why": "missing=[] extra=[] badtype=[] wrong=[]"
+    }
+   ],
+   "ttft_s": 0.3458,
+   "decode_tok_s": 140.32999999999998,
+   "tokens_per_round": 6.083333333333333,
+   "completion_tokens": 73.0,
+   "prompt_tokens": 250.0,
+   "pass": true
+  },
+  "json_meeting": {
+   "type": "JSON",
+   "runs": [
+    {
+     "ttft_s": 0.1615,
+     "prompt_tokens": 300,
+     "completion_tokens": 134,
+     "finish": "stop",
+     "decode_tok_s": 141.15,
+     "e2e_s": 1.143,
+     "content": "{\"title\": \"Kickoff for Project Halyard\", \"date\": \"2026-03-17\", \"location\": \"Denver office (room 4B)\", \"attendees\": [\"Priya Nair\", \"Tom Becker\", \"Luis Ortega\", \"Mei Chen\"], \"budget_usd\": 85000, \"action_items\": [{\"owner\": \"Priya Nair\", \"task\": \"Draft the vendor shortlist\"}, {\"owner\": \"Tom Becker\", \"task\": \"Set up the test environment\"}, {\"owner\": \"Mei Chen\", \"task\": \"Schedule the customer interviews\"}]}",
+     "reasoning": "",
+     "tool_calls": [],
+     "tf_tok_s": 135.52550090418742,
+     "tf_prefill_s": 0.154150829,
+     "tokens_per_round": 5.826086956521739,
+     "accepted": 110,
+     "drafted": 114,
+     "pass": true,
+     "why": "missing=[] extra=[] badtype=[] wrong=[]"
+    },
+    {
+     "ttft_s": 0.148,
+     "prompt_tokens": 300,
+     "completion_tokens": 134,
+     "finish": "stop",
+     "decode_tok_s": 148.4,
+     "e2e_s": 1.082,
+     "content": "{\"title\": \"Kickoff for Project Halyard\", \"date\": \"2026-03-17\", \"location\": \"Denver office (room 4B)\", \"attendees\": [\"Priya Nair\", \"Tom Becker\", \"Luis Ortega\", \"Mei Chen\"], \"budget_usd\": 85000, \"action_items\": [{\"owner\": \"Priya Nair\", \"task\": \"Draft the vendor shortlist\"}, {\"owner\": \"Tom Becker\", \"task\": \"Set up the test environment\"}, {\"owner\": \"Mei Chen\", \"task\": \"Schedule the customer interviews\"}]}",
+     "reasoning": "",
+     "tool_calls": [],
+     "tf_tok_s": 142.24779866638454,
+     "tf_prefill_s": 0.146152882,
+     "tokens_per_round": 5.826086956521739,
+     "accepted": 110,
+     "drafted": 114,
+     "pass": true,
+     "why": "missing=[] extra=[] badtype=[] wrong=[]"
+    }
+   ],
+   "ttft_s": 0.15475,
+   "decode_tok_s": 144.775,
+   "tokens_per_round": 5.826086956521739,
+   "completion_tokens": 134.0,
+   "prompt_tokens": 300.0,
+   "pass": true
+  }
+ }
+}

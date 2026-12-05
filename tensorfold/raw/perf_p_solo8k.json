@@ -1,0 +1,53 @@
+{
+ "label": "p_solo8k",
+ "utc": "2026-12-04T19:21:30+00:00",
+ "ttft": [
+  {
+   "target": 2000,
+   "prompt_tokens": 1925,
+   "ttft_s_median": 0.454,
+   "prefill_tok_s": 4240.1,
+   "runs": [
+    {
+     "ttft_s": 0.454,
+     "prompt_tokens": 1925,
+     "cold": true,
+     "prefill_tok_s": 4242.4,
+     "tf_prefill_tok_s": 4280.5
+    }
+   ]
+  },
+  {
+   "target": 9000,
+   "prompt_tokens": 8454,
+   "ttft_s_median": 1.992,
+   "prefill_tok_s": 4244.0,
+   "runs": [
+    {
+     "ttft_s": 1.992,
+     "prompt_tokens": 8454,
+     "cold": true,
+     "prefill_tok_s": 4243.6,
+     "tf_prefill_tok_s": 4257.4
+    }
+   ]
+  },
+  {
+   "target": 32000,
+   "prompt_tokens": 29873,
+   "ttft_s_median": 6.995,
+   "prefill_tok_s": 4270.6,
+   "runs": [
+    {
+     "ttft_s": 6.995,
+     "prompt_tokens": 29873,
+     "cold": true,
+     "prefill_tok_s": 4270.6,
+     "tf_prefill_tok_s": 4277.4
+    }
+   ]
+  }
+ ],
+ "users": [],
+ "needle": []
+}

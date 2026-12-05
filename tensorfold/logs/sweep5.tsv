@@ -1,0 +1,21 @@
+wbase	mean 96.19	code 128.2	prose 59.0	narr 53.5	json 154.9	pass 16/16 ident 16/16	4u 140.37	8u 186.96	9K 1.952 32K 6.936	 
+wmmap	mean 94.50	code 127.9	prose 59.9	narr 53.7	json 145.6	pass 16/16 ident 16/16	4u 137.5	8u 189.26	9K 1.943 32K 6.932	TF_FLASHNEXT_PLE_IO=mmap 
+wwinrows16	mean 94.51	code 124.3	prose 58.3	narr 52.7	json 152.5	pass 16/16 ident 16/16	4u 144.79	8u 178.92	9K 1.934 32K 6.925	TF_FLASHNEXT_WINDOW_ROWS=16 
+wwinrows32	mean 93.00	code 127.4	prose 59.6	narr 53.4	json 138.0	pass 16/16 ident 16/16	4u 141.66	8u 188.03	9K 1.937 32K 6.943	TF_FLASHNEXT_WINDOW_ROWS=32 
+dbase	mean 96.85	wtd 74.23	tpr 3.67	code 128.4	prose 58.7	narr 52.8	json 158.4	pass 16/16 ident 16/16	4u None	8u None	9K None 32K None	 
+dalways7	mean 99.20	wtd 73.42	tpr 3.90	code 133.2	prose 57.0	narr 50.9	json 169.6	pass 16/16 ident 16/16	4u None	8u None	9K None 32K None	TFX_DEPTH_ALWAYS=7 
+dmin3	mean 93.81	wtd 74.70	tpr 3.49	code 127.4	prose 60.0	narr 53.8	json 141.3	pass 16/16 ident 16/16	4u None	8u None	9K None 32K None	TFX_MIN_DEPTH=3 
+dprobe2	mean 97.07	wtd 74.71	tpr 3.69	code 130.8	prose 59.4	narr 53.0	json 157.3	pass 16/16 ident 16/16	4u None	8u None	9K None 32K None	TFX_PROBE_EVERY=2 
+mx8	mean 110.07	wtd 88.17	tpr 3.38	code 151.0	prose 70.0	narr 64.4	json 162.9	pass 16/16 ident 4/16	4u 134.51	8u 215.3	9K 2.083 32K 7.475	 
+xbase	mean 96.93	wtd 74.61	tpr 3.67	code 129.7	prose 58.8	narr 53.1	json 156.8	pass 16/16 ident 16/16	4u None	8u None	9K None 32K None	 
+xspin	mean 93.83	wtd 74.74	tpr 3.49	code 128.3	prose 60.0	narr 53.8	json 139.6	pass 16/16 ident 16/16	4u None	8u None	9K None 32K None	TF_CUDA_SCHED=spin 
+xgroupproj	mean 94.59	wtd 74.80	tpr 3.53	code 127.5	prose 59.9	narr 53.7	json 145.3	pass 16/16 ident 16/16	4u None	8u None	9K None 32K None	TF_Q35_GROUP_PROJ=1 
+xgraphtail	mean 94.55	wtd 74.68	tpr 3.52	code 127.0	prose 60.0	narr 53.8	json 146.8	pass 16/16 ident 16/16	4u None	8u None	9K None 32K None	TF_FLASHNEXT_GRAPH_TAIL=1 
+mbase	mean 109.64	wtd 87.79	tpr 3.38	code 152.9	prose 69.2	narr 64.3	json 162.3	pass 16/16 ident 4/16	4u None	8u None	9K None 32K None	 
+mhalfbn	mean 110.06	wtd 87.72	tpr 3.41	code 152.4	prose 69.1	narr 63.9	json 162.5	pass 16/16 ident 4/16	4u None	8u None	9K None 32K None	TF_QMMF_HALF_BN=1 
+mgroupproj	mean 109.53	wtd 87.48	tpr 3.38	code 149.8	prose 68.9	narr 63.9	json 162.5	pass 16/16 ident 4/16	4u None	8u None	9K None 32K None	TF_Q35_GROUP_PROJ=1 
+mpdl	mean 110.24	wtd 88.21	tpr 3.42	code 153.0	prose 70.1	narr 64.3	json 162.7	pass 16/16 ident 4/16	4u None	8u None	9K None 32K None	TF_QWEN_PDL=1 
+mw2	mean 110.25	wtd 88.34	tpr 3.45	code 152.5	prose 70.0	narr 64.6	json 161.9	pass 16/16 ident 4/16	4u None	8u None	9K None 32K None	TF_QWEN_DECODE_W2=1 
+mpc8	mean 110.44	wtd 88.30	tpr 3.45	code 150.4	prose 70.5	narr 64.0	json 161.9	pass 16/16 ident 4/16	4u None	8u None	9K None 32K None	PCACHE=8 
+mpc8lazy	mean 109.93	wtd 87.88	tpr 3.43	code 151.0	prose 69.9	narr 63.7	json 161.8	pass 16/16 ident 4/16	4u None	8u None	9K None 32K None	PCACHE=8,TF_QWEN_LAZY_SAVE=1 
+mpdlw2	mean 110.77	wtd 87.35	tpr 3.49	code 151.0	prose 70.0	narr 63.6	json 166.7	pass 16/16 ident 4/16	4u None	8u None	9K None 32K None	TF_QWEN_PDL=1,TF_QWEN_DECODE_W2=1 

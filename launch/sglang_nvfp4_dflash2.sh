@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Qwen 4 35B-A3B NVFP4 + DFlash2 drafter on one DGX Spark (GB10, 128 GB unified memory), served by SGLang.
 #
-# TIER: NVFP4 + DFlash2 (SGLang), the FASTEST tier we measured on one Spark:
+# TIER: NVFP4 + DFlash2 (SGLang). Fastest single stream on release night; launch/tensorfold.sh has since passed it:
 #   49.1 tok/s single stream, 115.6 tok/s aggregate at 4 streams, 2.15 s cold ~9K-token TTFT (see README).
 #   Target:  RadixArk/Qwen4-35B-A3B-NVFP4 (Apache-2.0; experts NVFP4 W4A4, n-gram table FP8, 46.9 GB)
 #   Drafter: RadixArk/Qwen4-35B-A3B-Dflash2 (0.75 GB; no license on its card, so download it yourself)
