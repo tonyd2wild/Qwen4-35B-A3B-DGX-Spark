@@ -248,3 +248,40 @@ The failing assertion is one the model wrote for itself: merge_intervals([[1,3],
 The right answer is [[-5,0],[1,3]]. So E22's failure was not just the cap: the hybrid made a real slip under thinking.
 CORRECTION to E22's note. Stock with thinking passed the same prompt (5/5). The hybrid passed it 3/3 with thinking off.
 FINAL STATE 23:52: TF stopped, qwen4-vllm active and answering on :8000.
+
+
+---
+
+# Session 3 (2026-12-05): Engine Patch for MXFP8 `lm_head` + Hyper-Connections (`fast-plus`)
+
+## Engine changes (`mxfp8-head-hc` branch -> `patches/mxfp8-head-hc.diff`, built to `tfbin-mx8head`)
+- TensorFold's `qmmf` CUDA kernels already handle `.mxfp8` for both `head` and `hyper_connection` (`down` in `.f32`, `up` in `.bf16`), so no new CUDA kernels were written.
+- Patched 6 Zig files (`+109 / -3` lines): added `.f8_e4m3` target `lm_head` loading (`cuda_prompt.zig`), `.f8_e4m3` `loadMxfp8Hc` (`cuda_prompt_wt.zig`), and shared host-side MXFP8→BF16 LUT unpacking for DFlash2/MTP draft head packing (`cuda_projection_load.zig`, `cuda_dflash.zig`, `cuda_mtp.zig`, `cuda_mtp_load.zig`).
+- Note: a first build hit `MissingTensor` right after layer 40 because `cuda_lanes_load.zig` still initializes `mtp.Head` even when `--drafter` (DFlash2) is active; adding `.f8_e4m3` to `cuda_mtp_load.zig` / `cuda_mtp.zig` resolved it cleanly.
+- Verified with `mx8_verify.py`: `serve-head-mx8` `1/1`, `serve-head-hc-mx8` `243/243`, `serve-fast-plus` `563/563` (worst rel err `0.0280`).
+
+## E23: Untested lossless CUDA knobs on stock `serve` (262K, `tfbin-mx8head`)
+- `exp0_stock`: mean `94.32`, wtd `75.20`, 16/16 identical to `suite_tfplain_greedy.json`.
+- `TF_QMMF_HALF_BELOW=256`: mean `97.00`, wtd `74.95`, 16/16 identical (noise).
+- `TF_FLASHNEXT_GDN_CHAIN_TPR=1`: mean `95.26`, wtd `75.38`, 16/16 identical (noise).
+- `TF_FLASHNEXT_GATHER_EARLY=1`: mean `95.65`, wtd `75.63`, 16/16 identical (noise).
+- `TF_FLASHNEXT_ATTN_LANES=1`: mean `94.04`, wtd `75.04`, 16/16 identical (noise).
+
+## E24: `serve-head-mx8` (`lm_head` MXFP8 ONLY, 0.95 -> 0.49 GiB)
+- Initial suite: `101.19` mean / `79.21` wtd (`16/16`), model `29.57 GiB`.
+- 3x greedy: `99.14–99.77` mean / `79.58–79.80` wtd (`16/16`), top-1 agreement `0.9923`.
+- Sampled: `96.36` mean / `79.37` wtd (`16/16`). `perf.py` 1/2/4/8u: `61.23 / 94.07 / 138.41 / 188.89`.
+- Warm TTFT: `0.154s / 0.453s / 1.954s / 6.987s`.
+- `arith.py` (n=400, think=none): **`240/400`** (stock `237/400`: 1 only stock right, 4 only head right, `p = 0.375`). Thinking high: **5/5 pass** (`148.26 tok/s`).
+
+## E25: `serve-head-hc-mx8` (`lm_head` + HC MXFP8, BF16 attn+shared, 1.58 -> 0.82 GiB)
+- 3x greedy: `103.23–103.60` mean / `83.22–83.36` wtd (`103.46 / 83.48` initial, `16/16`), model `29.19 GiB`, top-1 agreement `0.9736`.
+- Sampled: `99.48` mean / `82.48` wtd (`15/16`, `code_py` failed assertion). `perf.py` 1/2/4/8u: `60.37 / 94.01 / 145.82 / 199.22`.
+- `arith.py` (n=400, think=none): **`224/400`** (vs stock `p = 0.228`; vs `mx8400` `p = 0.175`). Thinking high: **5/5 pass** (`148.74 tok/s`).
+
+## E26: `serve-fast-plus` (`serve-mx8` + `lm_head` + HC MXFP8, 563 tensors, 4.23 -> 2.18 GiB)
+- Initial suite: `125.92` mean / `100.30` wtd (`16/16`), model `27.91 GiB`, load `27.3s`.
+- 3x greedy: `125.24–125.53` mean / `99.74–100.03` wtd (`16/16`), CODE `171.8`, MATH `186.2`, PROSE `83.7`, JSON `185.5`, CHAT `93.8`, top-1 agreement `0.9722`.
+- Sampled: **`118.74` mean / `96.77` wtd (`16/16`)**. `perf.py` 1/2/4/8u: **`75.12 / 111.59 / 160.14 / 223.33`**.
+- Warm TTFT: `0.139s / 0.502s / 2.204s / 7.882s`. 128K needle (119,333 tok): **3/3 pass** (`34.30–34.52s`).
+- `arith.py` (n=400, think=none): **`206/400`** (vs stock `p = 0.002`; vs `mx8400` `p = 0.755`). Thinking high: **5/5 pass** (`177.67 tok/s`, `code_py` passed at `171.56 tok/s`).

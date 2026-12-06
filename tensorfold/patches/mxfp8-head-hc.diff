@@ -1,0 +1,188 @@
+diff --git a/zig/src/families/flashnext/cuda_dflash.zig b/zig/src/families/flashnext/cuda_dflash.zig
+index e2b9ead69..d2165be73 100644
+--- a/zig/src/families/flashnext/cuda_dflash.zig
++++ b/zig/src/families/flashnext/cuda_dflash.zig
+@@ -190,10 +190,19 @@ pub fn open(gpa: std.mem.Allocator, io: std.Io, engine: *prompt.Engine, stream:
+         var store = try wt.Store.open(gpa, io, engine.model_dir);
+         defer store.deinit();
+         const t = try store.tensor("language_model.lm_head.weight");
+-        if (!t.is(.bf16, &.{ wt.vocab, wt.dims })) return error.UnsupportedDrafterFormat;
+         var stage = try cuda.DeviceBuffer.alloc(d, draft.weights.rawBytes(wt.vocab, wt.dims));
+         defer stage.free();
+-        host.head = .{ .a4 = try draft.weights.linearRows(gpa, host, &stage, host, std.mem.bytesAsSlice(u16, t.bytes), wt.vocab, wt.dims) };
++        if (t.dtype == .bf16) {
++            if (!t.is(.bf16, &.{ wt.vocab, wt.dims })) return error.UnsupportedDrafterFormat;
++            host.head = .{ .a4 = try draft.weights.linearRows(gpa, host, &stage, host, std.mem.bytesAsSlice(u16, t.bytes), wt.vocab, wt.dims) };
++        } else if (t.dtype == .f8_e4m3) {
++            var micro = try @import("cuda_projection_load.zig").readMicro(gpa, &store, "language_model.lm_head");
++            defer micro.deinit(gpa);
++            if (micro.n != wt.vocab or micro.k != wt.dims) return error.UnsupportedDrafterFormat;
++            const bf16 = try @import("cuda_projection_load.zig").mxfp8ToBf16(gpa, micro.codes, micro.scales, wt.vocab, wt.dims);
++            defer gpa.free(bf16);
++            host.head = .{ .a4 = try draft.weights.linearRows(gpa, host, &stage, host, bf16, wt.vocab, wt.dims) };
++        } else return error.UnsupportedDrafterFormat;
+     }
+     const drafter = try Draft.init(gpa, io, host, dir);
+     errdefer drafter.deinit();
+@@ -230,3 +239,4 @@ fn close(p: *anyopaque) void {
+     h.gpa.destroy(h.host);
+     h.gpa.destroy(h);
+ }
++
+diff --git a/zig/src/families/flashnext/cuda_mtp.zig b/zig/src/families/flashnext/cuda_mtp.zig
+index 70b48b25b..c27dd133d 100644
+--- a/zig/src/families/flashnext/cuda_mtp.zig
++++ b/zig/src/families/flashnext/cuda_mtp.zig
+@@ -325,7 +325,7 @@ pub const Head = struct {
+         const head_load = @import("cuda_mtp_load.zig");
+         const role = try head_load.mode();
+         const head_t = try store.tensor("language_model.lm_head.weight");
+-        const dense_head = head_t.dtype == .bf16 or (head_t.dtype == .u32 and head_t.rank == 2 and head_t.dim(1) == dims / 4);
++        const dense_head = head_t.dtype == .bf16 or head_t.dtype == .f8_e4m3 or (head_t.dtype == .u32 and head_t.rank == 2 and head_t.dim(1) == dims / 4);
+         h.artifact = try proposal.legacy.artifact(gpa, ids, .{ .vocab = vocab, .hidden = dims, .format = if (dense_head) "bf16" else "affine4", .group = if (dense_head) 0 else 32, .scale_recipe = if (dense_head) @tagName(role) else "stored affine4 group32" });
+         errdefer h.artifact.deinit();
+         h.ids = h.artifact.ids();
+diff --git a/zig/src/families/flashnext/cuda_mtp_load.zig b/zig/src/families/flashnext/cuda_mtp_load.zig
+index de2b1844f..c867796eb 100644
+--- a/zig/src/families/flashnext/cuda_mtp_load.zig
++++ b/zig/src/families/flashnext/cuda_mtp_load.zig
+@@ -35,6 +35,12 @@ pub fn draft(a: std.mem.Allocator, d: *cuda.Driver, store: *wt.Store, artifact:
+         if (affine) return quantized(a, d, rows, ids.len);
+         return projection.dense(a, d, .{ .dtype = .bf16, .rank = 2, .shape = .{ ids.len, wt.dims, 1, 1, 1 }, .bytes = rows });
+     }
++    if (tensor.dtype == .f8_e4m3) {
++        const rows = try @import("cuda_projection_load.zig").mxfp8RowsToBf16Bytes(a, store, "language_model.lm_head", ids, wt.vocab, wt.dims);
++        defer a.free(rows);
++        if (affine) return quantized(a, d, rows, ids.len);
++        return projection.dense(a, d, .{ .dtype = .bf16, .rank = 2, .shape = .{ ids.len, wt.dims, 1, 1, 1 }, .bytes = rows });
++    }
+     if (tensor.dtype == .u32 and tensor.rank == 2 and tensor.dim(1) == wt.dims / 4) {
+         const rows = try @import("cuda_tfq3.zig").draftRows8(a, store, ids);
+         defer a.free(rows);
+diff --git a/zig/src/families/flashnext/cuda_projection_load.zig b/zig/src/families/flashnext/cuda_projection_load.zig
+index 3be9dd684..b9edd10ff 100644
+--- a/zig/src/families/flashnext/cuda_projection_load.zig
++++ b/zig/src/families/flashnext/cuda_projection_load.zig
+@@ -236,3 +236,73 @@ pub fn loadStitchedCut(a: std.mem.Allocator, d: *const cuda.Driver, store: anyty
+ test {
+     _ = @import("cuda_projection_load_test.zig");
+ }
++
++const e4m3_lut: [256]f32 = blk: {
++    @setEvalBranchQuota(50000);
++    var t: [256]f32 = undefined;
++    for (0..256) |i| {
++        const c = i & 0x7F;
++        if (c == 0x7F) {
++            t[i] = 0.0;
++        } else {
++            const exp = (c >> 3) & 0xF;
++            const man = c & 0x7;
++            const mag: f32 = if (exp == 0)
++                (@as(f32, @floatFromInt(man)) / 8.0) * 0x1p-6
++            else
++                (1.0 + @as(f32, @floatFromInt(man)) / 8.0) * std.math.ldexp(@as(f32, 1.0), @as(i32, exp) - 7);
++            t[i] = if ((i & 0x80) != 0) -mag else mag;
++        }
++    }
++    break :blk t;
++};
++
++const ue8m0_lut: [256]f32 = blk: {
++    var t: [256]f32 = undefined;
++    for (0..256) |s_idx| {
++        t[s_idx] = if (s_idx == 0)
++            0x1p-127
++        else if (s_idx == 255)
++            0.0
++        else
++            @bitCast(@as(u32, @intCast(s_idx)) << 23);
++    }
++    break :blk t;
++};
++
++fn decodeRowBf16(dst: []u16, codes: []const u8, scales: []const u8, k: usize) void {
++    const toBf16 = core.bf16_round.bits;
++    for (0..k / 32) |g| {
++        const sc = ue8m0_lut[scales[g]];
++        const c = codes[g * 32 ..][0..32];
++        const o = dst[g * 32 ..][0..32];
++        for (c, o) |code, *out_w| out_w.* = toBf16(e4m3_lut[code] * sc);
++    }
++}
++
++/// Decode full row-major MXFP8 weights into host BF16 words.
++pub fn mxfp8ToBf16(a: std.mem.Allocator, codes: []const u8, scales: []const u8, n: usize, k: usize) ![]u16 {
++    if (k % 32 != 0 or codes.len != n * k or scales.len != (n * k) / 32) return error.UnexpectedTensor;
++    const out = try a.alloc(u16, n * k);
++    errdefer a.free(out);
++    for (0..n) |row| decodeRowBf16(out[row * k ..][0..k], codes[row * k ..][0..k], scales[row * (k / 32) ..][0 .. k / 32], k);
++    return out;
++}
++
++/// Decode selected `ids` rows of an MXFP8 matrix into little-endian BF16 bytes.
++pub fn mxfp8RowsToBf16Bytes(a: std.mem.Allocator, store: anytype, prefix: []const u8, ids: []const u32, n_total: usize, k: usize) ![]u8 {
++    if (k % 32 != 0) return error.UnexpectedTensor;
++    var micro = try readMicro(a, store, prefix);
++    defer micro.deinit(a);
++    if (micro.n != n_total or micro.k != k) return error.UnexpectedTensor;
++    const bytes = try a.alloc(u8, ids.len * k * 2);
++    errdefer a.free(bytes);
++    const words: []u16 = @alignCast(std.mem.bytesAsSlice(u16, bytes));
++    const sk = k / 32;
++    for (ids, 0..) |id, i| {
++        if (id >= n_total) return error.UnexpectedTensor;
++        const r: usize = id;
++        decodeRowBf16(words[i * k ..][0..k], micro.codes[r * k ..][0..k], micro.scales[r * sk ..][0..sk], k);
++    }
++    return bytes;
++}
+diff --git a/zig/src/families/flashnext/cuda_prompt.zig b/zig/src/families/flashnext/cuda_prompt.zig
+index 1cfeecf7c..4b113fed2 100644
+--- a/zig/src/families/flashnext/cuda_prompt.zig
++++ b/zig/src/families/flashnext/cuda_prompt.zig
+@@ -181,6 +181,9 @@ pub const Engine = struct {
+         if (head_tensor.dtype == .bf16) {
+             if (!head_tensor.is(.bf16, &.{ vocab, dims })) return error.UnexpectedTensor;
+             e.head_q = try @import("cuda_projection.zig").dense(gpa, driver, if (try @import("cuda_head.zig").enabled()) try @import("cuda_head.zig").shard(head_tensor, world, rank) else head_tensor);
++        } else if (head_tensor.dtype == .f8_e4m3) {
++            if (try @import("cuda_head.zig").enabled()) return error.BadHeadSharding;
++            e.head_q = try @import("cuda_projection_load.zig").load(gpa, driver, &e.store, "language_model.lm_head", vocab, dims);
+         } else if (head_tensor.dtype == .u32 and head_tensor.rank == 2 and head_tensor.dim(1) == dims / 4) {
+             if (try @import("cuda_head.zig").enabled()) return error.BadHeadSharding;
+             e.head_q = try @import("cuda_tfq3.zig").loadMlx8Dense(gpa, driver, &e.store, "language_model.lm_head", vocab, dims);
+diff --git a/zig/src/families/flashnext/cuda_prompt_wt.zig b/zig/src/families/flashnext/cuda_prompt_wt.zig
+index 54a389b2c..d9df22ec8 100644
+--- a/zig/src/families/flashnext/cuda_prompt_wt.zig
++++ b/zig/src/families/flashnext/cuda_prompt_wt.zig
+@@ -488,6 +488,7 @@ pub fn loadHc(gpa: std.mem.Allocator, driver: *cuda.Driver, store: *Store, prefi
+     const down_name = try std.fmt.bufPrint(&buf, "{s}.input_mix_weight_down.weight", .{prefix});
+     const down_tensor = try store.tensor(down_name);
+     if (down_tensor.dtype == .bf16) return loadDenseHc(gpa, driver, store, prefix, inject);
++    if (down_tensor.dtype == .f8_e4m3) return loadMxfp8Hc(gpa, driver, store, prefix, inject);
+     if (down_tensor.dtype == .u32 and down_tensor.rank == 2 and down_tensor.dim(1) == wide / 4) return @import("cuda_tfq3.zig").loadMlx8Hc(gpa, driver, store, prefix, inject);
+     const down = try join3(gpa, store, &buf, prefix, ".input_mix_weight_down");
+     defer gpa.free(down.w);
+@@ -539,6 +540,22 @@ pub fn loadHc(gpa: std.mem.Allocator, driver: *cuda.Driver, store: *Store, prefi
+     return .{ .scale = scale_b, .down = down_q, .up = up_q, .n_down = n, .has_inj = @intFromBool(inject) };
+ }
+ 
++fn loadMxfp8Hc(gpa: std.mem.Allocator, driver: *cuda.Driver, store: *Store, prefix: []const u8, inject: bool) !HcW {
++    const proj_load = @import("cuda_projection_load.zig");
++    var buf: [200]u8 = undefined;
++    const n = low + if (inject) streams else @as(usize, 0);
++    const down_parts: []const []const u8 = if (inject) &.{ ".input_mix_weight_down", ".block_inject_weight" } else &.{ ".input_mix_weight_down" };
++    var dq = try proj_load.loadStitched(gpa, driver, store, prefix, down_parts, n, wide);
++    errdefer dq.free();
++    var uq = try proj_load.load(gpa, driver, store, try std.fmt.bufPrint(&buf, "{s}.input_mix_weight_up", .{prefix}), wide, low);
++    errdefer uq.free();
++    const gamma = try store.normScale(gpa, try store.tensor(try std.fmt.bufPrint(&buf, "{s}.hc_norm.weight", .{prefix})));
++    defer gpa.free(gamma);
++    if (gamma.len != wide) return error.UnexpectedTensor;
++    const scale = try cuda.DeviceBuffer.fromHost(driver, std.mem.sliceAsBytes(gamma));
++    return .{ .scale = scale, .down = dq, .up = uq, .n_down = n, .has_inj = @intFromBool(inject) };
++}
++
+ fn loadDenseHc(gpa: std.mem.Allocator, driver: *cuda.Driver, store: *Store, prefix: []const u8, inject: bool) !HcW {
+     const projection = @import("cuda_projection.zig");
+     var buf: [200]u8 = undefined;

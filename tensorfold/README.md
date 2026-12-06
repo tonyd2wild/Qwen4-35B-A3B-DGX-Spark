@@ -10,14 +10,17 @@ One DGX Spark (GB10, 128 GB unified memory). Qwen 4 35B-A3B, RadixArk NVFP4 chec
 from source. One change at a time, 16 frozen prompts, every kept change gated on quality, every number reproducible
 from the scripts and raw JSON in this repo.
 
-## Results (2026-12-04)
+## Results (2026-12-04 & 2026-12-05 follow-up)
 
 | Config | suite mean tok/s | total tok/s (weighted) | 1 user | 4 users | 8 users | output vs plain decode |
 |---|---:|---:|---:|---:|---:|---|
 | vLLM NVFP4 + MTP (baseline) | 52.3 | - | 48.1 | 140.9 | - | n/a |
 | TensorFold recipe as published (DFlash2) | 90.8 | 70.6 | 53.5 | 128.7 | 164.6 | identical |
 | **This repo, LOSSLESS** (`launch/tensorfold.sh`) | **96.7-97.2** | **74.4** | **57.0** | **138.9** | **188.1** | **byte-identical, 48/48** |
-| **This repo, FAST** (`PROFILE=fast launch/tensorfold.sh`) | **109.9** | **87.7** | **67.1** | **156.2** | **212.5** | not bit-identical (8-bit dense); functional checks pass, one-shot arithmetic drops (below) |
+| **This repo, HEAD** (`PROFILE=head`, `lm_head` MXFP8 only) | **99.5-101.2** | **79.7** | **61.2** | **138.4** | **188.9** | **0.9923 top-1; 240/400 arith (no drop), 5/5 think** |
+| **This repo, HEAD+HC** (`lm_head` + HC MXFP8, BF16 attn) | **103.5** | **83.3** | **60.4** | **145.8** | **199.2** | **0.9736 top-1; 224/400 arith (p=0.228), 5/5 think** |
+| **This repo, FAST** (`PROFILE=fast`, 320-tensor hybrid) | **109.9** | **87.7** | **67.1** | **156.2** | **212.5** | 0.971 top-1; 210/400 arith (p=0.007), 4/5 think |
+| **This repo, FAST-PLUS** (`PROFILE=fast-plus`, 563 tensors) | **125.5-125.9** | **99.9-100.3** | **75.1** | **160.1** | **223.3** | **0.9722 top-1; 206/400 arith, 5/5 think (177.7), 3/3 128K needle** |
 
 Greedy, thinking off, 262K context, 8 streams. Suite = 16 prompts (code, math, prose, structured, narrative, JSON, chat,
 tools). User columns are aggregate tok/s on sampled essays, median of 3. Full tables, per-type numbers, TTFT ladder,
@@ -48,13 +51,20 @@ Smaller kept changes: `TF_DFLASH_GRAPH=1` (+1.5%), `TF_Q35_DFLASH_ABSORB_BATCH=1
 `TF_FLASHNEXT_CHUNK_SOLO=16384` (-3% TTFT at 9K-32K). Also measured: prompt cache (follow-up turn TTFT 1.94 s -> 0.115 s),
 grammar-constrained JSON (146 tok/s), 524K and 1M context windows.
 
+**3. MXFP8 `lm_head` and hyper-connections (`patches/mxfp8-head-hc.diff`): another +14.5% over FAST (up to 125.5 tok/s mean / 100.0 weighted).**
+After the 320-tensor `fast` hybrid, every decode pass still read `lm_head.weight` (0.95 GiB BF16) and the 242 `hyper_connection` mix tensors (0.63 GiB BF16) in full. TensorFold's `qmmf` CUDA kernels already accept `.mxfp8` for both; `patches/mxfp8-head-hc.diff` (188 lines, 6 Zig files) wires `.f8_e4m3` through the loaders and unpacks MXFP8 `lm_head` on host at startup for DFlash2's affine-4 head packing.
+- **`mx8_convert.py --head-only`** (`PROFILE=head`, 1 tensor, 0.95 -> 0.49 GiB): **99.5-101.2 mean / 79.7 weighted**, **61.2 tok/s 1 user**, **0.9923 top-1 agreement**, **16/16** greedy & sampled, **5/5** thinking-high, and **240/400** one-shot arithmetic (395/400 matched stock `237/400`, McNemar p = 0.375 — no arithmetic degradation).
+- **`mx8_convert.py --fast-plus`** (`PROFILE=fast-plus`, 563 tensors, 4.23 -> 2.18 GiB): **125.5 mean / 100.0 weighted**, **75.1 / 160.1 / 223.3 tok/s** (1/4/8 users), **16/16** greedy & sampled, **5/5** thinking-high (**177.7 tok/s**), **3/3** 128K needle, `206/400` arithmetic (`p = 0.755` vs `fast`'s `210/400`).
+
 ## Use it
 
 ```
 ../launch/tensorfold.sh                    # lossless config, OpenAI-compatible API on 127.0.0.1:8000
-python3 mx8_convert.py ~/qwen4/tensorfold/serve ~/qwen4/tensorfold/serve-mx8 --shared    # once, about a minute, 1.4 GB
-python3 mx8_verify.py  ~/qwen4/tensorfold/serve ~/qwen4/tensorfold/serve-mx8             # 320/320 tensors verified
-PROFILE=fast ../launch/tensorfold.sh       # the hybrid
+python3 mx8_convert.py ~/qwen4/tensorfold/serve ~/qwen4/tensorfold/serve-mx8 --shared       # fast (320 tensors, no patch)
+python3 mx8_convert.py ~/qwen4/tensorfold/serve ~/qwen4/tensorfold/serve-head-mx8 --head-only  # head (1 tensor, needs patch)
+python3 mx8_convert.py ~/qwen4/tensorfold/serve ~/qwen4/tensorfold/serve-fast-plus --fast-plus # fast-plus (563 tensors, needs patch)
+python3 mx8_verify.py  ~/qwen4/tensorfold/serve ~/qwen4/tensorfold/serve-fast-plus             # 563/563 tensors verified
+PROFILE=fast-plus TF_BIN=~/tf-speedrun/tfbin-mx8head/bin/tensorfold-native ../launch/tensorfold.sh
 ```
 
 `best/serve_best.sh` and `best/serve_fast.sh` are the same two configs as they ran during the speed run: port 8055, model
@@ -82,13 +92,14 @@ dropped before every server start, thinking off and greedy unless a file name sa
 
 | Path | What |
 |---|---|
-| `best/serve_best.sh`, `best/serve_fast.sh` | the two launch configs as run (the maintained launcher is `../launch/tensorfold.sh`) |
-| `mx8_convert.py`, `mx8_verify.py`, `inventory.py` | hybrid checkpoint converter; independent decode-and-compare check of its output; bytes-by-tensor-family report |
+| `best/serve_best.sh`, `best/serve_fast.sh`, `best/serve_head.sh`, `best/serve_fast_plus.sh` | the launch configs as run (the maintained launcher is `../launch/tensorfold.sh`) |
+| `mx8_convert.py`, `mx8_verify.py`, `inventory.py` | MXFP8 converter (`--shared`, `--head-only`, `--fast-plus`); independent decode-and-compare check; bytes report |
 | `tf.sh`, `guard.sh` | launcher and memory guard |
 | `run_suite.py`, `perf.py`, `quality.py`, `arith.py`, `pcache.py`, `gram.py` | measurements |
 | `compare.py`, `diverge.py`, `runs.py`, `line.py`, `make_tables.py` | analysis |
 | `sweep*.sh`, `final*.sh`, `exp.sh` | the exact sweeps and final runs behind RESULTS.md |
 | `patches/depth-tune.diff` | optional engine patch: three env knobs on the speculative-depth rule (tested, not needed) |
+| `patches/mxfp8-head-hc.diff` | engine patch adding MXFP8 `lm_head` + `hyper_connection` support (enables `PROFILE=head` and `PROFILE=fast-plus`) |
 | `raw/`, `logs/` | every raw result (JSON, one file per run) and the sweep tables |
 | `docs/BUILD.md` | source build, grammar library, hybrid checkpoint format |
 
@@ -111,12 +122,12 @@ dropped before every server start, thinking off and greedy unless a file name sa
   test with a wrong expected value (it failed again with a larger token budget). One prompt, but a real failure.
 - Not run: FP8 KV, 2048-token outputs, a sampled vLLM pass, 524K/1M windows on the hybrid.
 
-## Next
+## Next (implemented 2026-12-05)
 
-The language head (0.95 GiB) and the hyper-connection mix weights (0.63 GiB) are still BF16 and still read on every pass.
-The engine has no 8-bit GPU form for them with this checkpoint type (its 8-bit loader dequantizes to BF16, and the DFlash2
-path requires a BF16 head), so that needs an engine patch. By the hybrid's measured bytes-to-time ratio it is worth roughly
-another 8-12%.
+The 2026-12-04 "Next" item — moving `lm_head` (0.95 GiB BF16) and the hyper-connection mix weights (0.63 GiB BF16) to MXFP8 —
+is now implemented in [`patches/mxfp8-head-hc.diff`](patches/mxfp8-head-hc.diff) and `mx8_convert.py` (`--head-only`, `--fast-plus`).
+What remains untried: per-layer sensitivity selection (recovering the attention quantization drop on one-shot no-thinking
+arithmetic), fine-tuning DFlash2 on MXFP8 taps, FP8 KV cache, and 524K/1M windows on `fast-plus`.
 
 ## Credits
 

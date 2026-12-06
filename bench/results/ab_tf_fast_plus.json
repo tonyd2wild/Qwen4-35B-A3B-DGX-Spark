@@ -1,0 +1,52 @@
+{
+ "label": "TensorFold MXFP8 fast-plus (563 tensors) + DFlash2, 262K, no presence penalty",
+ "ttft_short_s": {
+  "median": 0.073,
+  "runs": [
+   0.073,
+   0.073,
+   0.074
+  ]
+ },
+ "single_decode_tok_s": {
+  "mean": 78.22,
+  "runs": [
+   75.19,
+   81.91,
+   77.55
+  ]
+ },
+ "x4": {
+  "streams": 4,
+  "wall_s": 12.305622708998271,
+  "total_tokens": 2048,
+  "aggregate_tok_s": 166.42798568027246,
+  "per_stream_decode_tok_s": [
+   44.1,
+   43.3,
+   41.8,
+   47.1
+  ],
+  "ttfts_s": [
+   0.2,
+   0.307,
+   0.092,
+   0.414
+  ]
+ },
+ "ttft_8k_cold": {
+  "prompt_tokens": 9023,
+  "ttft_s": 2.341,
+  "dropped_caches": true
+ },
+ "ttft_8k_warm": [
+  {
+   "prompt_tokens": 9025,
+   "ttft_s": 2.355
+  },
+  {
+   "prompt_tokens": 9023,
+   "ttft_s": 2.346
+  }
+ ]
+}

@@ -223,3 +223,24 @@ profile and not the default.
   the 40 layers to leave BF16) and calibrated rounding instead of round-to-nearest. Each variant needs a 400-item run to judge.
 - A drafter retrained (or fine-tuned) on the hybrid's taps would recover the lost acceptance (3.38 vs 3.67 tokens/round).
 - FP8 KV, 2048-token long-output runs, a vLLM sampled pass, 524K/1M on the hybrid: not run.
+
+
+---
+
+# Follow-up (2026-12-05): MXFP8 `lm_head` and Hyper-Connections (`patches/mxfp8-head-hc.diff`)
+
+Measured on the same DGX Spark (`gx10-8d1b`, 262K context, 8 streams, DFlash2, standard 4 repo env flags, warm n-gram table) using `tfbin-mx8head` (`mxfp8-head-hc` branch, 188-line diff across 6 Zig files).
+
+## (h) Summary across all 12-05 MXFP8 tiers (3x greedy runs + `perf.py` + `arith.py`)
+
+| Setup | 3x suite mean | 3x wtd | Sampled mean / wtd | 1u / 2u / 4u / 8u agg (`perf.py`) | Warm TTFT (200 / 2K / 9K / 32K) | `arith.py` (n=400) | Think high (5 prompts) | Top-1 agreement |
+|---|---:|---:|---:|---|---:|---:|---:|---|
+| Stock `serve` (`exp0_stock`, 1 run) | 94.32 | 75.20 | — | — | — | (ref 237/400) | (ref 5/5) | 1.0000 (16/16) |
+| **`serve-head-mx8`** (`lm_head` MXFP8 only) | **99.14–99.77** (101.19 initial) | **79.58–79.80** | 96.36 / 79.37 (16/16) | **61.2 / 94.1 / 138.4 / 188.9** | 0.154s / 0.453s / 1.954s / 6.987s | **240/400** (`p=0.375` vs stock) | **5/5** (148.3) | **0.9923** |
+| **`serve-head-hc-mx8`** (`lm_head` + HC MXFP8, BF16 attn) | **103.23–103.60** | **83.22–83.36** | 99.48 / 82.48 (15/16) | **60.4 / 94.0 / 145.8 / 199.2** | 0.150s / 0.474s / 2.049s / 7.333s | **224/400** (`p=0.228` vs stock) | **5/5** (148.7) | 0.9736 |
+| **`serve-fast-plus`** (`serve-mx8` + `lm_head` + HC MXFP8) | **125.24–125.53** (125.92 initial) | **99.74–100.03** | **118.74 / 96.77 (16/16)** | **75.1 / 111.6 / 160.1 / 223.3** | 0.139s / 0.502s / 2.204s / 7.882s | **206/400** (`p=0.755` vs `mx8`) | **5/5** (**177.7**) | 0.9722 |
+
+- **Category breakdown on `serve-fast-plus` (3x greedy median runs):** CODE **171.8**, MATH **186.2**, PROSE **83.7**, STRUCTURED **87.6**, NARRATIVE **70.7**, JSON **185.5**, CHAT **93.8** tok/s (`16/16` pass on all 3 passes; `27.91 GiB` model footprint vs `30.03 GiB` stock; `27.4s` load).
+- **128K needle on `serve-fast-plus` (119,333 prompt tokens, x3):** **3/3 pass**, warm prefill **34.30–34.52s** (`3,457–3,480 tok/s`).
+- **Four lossless runtime knobs screened on stock (`exp0_*`):** `TF_QMMF_HALF_BELOW=256` (`74.95 wtd`), `TF_FLASHNEXT_GDN_CHAIN_TPR=1` (`75.38 wtd`), `TF_FLASHNEXT_GATHER_EARLY=1` (`75.63 wtd`), `TF_FLASHNEXT_ATTN_LANES=1` (`75.04 wtd`) — all within ±0.6% of `75.20 wtd` (`16/16` identical) and dropped.
+- **Arithmetic vs agreement takeaway:** `serve-head-mx8` preserves stock arithmetic accuracy (`240/400`, matching stock on 395/400 items, McNemar `p = 0.375`), proving the arithmetic drop in `fast` / `fast-plus` (`210/400` and `206/400`) and minor HC drop (`224/400`) come from quantizing attention and hyper-connection weights, not `lm_head`.

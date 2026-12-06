@@ -4,16 +4,22 @@
 # TIER: TensorFold NVFP4 + DFlash2, the FASTEST tier in this repo and the default pick (see README).
 #   PROFILE=lossless (default): RadixArk's NVFP4 weights untouched. Greedy output is byte-identical to TensorFold's
 #                               plain decode (48/48). Numbers are in the README tier table.
-#   PROFILE=fast:               same engine and knobs on the MXFP8 dense hybrid checkpoint made by
+#   PROFILE=head:               MXFP8 lm_head only (+0.5 GB shard); +7% single-stream with stock one-shot arithmetic
+#                               accuracy (240/400) and 0.9923 top-1 agreement. Requires patches/mxfp8-head-hc.diff.
+#   PROFILE=fast:               same engine and knobs on the 320-tensor MXFP8 dense hybrid checkpoint made by
 #                               tensorfold/mx8_convert.py. About 18% more total tok/s. The weights change, and one-shot
 #                               arithmetic with thinking off gets worse (README, "TensorFold").
+#   PROFILE=fast-plus:          all dense projections + lm_head + hyper-connections in MXFP8 (+2.2 GB shard; 563 tensors).
+#                               Fastest config: 125.5 tok/s suite mean / 100.0 weighted (+14.5% over fast, +34.4% over
+#                               lossless), 75.1 tok/s 1u, 223.3 tok/s 8u. Requires patches/mxfp8-head-hc.diff.
 #   Engine:  TensorFold (github.com/ashhart/TensorFold) at c05d9ff3 + the four patches of keys' recipe
-#            (github.com/drowzeys/keys-TF-Qwen4-35B-NVFP4-DFlash2-DGX-Spark), built from source with scripts/build.sh.
+#            (github.com/drowzeys/keys-TF-Qwen4-35B-NVFP4-DFlash2-DGX-Spark), built from source with scripts/build.sh
+#            (plus tensorfold/patches/mxfp8-head-hc.diff for PROFILE=head or PROFILE=fast-plus).
 #   Target:  RadixArk/Qwen4-35B-A3B-NVFP4 (Apache-2.0).   Drafter: RadixArk/Qwen4-35B-A3B-Dflash2 (no license on its card).
 #   Ready in about 30 seconds: poll /v1/models.
 #
 # Knobs (environment):
-#   PROFILE      lossless (default) or fast
+#   PROFILE      lossless (default), head, fast, or fast-plus
 #   HOST_IP      address the server binds (default 127.0.0.1 = this machine only)
 #   PORT         port (default 8000)
 #   TF_BIN       tensorfold-native binary (default $HOME/qwen4/keys-TF-Qwen4-35B-NVFP4-DFlash2-DGX-Spark/bin/tensorfold-native)
@@ -24,8 +30,10 @@
 #   QWEN4_HOME   where the serve folders and memguard logs go (default $HOME/qwen4)
 #   SERVE_DIR    folder the engine reads for PROFILE=lossless (default $QWEN4_HOME/tensorfold/serve). The launcher makes
 #                it: symlinks to the checkpoint's shards and configs plus the files in its tokenizer-compat/ folder.
+#   HEAD_DIR     lm_head-only MXFP8 folder for PROFILE=head (default $QWEN4_HOME/tensorfold/serve-head-mx8).
 #   FAST_DIR     hybrid checkpoint folder for PROFILE=fast (default $QWEN4_HOME/tensorfold/serve-mx8). Made once by
 #                tensorfold/mx8_convert.py; the launcher prints the command if it is missing.
+#   FAST_PLUS_DIR  full MXFP8 folder for PROFILE=fast-plus (default $QWEN4_HOME/tensorfold/serve-fast-plus).
 #   CTX          --context per stream (default 262144; the engine sizes 8 streams at 262K, 5 at 524K)
 #   PCACHE       --prompt-cache-gib (default 0 = off; 8 makes follow-up turns on a long prefix start in ~0.1 s,
 #                but replies after a cache hit decode about 12% slower with the drafter)
@@ -49,7 +57,9 @@ DFLASH="${DFLASH:-1}"
 SERVED="${SERVED:-qwen4-35b-a3b-nvfp4}"
 QWEN4_HOME="${QWEN4_HOME:-$HOME/qwen4}"
 SERVE_DIR="${SERVE_DIR:-$QWEN4_HOME/tensorfold/serve}"
+HEAD_DIR="${HEAD_DIR:-$QWEN4_HOME/tensorfold/serve-head-mx8}"
 FAST_DIR="${FAST_DIR:-$QWEN4_HOME/tensorfold/serve-mx8}"
+FAST_PLUS_DIR="${FAST_PLUS_DIR:-$QWEN4_HOME/tensorfold/serve-fast-plus}"
 CTX="${CTX:-262144}"
 PCACHE="${PCACHE:-0}"
 GUARD_GIB="${GUARD_GIB:-14}"
@@ -66,9 +76,11 @@ export TF_Q35_DFLASH_ABSORB_BATCH="${TF_Q35_DFLASH_ABSORB_BATCH:-1}"  # shared-r
 export TF_FLASHNEXT_CHUNK_SOLO="${TF_FLASHNEXT_CHUNK_SOLO:-16384}"    # 16K-row prompt passes when alone: -3% TTFT at 9K-32K tokens
 
 case "$PROFILE" in
-  lossless) RUN_DIR="$SERVE_DIR" ;;
-  fast)     RUN_DIR="$FAST_DIR" ;;
-  *) echo "PROFILE must be lossless or fast (got: $PROFILE)" >&2; exit 1 ;;
+  lossless)  RUN_DIR="$SERVE_DIR" ;;
+  head)      RUN_DIR="$HEAD_DIR" ;;
+  fast)      RUN_DIR="$FAST_DIR" ;;
+  fast-plus) RUN_DIR="$FAST_PLUS_DIR" ;;
+  *) echo "PROFILE must be lossless, head, fast, or fast-plus (got: $PROFILE)" >&2; exit 1 ;;
 esac
 
 CMD=("$TF_BIN" serve "$RUN_DIR"
@@ -119,6 +131,24 @@ if [ "$PROFILE" = "fast" ] && [ ! -f "$FAST_DIR/mx8-dense.safetensors" ]; then
     echo "No hybrid checkpoint at $FAST_DIR. Make it once (about a minute, 1.4 GB, needs torch + safetensors):"
     echo "  python3 $REPO_DIR/tensorfold/mx8_convert.py $SERVE_DIR $FAST_DIR --shared"
     echo "  python3 $REPO_DIR/tensorfold/mx8_verify.py $SERVE_DIR $FAST_DIR"
+  } >&2
+  exit 1
+fi
+if [ "$PROFILE" = "head" ] && [ ! -f "$HEAD_DIR/mx8-dense.safetensors" ]; then
+  REPO_DIR="$(dirname "$SCRIPT_DIR")"
+  {
+    echo "No lm_head MXFP8 checkpoint at $HEAD_DIR. Requires engine patch patches/mxfp8-head-hc.diff. Make once (~4s, 0.5 GB):"
+    echo "  python3 $REPO_DIR/tensorfold/mx8_convert.py $SERVE_DIR $HEAD_DIR --head-only"
+    echo "  python3 $REPO_DIR/tensorfold/mx8_verify.py $SERVE_DIR $HEAD_DIR"
+  } >&2
+  exit 1
+fi
+if [ "$PROFILE" = "fast-plus" ] && [ ! -f "$FAST_PLUS_DIR/mx8-dense.safetensors" ]; then
+  REPO_DIR="$(dirname "$SCRIPT_DIR")"
+  {
+    echo "No fast-plus MXFP8 checkpoint at $FAST_PLUS_DIR. Requires engine patch patches/mxfp8-head-hc.diff. Make once (~30s, 2.2 GB):"
+    echo "  python3 $REPO_DIR/tensorfold/mx8_convert.py $SERVE_DIR $FAST_PLUS_DIR --fast-plus"
+    echo "  python3 $REPO_DIR/tensorfold/mx8_verify.py $SERVE_DIR $FAST_PLUS_DIR"
   } >&2
   exit 1
 fi

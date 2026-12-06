@@ -36,16 +36,35 @@ The engine binary in `tfbin/` is byte-identical to the known-good one; only the 
 source tree, build with the command above, install into `tfbin-depth/`. Without a `TFX_` variable set the patched binary
 behaves exactly like the stock one (measured: 74.23 vs 74.5 tok/s weighted, inside noise; outputs identical).
 
+## MXFP8 `lm_head` and hyper-connection build (`patches/mxfp8-head-hc.diff`)
+
+`patches/mxfp8-head-hc.diff` (188 lines across 6 Zig files) enables `PROFILE=head` (`lm_head` MXFP8 only) and
+`PROFILE=fast-plus` (attention + shared experts + `lm_head` + hyper-connections MXFP8). TensorFold's `qmmf` CUDA
+kernels already support `.mxfp8` for both `lm_head` and `hyper_connection` projections; the patch wires `.f8_e4m3`
+through the target head loader (`cuda_prompt.zig`), host-side MXFP8-to-BF16 LUT unpacking for DFlash2/MTP draft head
+packing (`cuda_projection_load.zig`, `cuda_dflash.zig`, `cuda_mtp.zig`, `cuda_mtp_load.zig`), and hyper-connection
+loader (`cuda_prompt_wt.zig`). Without an `.f8_e4m3` head/HC checkpoint, the binary behaves identically to stock.
+
+```bash
+cd ~/tf-speedrun/build-grammar/TensorFold
+git apply /path/to/Qwen4-35B-A3B-DGX-Spark/tensorfold/patches/mxfp8-head-hc.diff
+~/tf-speedrun/build_tf.sh mx8head
+# binary + grammar lib -> ~/tf-speedrun/tfbin-mx8head/{bin/tensorfold-native,lib/libtfgrammar.so}
+```
+
 ## MXFP8 dense hybrid checkpoint
 
-No engine change. One Python script, torch + safetensors:
+`mx8_convert.py` symlinks every unmodified file of the source folder, writes one new shard `mx8-dense.safetensors`
+with `<name>.weight` as `F8_E4M3` and `<name>.weight_scale` as `U8`, updates `model.safetensors.index.json`, and
+records `{"quant_algo": "MXFP8", "group_size": 32}` in `config.json`:
 
-```
-python mx8_convert.py <RadixArk NVFP4 model dir> <new dir> --shared
-```
+```bash
+# Original FAST (320 attention + shared-expert tensors, 2.65 GiB -> 1.37 GiB, no engine patch needed):
+python3 mx8_convert.py <RadixArk NVFP4 model dir> ~/qwen4/tensorfold/serve-mx8 --shared
 
-It symlinks every file of the source folder, writes one new shard `mx8-dense.safetensors` (1.37 GiB) with the converted
-tensors (`<name>.weight` as F8_E4M3, `<name>.weight_scale` as U8), an index that points those names at the new shard,
-and a `config.json` whose `quantization_config.quantized_layers` lists each converted projection as
-`{"quant_algo": "MXFP8", "group_size": 32}`. That is the dense format the engine's ModelOpt loader already accepts
-(`cuda_config.zig: declared()`, `cuda_projection_load.zig: readMicro()`); RadixArk simply ships those tensors as BF16.
+# HEAD (lm_head only, 0.95 GiB -> 0.49 GiB, requires mxfp8-head-hc.diff):
+python3 mx8_convert.py <RadixArk NVFP4 model dir> ~/qwen4/tensorfold/serve-head-mx8 --head-only
+
+# FAST-PLUS (563 tensors: attention + shared experts + lm_head + hyper-connections, 4.23 GiB -> 2.18 GiB, requires mxfp8-head-hc.diff):
+python3 mx8_convert.py <RadixArk NVFP4 model dir> ~/qwen4/tensorfold/serve-fast-plus --fast-plus
+```

@@ -1,0 +1,35 @@
+{
+ "label": "exp3_fast_plus_w_needle",
+ "utc": "2026-12-06T02:55:52+00:00",
+ "ttft": [],
+ "users": [],
+ "needle": [
+  {
+   "target": 128000,
+   "rep": 0,
+   "prompt_tokens": 119333,
+   "ttft_s": 34.3,
+   "prefill_tok_s": 3479.5,
+   "ok": true,
+   "reply": "The secret code is **BLUE-OTTER-7BA7-57**, and the meeting room is number **314**."
+  },
+  {
+   "target": 128000,
+   "rep": 1,
+   "prompt_tokens": 119333,
+   "ttft_s": 34.52,
+   "prefill_tok_s": 3456.9,
+   "ok": true,
+   "reply": "The secret code is **BLUE-OTTER-98FA-57**, and the meeting room is number **314**."
+  },
+  {
+   "target": 128000,
+   "rep": 2,
+   "prompt_tokens": 119334,
+   "ttft_s": 34.41,
+   "prefill_tok_s": 3468.1,
+   "ok": true,
+   "reply": "The secret code is **BLUE-OTTER-4202-57** and the meeting room number is **314**."
+  }
+ ]
+}
